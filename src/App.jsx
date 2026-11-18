@@ -1,0 +1,128 @@
+import { useEffect } from "react";
+import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { Rocket, FileText, Sparkles } from "lucide-react";
+import Navbar from "./Navbar";
+import PropuestaValor from "./PropuestaValor";
+import Ecosistema from "./Ecosistema";
+import Roadmap from "./Roadmap";
+import Whitepaper from "./Whitepaper";
+import Footer from "./Footer";
+import HeroBackground3D from "./HeroBackground3D";
+
+const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
+const WHITEPAPER_URL = "#whitepaper";
+
+/* ----------------------------------- Hero ---------------------------------- */
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
+};
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
+
+function Hero() {
+  const { t } = useTranslation();
+
+  return (
+    <section className="relative isolate flex min-h-screen items-center overflow-hidden pt-16">
+      {/* Fondo 3D interactivo */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <HeroBackground3D />
+      </div>
+
+      {/* Fondo: glows + grilla */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+        <div className="absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
+        <div className="absolute right-[10%] top-[55%] h-[350px] w-[350px] rounded-full bg-cyan-500/15 blur-[120px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      </div>
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="relative mx-auto max-w-5xl px-6 text-center"
+      >
+        <motion.div
+          variants={fadeUp}
+          className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-300 backdrop-blur"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+          {t("hero.badge")}
+        </motion.div>
+
+        <motion.h1
+          variants={fadeUp}
+          className="text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+        >
+          {t("hero.titleLine1")}
+          <br />
+          <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+            {t("hero.titleLine2")}
+          </span>
+        </motion.h1>
+
+        <motion.p
+          variants={fadeUp}
+          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-400 sm:text-xl"
+        >
+          {t("hero.subtitle")}
+        </motion.p>
+
+        <motion.div variants={fadeUp} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a
+            href={DAPP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-4 font-semibold text-white shadow-[0_0_40px_-8px_rgba(139,92,246,0.7)] transition-all duration-300 hover:shadow-[0_0_60px_-6px_rgba(139,92,246,0.9)] hover:-translate-y-0.5"
+          >
+            {/* Brillo sutil que recorre el botón */}
+            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            <Rocket className="relative h-5 w-5" />
+            <span className="relative">{t("hero.ctaPrimary")}</span>
+          </a>
+
+          <a
+            href={WHITEPAPER_URL}
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-8 py-4 font-semibold text-slate-200 backdrop-blur transition-all duration-300 hover:border-white/30 hover:bg-white/10"
+          >
+            <FileText className="h-5 w-5" />
+            {t("hero.ctaSecondary")}
+          </a>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
+
+/* ------------------------------------ App ---------------------------------- */
+export default function App() {
+  const { t, i18n } = useTranslation();
+
+  useEffect(() => {
+    document.title = t("page_title");
+  }, [t, i18n.language]);
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-violet-500/40">
+      <Navbar />
+      <main>
+        <Hero />
+
+        <section id="propuesta" className="scroll-mt-16">
+          <PropuestaValor />
+        </section>
+
+        <Ecosistema />
+
+        <Roadmap />
+
+        <Whitepaper />
+      </main>
+      <Footer />
+    </div>
+  );
+}

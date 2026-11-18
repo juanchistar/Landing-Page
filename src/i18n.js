@@ -1,0 +1,476 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+
+const resources = {
+  /* ================================ ESPAÑOL ================================ */
+  es: {
+    translation: {
+      page_title: "BlockMaker | Marketplace 3D Descentralizado en Soneium",
+      nav: {
+        propuesta: "Propuesta",
+        ecosistema: "Ecosistema",
+        roadmap: "Roadmap",
+        whitepaper: "Whitepaper",
+        launchDapp: "Lanzar DApp",
+      },
+      hero: {
+        badge: "El marketplace Web3 para creadores 3D",
+        titleLine1: "Creá, tokenizá y vendé",
+        titleLine2: "tus modelos 3D on-chain",
+        subtitle:
+          "BlockMaker conecta a artistas 3D con coleccionistas y estudios. Propiedad verificable, regalías automáticas y un marketplace descentralizado diseñado para tu arte.",
+        ctaPrimary: "Lanzar DApp",
+        ctaSecondary: "Leer Whitepaper",
+      },
+      propuesta: {
+        eyebrow: "Propuesta de valor",
+        titlePrefix: "Por qué elegir",
+        subtitle:
+          "Infraestructura Web3 pensada para que los creadores 3D sean dueños de su trabajo y de sus ganancias.",
+        cards: {
+          ownership: {
+            title: "Propiedad Real y Anti-Censura",
+            text: "Tus diseños .stl se almacenan de forma inmutable usando almacenamiento descentralizado (IPFS). Nadie, ni siquiera nosotros, puede censurar o borrar tu trabajo.",
+          },
+          earnings: {
+            title: "Ganancias Directas",
+            text: "Olvidate de las comisiones abusivas. Llevate el 97.5% de cada venta directamente a tu wallet en cada transacción.",
+          },
+          speed: {
+            title: "Velocidad y Bajo Costo",
+            text: "Construido sobre la red Soneium L2. Disfrutá de transacciones ultra rápidas con comisiones de red casi nulas.",
+          },
+        },
+      },
+      ecosistema: {
+        eyebrow: "Pipeline de producción Web3",
+        titlePrefix: "El Ciclo de Vida del",
+        titleHighlight: "Diseño",
+        subtitle:
+          "De la primera idea en tu software favorito hasta la pieza física en la impresora, BlockMaker conecta cada etapa del flujo con trazabilidad y valor real.",
+        phaseVerified: "Fase {{step}} verificada",
+        steps: {
+          creation: {
+            tag: "Diseño & CAD",
+            title: "Creación y Herramientas",
+            description:
+              "Integración fluida para creadores. Ya sea que modeles en software CAD, Blender, o utilices generadores paramétricos y vectorizadores web, BlockMaker es la bóveda definitiva para tus archivos .stl, 3mf.",
+          },
+          onchain: {
+            tag: "Blockchain & IP",
+            title: "Infraestructura On-Chain",
+            description:
+              "Respaldado por Soneium L2 y almacenamiento distribuido. Smart contracts inmutables tokenizan tu arte, garantizando la trazabilidad de la propiedad intelectual y la distribución automática de regalías.",
+          },
+          fabrication: {
+            tag: "Utilidad en el Mundo Real",
+            title: "Fabricación Física",
+            description:
+              "Del contrato inteligente a la cama de impresión. Licencias verificables listas para materializarse.",
+          },
+        },
+      },
+      roadmap: {
+        eyebrow: "Evolución y Metas",
+        titlePrefix: "Hoja de",
+        titleHighlight: "Ruta",
+        subtitle:
+          "Nuestro camino estratégico para construir el estándar Web3 de tokenización, licenciamiento y fabricación de modelos 3D.",
+        phaseLabel: "Fase {{n}}",
+        phases: {
+          p1: {
+            title: "Cimentación e Infraestructura",
+            items: [
+              "Despliegue de contratos base (ERC-1155, Royalty Engine) en Testnet Soneium Minato.",
+              "Integración del puente entre IPFS y el estado on-chain.",
+              "Lanzamiento del Frontend: Visor React Three Fiber con ofuscación de malla.",
+              "Testing de carga: Emulación de compras y cálculo de gas fees.",
+            ],
+          },
+          p2: {
+            title: "Mainnet y Experiencia de Usuario",
+            items: [
+              "Lanzamiento en la red principal (Mainnet) de Soneium.",
+              "Storefronts: Perfiles de creadores enlazados a ENS (ej. creador.eth).",
+              "Account Abstraction: Inicios de sesión sociales y transacciones sin gas para usuarios no técnicos.",
+              "Integración de rampas Fiat (tarjetas de crédito a stablecoins).",
+            ],
+          },
+          p3: {
+            title: "Expansión del Ecosistema y Tokenización",
+            items: [
+              "Evento de Generación del Token (TGE) de Utilidad y Gobernanza.",
+              "Minería de Liquidez y Airdrops retroactivos para early adopters.",
+              "Activación de pools de Staking para reducción de fees.",
+              "Split Contracts: Distribución automática de ganancias para diseños colaborativos.",
+            ],
+          },
+          p4: {
+            title: "Descentralización Total y DAOs",
+            items: [
+              "Arbitraje Descentralizado para moderación de derechos de autor.",
+              "Modelos paramétricos on-chain: Scripts de OpenSCAD que generan STLs únicos al mintear.",
+              "Transición completa de la tesorería a la DAO de BlockMaker.",
+              "Alianzas con Slicers para desencriptar modelos directamente en la impresora.",
+            ],
+          },
+        },
+      },
+      whitepaper: {
+        badge: "Documentación Técnica · v1.0",
+        titlePrefix: "Fundamentos y",
+        titleHighlight: "Arquitectura",
+        text: "Descubrí los detalles técnicos detrás de BlockMaker. Explorá nuestra arquitectura de contratos inteligentes en Soneium, el modelo de almacenamiento descentralizado en IPFS y la estructura de regalías que empodera a los creadores 3D.",
+        specs: {
+          execution: "Ejecución en Soneium L2",
+          storage: "Almacenamiento Inmutable IPFS",
+          royalty: "97.5% para el Creador",
+        },
+        download: "Descargar Whitepaper (PDF)",
+        button: "Leer Whitepaper",
+        readButton: "Leer Whitepaper",
+      },
+      footer: {
+        copyright: "© 2026 BlockMaker. Todos los derechos reservados.",
+        terms: "Términos y Condiciones",
+        privacy: "Política de Privacidad",
+        disclaimer: "Descargo de Responsabilidad",
+      },
+      legal: {
+        modalClose: "Cerrar",
+        badge: "Marco Legal y Protocolo",
+        terms: {
+          title: "Términos y Condiciones",
+          lastUpdated: "Última actualización: Noviembre 2026",
+          sections: [
+            {
+              heading: "1. Protocolo Descentralizado y Aceptación",
+              content:
+                "BlockMaker es una interfaz web descentralizada que facilita la interacción con contratos inteligentes autónomos desplegados en la red Soneium L2. Al acceder a esta plataforma, conectar tu billetera Web3 o utilizar nuestros servicios, aceptas someterte a estos Términos y Condiciones.",
+            },
+            {
+              heading: "2. Arquitectura No Custodial y Billeteras",
+              content:
+                "BlockMaker opera bajo un modelo estrictamente no custodial. En ningún momento custodiamos, poseemos ni tenemos acceso a tus claves privadas, frases semilla o activos digitales. Eres el único y exclusivo responsable de la seguridad de tu billetera y de autorizar cada transacción on-chain.",
+            },
+            {
+              heading: "3. Almacenamiento Inmutable en IPFS vía Pinata",
+              content:
+                "Los archivos de diseño 3D (.stl, .3mf) y sus metadatos asociados se almacenan y distribuyen a través del Sistema de Archivos Interplanetario (IPFS) mediante servicios de pinning en la nube (como Pinata). Una vez confirmado un bloque en Soneium, los identificadores criptográficos (CID) quedan permanentemente enlazados al token sin posibilidad de censura o eliminación centralizada.",
+            },
+            {
+              heading: "4. Transacciones, Tarifas y Pasarelas Fiat Externas",
+              content:
+                "Las transacciones con criptomonedas son irreversibles por diseño de la blockchain. Para usuarios que opten por adquirir licencias mediante métodos de pago tradicionales (tarjetas de crédito), la transacción es gestionada íntegramente por un Merchant of Record externo (como Paddle), bajo sus propios términos de servicio, facturación y políticas de cumplimiento KYC/AML.",
+            },
+            {
+              heading: "5. Derechos de Autor y Regalías de Creador",
+              content:
+                "Los creadores conservan la propiedad intelectual de sus diseños. Al tokenizar un modelo, el Royalty Engine codificado en los Smart Contracts garantiza que el 97.5% de cada transacción se liquide instantáneamente en la billetera del creador, deduciendo únicamente las comisiones de red de Soneium.",
+            },
+          ],
+        },
+        privacy: {
+          title: "Política de Privacidad",
+          lastUpdated: "Última actualización: Noviembre 2026",
+          sections: [
+            {
+              heading: "1. Privacidad por Diseño (Privacy-First)",
+              content:
+                "En BlockMaker no recopilamos ni almacenamos nombres, correos electrónicos ni información de identificación personal para navegar o interactuar con el marketplace descentralizado. Tu identidad se vincula exclusivamente a tu dirección pública de billetera Web3.",
+            },
+            {
+              heading: "2. Datos Públicos On-Chain",
+              content:
+                "Toda interacción con contratos inteligentes en Soneium L2 genera registros públicos e inmutables (dirección de wallet, hash de transacción, balances de tokens). Esta información es inherente a la tecnología blockchain y es visible para cualquier explorador de bloques.",
+            },
+            {
+              heading: "3. Red IPFS y Pinata",
+              content:
+                "Los modelos 3D y metadatos subidos por los artistas se transmiten a nodos IPFS mediante Pinata para asegurar su persistencia descentralizada. Recomendamos a los creadores no incluir datos personales en los archivos o descripciones de sus modelos.",
+            },
+            {
+              heading: "4. Procesamiento de Pagos Fiat (Paddle)",
+              content:
+                "Si realizas pagos con tarjeta o moneda fiduciaria, los datos de facturación son recopilados directamente por nuestro proveedor de pagos externo (Paddle). BlockMaker nunca procesa, visualiza ni almacena números de tarjeta de crédito ni datos bancarios.",
+            },
+            {
+              heading: "5. Almacenamiento Local del Navegador",
+              content:
+                "Utilizamos almacenamiento local estándar (localStorage) exclusivamente para recordar tus preferencias de interfaz, como el idioma seleccionado (ES/EN) o el tema visual. No empleamos cookies de rastreo de terceros con fines publicitarios.",
+            },
+          ],
+        },
+        disclaimer: {
+          title: "Descargo de Responsabilidad",
+          lastUpdated: "Última actualización: Noviembre 2026",
+          sections: [
+            {
+              heading: "1. Naturaleza Tecnológica Experimental",
+              content:
+                "El protocolo BlockMaker y los contratos inteligentes de la red Soneium se ofrecen 'tal cual' ('as-is') y 'según disponibilidad'. La tecnología Web3 conlleva riesgos inherentes de software, congestión de red, bifurcaciones y posibles vulnerabilidades de contratos inteligentes.",
+            },
+            {
+              heading: "2. Exención de Asesoramiento Financiero",
+              content:
+                "Ninguna información proporcionada en esta landing page, en la DApp o en el Whitepaper constituye asesoramiento financiero, legal o de inversión. La compra y tenencia de activos digitales conlleva riesgo de pérdida de capital.",
+            },
+            {
+              heading: "3. Responsabilidad de Fabricación y Modelos 3D",
+              content:
+                "BlockMaker es un facilitador de licencias digitales y archivos de diseño. No verificamos la viabilidad estructural, resistencia mecánica ni idoneidad para fines críticos (médicos, aeronáuticos o de seguridad) de los archivos .stl o .3mf. El usuario final o fabricante asume total responsabilidad sobre los parámetros de impresión, calibración y uso del objeto físico resultante.",
+            },
+            {
+              heading: "4. Pérdida Irreversible de Claves",
+              content:
+                "Al tratarse de una arquitectura no custodial, BlockMaker carece de herramientas para recuperar contraseñas, revertir transacciones o restaurar fondos ante el extravío de tus claves privadas o frases de recuperación.",
+            },
+          ],
+        },
+      },
+    },
+  },
+
+  /* ================================ ENGLISH ================================ */
+  en: {
+    translation: {
+      page_title: "BlockMaker | Decentralized 3D Marketplace on Soneium",
+      nav: {
+        propuesta: "Why BlockMaker",
+        ecosistema: "Ecosystem",
+        roadmap: "Roadmap",
+        whitepaper: "Whitepaper",
+        launchDapp: "Launch DApp",
+      },
+      hero: {
+        badge: "The Web3 marketplace for 3D creators",
+        titleLine1: "Create, tokenize and sell",
+        titleLine2: "your 3D models on-chain",
+        subtitle:
+          "BlockMaker connects 3D artists with collectors and studios. Verifiable ownership, automated royalties, and a decentralized marketplace built for your craft.",
+        ctaPrimary: "Launch DApp",
+        ctaSecondary: "Read Whitepaper",
+      },
+      propuesta: {
+        eyebrow: "Value proposition",
+        titlePrefix: "Why choose",
+        subtitle:
+          "Web3 infrastructure designed so 3D creators truly own their work — and their earnings.",
+        cards: {
+          ownership: {
+            title: "True Ownership & Censorship Resistance",
+            text: "Your .stl designs are stored immutably on decentralized storage (IPFS). No one — not even us — can censor or delete your work.",
+          },
+          earnings: {
+            title: "Direct Earnings",
+            text: "Forget predatory platform fees. Keep 97.5% of every sale, settled straight to your wallet on every transaction.",
+          },
+          speed: {
+            title: "Speed & Low Cost",
+            text: "Built on Soneium L2. Enjoy lightning-fast transactions with near-zero gas fees.",
+          },
+        },
+      },
+      ecosistema: {
+        eyebrow: "Web3 production pipeline",
+        titlePrefix: "The Design",
+        titleHighlight: "Lifecycle",
+        subtitle:
+          "From the first sketch in your favorite software to the finished part on the print bed, BlockMaker connects every stage of the workflow with full traceability and real value.",
+        phaseVerified: "Phase {{step}} verified",
+        steps: {
+          creation: {
+            tag: "Design & CAD",
+            title: "Creation & Tooling",
+            description:
+              "Seamless integration for creators. Whether you model in CAD software, Blender, or use parametric generators and web vectorizers, BlockMaker is the ultimate vault for your .stl and .3mf files.",
+          },
+          onchain: {
+            tag: "Blockchain & IP",
+            title: "On-Chain Infrastructure",
+            description:
+              "Powered by Soneium L2 and distributed storage. Immutable Smart Contracts tokenize your work, guaranteeing IP provenance and automated royalty distribution.",
+          },
+          fabrication: {
+            tag: "Real-World Utility",
+            title: "Physical Fabrication",
+            description:
+              "From Smart Contract to print bed. Verifiable licenses, ready to be materialized.",
+          },
+        },
+      },
+      roadmap: {
+        eyebrow: "Milestones & Vision",
+        titlePrefix: "Our",
+        titleHighlight: "Roadmap",
+        subtitle:
+          "Our strategic path to building the Web3 standard for 3D model tokenization, licensing and fabrication.",
+        phaseLabel: "Phase {{n}}",
+        phases: {
+          p1: {
+            title: "Foundation & Infrastructure",
+            items: [
+              "Deployment of core contracts (ERC-1155, Royalty Engine) on Soneium Minato Testnet.",
+              "Bridging IPFS storage with on-chain state.",
+              "Frontend launch: React Three Fiber viewer with mesh obfuscation.",
+              "Load testing: purchase simulation and gas fee benchmarking.",
+            ],
+          },
+          p2: {
+            title: "Mainnet & User Experience",
+            items: [
+              "Launch on Soneium Mainnet.",
+              "Storefronts: creator profiles linked to ENS (e.g. creator.eth).",
+              "Account Abstraction: social logins and gasless transactions for non-crypto-native users.",
+              "Fiat On-Ramps integration (credit cards to stablecoins).",
+            ],
+          },
+          p3: {
+            title: "Ecosystem Expansion & Tokenization",
+            items: [
+              "Token Generation Event (TGE) for the Utility & Governance token.",
+              "Liquidity Mining and retroactive Airdrops for early adopters.",
+              "Staking pools activation for fee reductions.",
+              "Split Contracts: automated revenue sharing for collaborative designs.",
+            ],
+          },
+          p4: {
+            title: "Full Decentralization & DAO",
+            items: [
+              "Decentralized Arbitration for copyright dispute resolution.",
+              "On-chain parametric models: OpenSCAD scripts that generate unique STLs at mint.",
+              "Full treasury handover to the BlockMaker DAO.",
+              "Slicer partnerships to decrypt models directly on the printer.",
+            ],
+          },
+        },
+      },
+      whitepaper: {
+        badge: "Technical Documentation · v1.0",
+        titlePrefix: "Fundamentals &",
+        titleHighlight: "Architecture",
+        text: "Dive into the technical details behind BlockMaker. Explore our Smart Contract architecture on Soneium, our decentralized IPFS storage model, and the royalty structure that empowers 3D creators.",
+        specs: {
+          execution: "Soneium L2 Execution",
+          storage: "IPFS Immutable Storage",
+          royalty: "97.5% Creator Royalty Split",
+        },
+        download: "Download Whitepaper (PDF)",
+        button: "Read Whitepaper",
+        readButton: "Read Whitepaper",
+      },
+      footer: {
+        copyright: "© 2026 BlockMaker. All rights reserved.",
+        terms: "Terms & Conditions",
+        privacy: "Privacy Policy",
+        disclaimer: "Disclaimer",
+      },
+      legal: {
+        modalClose: "Close",
+        badge: "Legal Framework & Protocol",
+        terms: {
+          title: "Terms of Service",
+          lastUpdated: "Last updated: November 2026",
+          sections: [
+            {
+              heading: "1. Decentralized Protocol & Acceptance",
+              content:
+                "BlockMaker is a decentralized web interface facilitating interaction with autonomous Smart Contracts deployed on the Soneium L2 network. By accessing this platform, connecting your Web3 wallet, or utilizing our services, you agree to be bound by these Terms of Service.",
+            },
+            {
+              heading: "2. Non-Custodial Architecture & Wallets",
+              content:
+                "BlockMaker operates under a strictly non-custodial model. At no point do we custody, possess, or have access to your private keys, seed phrases, or digital assets. You are solely and exclusively responsible for securing your wallet and authorizing every on-chain transaction.",
+            },
+            {
+              heading: "3. Immutable IPFS Storage via Pinata",
+              content:
+                "3D design files (.stl, .3mf) and associated metadata are stored and distributed across the InterPlanetary File System (IPFS) utilizing cloud pinning infrastructure (such as Pinata). Once confirmed on Soneium, cryptographic content identifiers (CIDs) are permanently bound to the token, preventing centralized censorship or deletion.",
+            },
+            {
+              heading: "4. Transactions, Fees & External Fiat Gateways",
+              content:
+                "Cryptocurrency transactions are irreversible by blockchain design. For users purchasing licenses via traditional payment methods (credit cards), transactions are handled exclusively by an external Merchant of Record (such as Paddle) under their own terms of service, billing, and KYC/AML compliance policies.",
+            },
+            {
+              heading: "5. Intellectual Property & Creator Royalties",
+              content:
+                "Creators retain full intellectual property and moral rights to their designs. When tokenizing a model, the Royalty Engine encoded within the Smart Contracts guarantees that 97.5% of every transaction settles instantly to the creator's wallet, deducting only baseline Soneium network gas fees.",
+            },
+          ],
+        },
+        privacy: {
+          title: "Privacy Policy",
+          lastUpdated: "Last updated: November 2026",
+          sections: [
+            {
+              heading: "1. Privacy-First Philosophy",
+              content:
+                "BlockMaker does not collect, harvest, or store names, email addresses, or sensitive personally identifiable information to explore or interact with the decentralized marketplace. Your identity is represented solely by your public Web3 wallet address.",
+            },
+            {
+              heading: "2. Public On-Chain Ledger Data",
+              content:
+                "All interactions with Smart Contracts on Soneium L2 generate transparent and immutable public records (wallet address, transaction hashes, token balances). This data is inherent to blockchain operation and accessible via any block explorer.",
+            },
+            {
+              heading: "3. IPFS Network & Pinata",
+              content:
+                "3D models and metadata uploaded by artists are distributed to IPFS nodes via Pinata to maintain decentralized availability. We advise creators not to embed personal identifying data within design files or descriptions.",
+            },
+            {
+              heading: "4. External Payment Gateways (Paddle)",
+              content:
+                "If executing transactions via fiat currency or credit cards, billing information is collected directly by our third-party Merchant of Record (Paddle). BlockMaker never inspects, processes, or retains credit card numbers or banking credentials.",
+            },
+            {
+              heading: "5. Browser Local Storage",
+              content:
+                "We utilize standard client-side browser storage (localStorage) exclusively to preserve user interface preferences, such as your chosen language (ES/EN) or theme. We do not deploy third-party advertising or cross-site tracking cookies.",
+            },
+          ],
+        },
+        disclaimer: {
+          title: "Disclaimer & Risk Disclosure",
+          lastUpdated: "Last updated: November 2026",
+          sections: [
+            {
+              heading: "1. Experimental Web3 Technology",
+              content:
+                "The BlockMaker protocol and Soneium smart contracts are provided on an 'as-is' and 'as-available' basis. Blockchain interaction entails inherent risks including software defects, network congestion, chain reorganizations, and smart contract execution anomalies.",
+            },
+            {
+              heading: "2. No Financial Advice",
+              content:
+                "No materials presented across this landing page, the DApp interface, or the Whitepaper constitute financial, legal, or investment advice. Acquisition and ownership of digital assets carry risks of financial loss.",
+            },
+            {
+              heading: "3. Fabrication & 3D Printing Responsibility",
+              content:
+                "BlockMaker operates as a licensing protocol for digital assets. We do not physically manufacture items, nor do we certify structural integrity, load-bearing tolerances, or suitability for mission-critical (medical, industrial, or safety) applications. The end-user or machine operator assumes all responsibility for slicer parameters, bed adhesion, material properties, and physical usage.",
+            },
+            {
+              heading: "4. Irreversible Loss of Private Keys",
+              content:
+                "Due to our non-custodial architecture, BlockMaker holds no authority or mechanism to reset credentials, reverse transactions, or recover lost private keys or seed phrases.",
+            },
+          ],
+        },
+      },
+    },
+  },
+};
+
+i18n.use(initReactI18next).init({
+  resources,
+  lng: "en", // Idioma inicial por defecto en inglés
+  fallbackLng: "en",
+  interpolation: { escapeValue: false },
+});
+
+// Mantiene <html lang="..."> sincronizado con el idioma activo (SEO / accesibilidad)
+i18n.on("languageChanged", (lng) => {
+  document.documentElement.lang = lng;
+});
+
+export default i18n;

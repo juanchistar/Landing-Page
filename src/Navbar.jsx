@@ -1,0 +1,181 @@
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Menu, X } from "lucide-react";
+import XTwitterIcon from "./XTwitterIcon";
+
+const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
+
+export default function Navbar() {
+  const { t, i18n } = useTranslation();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  const currentLang = i18n.language || "es";
+
+  const navLinks = [
+    { label: t("nav.propuesta"), href: "#propuesta" },
+    { label: t("nav.ecosistema"), href: "#ecosistema" },
+    { label: t("nav.roadmap"), href: "#roadmap" },
+    { label: t("nav.whitepaper"), href: "#whitepaper" },
+  ];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? "border-b border-white/10 bg-slate-950/70 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        {/* Logo de la marca */}
+        <a href="#" className="flex items-center gap-2.5 font-semibold tracking-tight text-white group">
+          <img
+            src="/logo.png"
+            alt="BlockMaker Logo"
+            className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+          <span className="text-lg">
+            Block<span className="text-violet-400">Maker</span>
+          </span>
+        </a>
+
+        {/* Enlaces de navegación de escritorio */}
+        <ul className="hidden items-center gap-8 md:flex">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="text-sm text-slate-300 transition-colors hover:text-white">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Zona derecha: Selector de idioma, X y botón DApp */}
+        <div className="hidden md:flex md:items-center md:gap-5">
+          {/* Selector minimalista ES / EN */}
+          <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider">
+            <button
+              type="button"
+              onClick={() => i18n.changeLanguage("es")}
+              className={`transition-colors duration-200 cursor-pointer ${
+                currentLang.startsWith("es")
+                  ? "text-cyan-400 font-bold"
+                  : "text-slate-400 hover:text-cyan-400"
+              }`}
+              aria-label="Cambiar idioma a Español"
+            >
+              ES
+            </button>
+            <span className="text-slate-600 select-none">/</span>
+            <button
+              type="button"
+              onClick={() => i18n.changeLanguage("en")}
+              className={`transition-colors duration-200 cursor-pointer ${
+                currentLang.startsWith("en")
+                  ? "text-cyan-400 font-bold"
+                  : "text-slate-400 hover:text-cyan-400"
+              }`}
+              aria-label="Switch language to English"
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Enlace oficial X (Twitter) */}
+          <a
+            href="https://x.com/BlockMaker3D"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="BlockMaker on X (Twitter)"
+            className="text-gray-400 transition-colors duration-200 hover:text-cyan-400"
+          >
+            <XTwitterIcon className="h-4 w-4" />
+          </a>
+
+          <a
+            href={DAPP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-200 transition hover:bg-violet-500/20"
+          >
+            {t("nav.launchDapp")}
+          </a>
+        </div>
+
+        {/* Botón hamburguesa móvil */}
+        <button
+          className="text-slate-300 md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Abrir menú"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
+
+      {/* Menú desplegable para móviles */}
+      {open && (
+        <div className="flex flex-col gap-4 px-6 pb-6 md:hidden">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-slate-300 hover:text-white">
+              {l.label}
+            </a>
+          ))}
+
+          {/* Selector de idioma en móvil */}
+          <div className="flex items-center justify-between border-t border-white/10 pt-3">
+            <span className="text-xs text-slate-400">Idioma / Language</span>
+            <div className="flex items-center gap-2 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => i18n.changeLanguage("es")}
+                className={currentLang.startsWith("es") ? "text-cyan-400 font-bold" : "text-slate-400"}
+              >
+                ES
+              </button>
+              <span className="text-slate-600">/</span>
+              <button
+                type="button"
+                onClick={() => i18n.changeLanguage("en")}
+                className={currentLang.startsWith("en") ? "text-cyan-400 font-bold" : "text-slate-400"}
+              >
+                EN
+              </button>
+            </div>
+          </div>
+
+          {/* Enlace oficial X (Twitter) en móvil */}
+          <div className="flex items-center justify-between border-t border-white/10 pt-3">
+            <span className="text-xs text-slate-400">Social</span>
+            <a
+              href="https://x.com/BlockMaker3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="BlockMaker on X (Twitter)"
+              className="flex items-center gap-2 text-sm text-gray-400 transition-colors duration-200 hover:text-cyan-400"
+            >
+              <XTwitterIcon className="h-4 w-4" />
+              <span>@BlockMaker3D</span>
+            </a>
+          </div>
+
+          <a
+            href={DAPP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-lg bg-violet-600 px-4 py-2 text-center font-medium text-white"
+          >
+            {t("nav.launchDapp")}
+          </a>
+        </div>
+      )}
+    </header>
+  );
+}
