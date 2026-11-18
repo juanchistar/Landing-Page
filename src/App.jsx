@@ -27,14 +27,9 @@ function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative isolate flex min-h-screen items-center overflow-hidden pt-16">
-      {/* Fondo 3D interactivo */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <HeroBackground3D />
-      </div>
-
+    <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-16">
       {/* Fondo: glows + grilla */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
         <div className="absolute right-[10%] top-[55%] h-[350px] w-[350px] rounded-full bg-cyan-500/15 blur-[120px]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
@@ -107,7 +102,12 @@ export default function App() {
   }, [t, i18n.language]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-violet-500/40">
+    <div className="relative min-h-[100dvh] bg-[#09090b] text-slate-100 antialiased selection:bg-violet-500/40">
+      {/* Canvas 3D fijo de fondo (position: fixed, z-0, sin eventos táctiles) */}
+      <div aria-hidden className="bg-canvas-layer">
+        <HeroBackground3D />
+      </div>
+
       <Navbar />
       <main>
         <Hero />

@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+/* ---------- Base: fondo oscuro sólido para evitar flashes en blanco (iOS Safari) ---------- */
+html,
+body,
+#root {
+  background-color: #09090b;
+  overflow-x: hidden;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+/* ---------- Capa del Canvas 3D: fija, detrás del contenido y sin capturar toques ---------- */
+.bg-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Capa de composición propia: evita repintados al ocultarse la barra de Safari */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* ---------- Contenido siempre por encima del canvas ---------- */
+main,
+section,
+footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* ---------- Móvil: nunca dejar secciones invisibles por animaciones de scroll ---------- */
+@media (max-width: 767px) {
+  main [style*="opacity"],
+  main [style*="transform"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Accesibilidad: respetar usuarios con movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  main [style*="opacity"],
+  main [style*="transform"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
