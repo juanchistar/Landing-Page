@@ -43,6 +43,15 @@ footer {
     opacity: 1 !important;
     transform: none !important;
   }
+
+  /* iOS Safari: backdrop-filter sobre un canvas WebGL deja las tarjetas
+     vacías/transparentes. En móvil se desactiva y se usa fondo sólido. */
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }
 
 /* Accesibilidad: respetar usuarios con movimiento reducido */

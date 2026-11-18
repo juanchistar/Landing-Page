@@ -74,14 +74,23 @@ function TokenizedModel() {
 }
 
 export default function HeroBackground3D() {
+  // En dispositivos táctiles no conectamos eventos al #root: evita que el canvas
+  // intercepte los toques (menú hamburguesa, links) en iOS Safari.
+  const isTouch =
+    typeof window !== "undefined" &&
+    (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
+
   return (
     <Canvas
       camera={{ position: [0, 0, 6], fov: 45 }}
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true }}
-      // Captura el mouse en toda la ventana aunque el canvas esté detrás del contenido
-      eventSource={typeof document !== "undefined" ? document.getElementById("root") : undefined}
-      eventPrefix="client"
+      dpr={isTouch ? [1, 1.5] : [1, 2]}
+      gl={{ antialias: !isTouch, alpha: true, powerPreference: "low-power" }}
+      style={{ pointerEvents: "none" }}
+      {...(!isTouch && {
+        // Captura el mouse en toda la ventana aunque el canvas esté detrás del contenido
+        eventSource: document.getElementById("root"),
+        eventPrefix: "client",
+      })}
     >
       <ambientLight intensity={0.4} />
       <directionalLight position={[3, 4, 5]} intensity={1} color="#c4b5fd" />

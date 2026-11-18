@@ -30,7 +30,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? "border-b border-white/10 bg-slate-950/70 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-[#09090b] md:bg-slate-950/70 md:backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -112,9 +112,11 @@ export default function Navbar() {
 
         {/* Botón hamburguesa móvil */}
         <button
-          className="text-slate-300 md:hidden"
+          type="button"
+          className="relative z-50 -mr-2 p-2 text-slate-300 md:hidden touch-manipulation"
           onClick={() => setOpen((v) => !v)}
           aria-label="Abrir menú"
+          aria-expanded={open}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -122,7 +124,7 @@ export default function Navbar() {
 
       {/* Menú desplegable para móviles */}
       {open && (
-        <div className="flex flex-col gap-4 px-6 pb-6 md:hidden">
+        <div className="flex max-h-[calc(100dvh-4rem)] flex-col gap-4 overflow-y-auto border-t border-white/10 bg-[#09090b] px-6 pb-6 pt-4 md:hidden">
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-slate-300 hover:text-white">
               {l.label}
