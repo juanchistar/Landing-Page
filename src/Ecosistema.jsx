@@ -140,7 +140,7 @@ export default function Ecosistema() {
 
                 {/* Tarjeta Glassmorphic */}
                 <div
-                  className={`relative flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-slate-900/40 p-8 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-slate-900/60 ${item.borderGlow}`}
+                  className={`relative flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-slate-900 p-8 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:bg-slate-900/90 ${item.borderGlow}`}
                 >
                   {/* Línea superior con gradiente sutil */}
                   <div

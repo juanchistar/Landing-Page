@@ -120,7 +120,7 @@ export default function Roadmap() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, amount: 0.25 }}
                       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                      className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/50 p-7 sm:p-8 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-slate-900/70 ${item.borderGlow}`}
+                      className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900 p-7 sm:p-8 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:bg-slate-900/90 ${item.borderGlow}`}
                     >
                       {/* Borde superior sutil con gradiente */}
                       <div

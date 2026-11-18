@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, lazy, Suspense } from "react";
+import { motion, MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Rocket, FileText, Sparkles } from "lucide-react";
 import Navbar from "./Navbar";
@@ -8,7 +8,26 @@ import Ecosistema from "./Ecosistema";
 import Roadmap from "./Roadmap";
 import Whitepaper from "./Whitepaper";
 import Footer from "./Footer";
-import HeroBackground3D from "./HeroBackground3D";
+
+// El modelo 3D (three.js) solo se importa y ejecuta en computadoras de escritorio
+const HeroBackground3D = lazy(() => import("./HeroBackground3D"));
+
+const DESKTOP_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => setIsDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return isDesktop;
+}
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
 const WHITEPAPER_URL = "#whitepaper";
@@ -23,13 +42,28 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-function Hero() {
+function Hero({ isDesktop }) {
   const { t } = useTranslation();
 
   return (
     <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-16">
-      {/* Fondo: glows + grilla */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      {/* Fondo 3D interactivo: solo en desktop y solo dentro del Hero */}
+      {isDesktop ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <Suspense fallback={null}>
+            <HeroBackground3D />
+          </Suspense>
+        </div>
+      ) : (
+        /* En móvil: fondo estático ligero con gradiente de marca, cero consumo WebGL */
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.18),transparent_70%)]"
+        />
+      )}
+
+      {/* Fondo: glows ambientales + grilla */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
         <div className="absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
         <div className="absolute right-[10%] top-[55%] h-[350px] w-[350px] rounded-full bg-cyan-500/15 blur-[120px]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
@@ -74,7 +108,6 @@ function Hero() {
             rel="noreferrer"
             className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-4 font-semibold text-white shadow-[0_0_40px_-8px_rgba(139,92,246,0.7)] transition-all duration-300 hover:shadow-[0_0_60px_-6px_rgba(139,92,246,0.9)] hover:-translate-y-0.5"
           >
-            {/* Brillo sutil que recorre el botón */}
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <Rocket className="relative h-5 w-5" />
             <span className="relative">{t("hero.ctaPrimary")}</span>
@@ -96,33 +129,33 @@ function Hero() {
 /* ------------------------------------ App ---------------------------------- */
 export default function App() {
   const { t, i18n } = useTranslation();
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     document.title = t("page_title");
   }, [t, i18n.language]);
 
   return (
-    <div className="relative min-h-[100dvh] bg-[#09090b] text-slate-100 antialiased selection:bg-violet-500/40">
-      {/* Canvas 3D fijo de fondo (position: fixed, z-0, sin eventos táctiles) */}
-      <div aria-hidden className="bg-canvas-layer">
-        <HeroBackground3D />
+    // MotionConfig: en móviles/tablets desactiva los estados 'hidden' iniciales
+    // garantizando que el contenido SIEMPRE esté visible y no desaparezca al scrollear
+    <MotionConfig reducedMotion={isDesktop ? "never" : "always"}>
+      <div className="relative min-h-[100dvh] bg-[#09090b] text-slate-100 antialiased selection:bg-violet-500/40">
+        <Navbar />
+        <main>
+          <Hero isDesktop={isDesktop} />
+
+          <section id="propuesta" className="scroll-mt-16">
+            <PropuestaValor />
+          </section>
+
+          <Ecosistema />
+
+          <Roadmap />
+
+          <Whitepaper />
+        </main>
+        <Footer />
       </div>
-
-      <Navbar />
-      <main>
-        <Hero />
-
-        <section id="propuesta" className="scroll-mt-16">
-          <PropuestaValor />
-        </section>
-
-        <Ecosistema />
-
-        <Roadmap />
-
-        <Whitepaper />
-      </main>
-      <Footer />
-    </div>
+    </MotionConfig>
   );
 }

@@ -1,6 +1,6 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Icosahedron, Edges } from "@react-three/drei";
+import { Float, Icosahedron } from "@react-three/drei";
 import * as THREE from "three";
 
 /**
@@ -26,14 +26,13 @@ function TokenizedModel() {
 
   useFrame((state, delta) => {
     if (!group.current) return;
-    // Rotación automática lenta
+    // Rotación automática suave
     group.current.rotation.y += delta * 0.15;
-    // Reacción suave al mouse (state.pointer va de -1 a 1)
-    const targetX = state.pointer.y * 0.4;
-    const targetZ = -state.pointer.x * 0.3;
+    const targetX = state.pointer.y * 0.3;
+    const targetZ = -state.pointer.x * 0.25;
     group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, targetX, 0.05);
     group.current.rotation.z = THREE.MathUtils.lerp(group.current.rotation.z, targetZ, 0.05);
-    group.current.position.x = THREE.MathUtils.lerp(group.current.position.x, state.pointer.x * 0.3, 0.05);
+    group.current.position.x = THREE.MathUtils.lerp(group.current.position.x, state.pointer.x * 0.25, 0.05);
   });
 
   return (
@@ -48,49 +47,47 @@ function TokenizedModel() {
         {nodes.map((p, i) => (
           <mesh key={i} position={p}>
             <sphereGeometry args={[0.045, 12, 12]} />
-            <meshStandardMaterial
-              color={i % 3 === 0 ? "#22d3ee" : "#c084fc"}
-              emissive={i % 3 === 0 ? "#22d3ee" : "#c084fc"}
-              emissiveIntensity={1.5}
-            />
+            <meshBasicMaterial color="#22d3ee" />
           </mesh>
         ))}
 
-        {/* Núcleo: el "modelo 3D" tokenizado */}
-        <Icosahedron args={[0.7, 0]}>
+        {/* Núcleo sólido brillante */}
+        <Icosahedron args={[0.9, 0]}>
           <meshStandardMaterial
             color="#7c3aed"
             emissive="#4c1d95"
             emissiveIntensity={0.6}
-            metalness={0.6}
             roughness={0.2}
-            flatShading
+            metalness={0.8}
+            wireframe={false}
           />
-          <Edges color="#e9d5ff" />
         </Icosahedron>
+
+        {/* Bloque / Cubo orbital exterior */}
+        <group rotation={[0.4, 0, 0.6]}>
+          <mesh position={[2.3, 0, 0]}>
+            <boxGeometry args={[0.3, 0.3, 0.3]} />
+            <meshStandardMaterial
+              color="#38bdf8"
+              emissive="#0284c7"
+              emissiveIntensity={0.8}
+              roughness={0.3}
+              metalness={0.7}
+            />
+          </mesh>
+        </group>
       </group>
     </Float>
   );
 }
 
 export default function HeroBackground3D() {
-  // En dispositivos táctiles no conectamos eventos al #root: evita que el canvas
-  // intercepte los toques (menú hamburguesa, links) en iOS Safari.
-  const isTouch =
-    typeof window !== "undefined" &&
-    (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
-
   return (
     <Canvas
       camera={{ position: [0, 0, 6], fov: 45 }}
-      dpr={isTouch ? [1, 1.5] : [1, 2]}
-      gl={{ antialias: !isTouch, alpha: true, powerPreference: "low-power" }}
+      dpr={[1, 2]}
+      gl={{ antialias: true, alpha: true }}
       style={{ pointerEvents: "none" }}
-      {...(!isTouch && {
-        // Captura el mouse en toda la ventana aunque el canvas esté detrás del contenido
-        eventSource: document.getElementById("root"),
-        eventPrefix: "client",
-      })}
     >
       <ambientLight intensity={0.4} />
       <directionalLight position={[3, 4, 5]} intensity={1} color="#c4b5fd" />

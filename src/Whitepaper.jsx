@@ -28,7 +28,7 @@ export default function Whitepaper() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/50 p-8 sm:p-14 lg:p-16 text-center shadow-2xl backdrop-blur-2xl"
+          className="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900 p-8 sm:p-14 lg:p-16 text-center shadow-2xl"
         >
           {/* Línea superior con gradiente de marca */}
           <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-400" />

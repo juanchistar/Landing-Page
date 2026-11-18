@@ -82,7 +82,7 @@ export default function PropuestaValor() {
           <motion.article
             key={key}
             variants={card}
-            className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/40 p-8 shadow-2xl shadow-transparent backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/20 ${glow}`}
+            className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900 p-8 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white/20 ${glow}`}
           >
             {/* Línea de brillo superior */}
             <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accent} opacity-50`} />
