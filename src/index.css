@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
 /* ---------- Base Global Sólida y Scroll Nativo Fluido (iOS Safari / Android Chrome) ---------- */
-html,
-body {
+html {
   background-color: #09090b !important;
   color: #f8fafc;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
+}
+
+body {
+  background-color: #09090b !important;
+  color: #f8fafc;
+  overflow-x: clip;
+  min-height: 100svh;
   touch-action: pan-y;
   margin: 0;
   padding: 0;
