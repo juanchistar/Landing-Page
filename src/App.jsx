@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Rocket, FileText, Sparkles } from "lucide-react";
@@ -8,26 +8,10 @@ import Ecosistema from "./Ecosistema";
 import Roadmap from "./Roadmap";
 import Whitepaper from "./Whitepaper";
 import Footer from "./Footer";
+import WebGLErrorBoundary from "./WebGLErrorBoundary";
 
-// El modelo 3D (three.js) solo se importa y ejecuta en computadoras de escritorio
+// Modelo 3D (Three.js) cargado de forma optimizada
 const HeroBackground3D = lazy(() => import("./HeroBackground3D"));
-
-const DESKTOP_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
-
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia(DESKTOP_QUERY);
-    const onChange = () => setIsDesktop(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  return isDesktop;
-}
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
 const WHITEPAPER_URL = "#whitepaper";
@@ -42,38 +26,41 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-function Hero({ isDesktop }) {
+function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-16">
-      {/* Fondo 3D interactivo: solo en desktop y solo dentro del Hero */}
-      {isDesktop ? (
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+    <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-16 z-10">
+      {/* Escena 3D animada (poliedro / red de nodos) en el fondo del Hero.
+          pointer-events: none garantiza cero bloqueo de scroll y toques */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <WebGLErrorBoundary
+          fallback={
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.18),transparent_70%)]" />
+          }
+        >
           <Suspense fallback={null}>
             <HeroBackground3D />
           </Suspense>
-        </div>
-      ) : (
-        /* En móvil: fondo estático ligero con gradiente de marca, cero consumo WebGL */
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.18),transparent_70%)]"
-        />
-      )}
+        </WebGLErrorBoundary>
+      </div>
 
-      {/* Fondo: glows ambientales + grilla */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+      {/* Fondo: glows ambientales + grilla sutil */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
         <div className="absolute right-[10%] top-[55%] h-[350px] w-[350px] rounded-full bg-cyan-500/15 blur-[120px]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
+      {/* Contenido del Hero sobre el 3D con z-10 */}
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative mx-auto max-w-5xl px-6 text-center"
+        className="relative z-10 mx-auto max-w-5xl px-6 text-center"
       >
         <motion.div
           variants={fadeUp}
@@ -129,22 +116,19 @@ function Hero({ isDesktop }) {
 /* ------------------------------------ App ---------------------------------- */
 export default function App() {
   const { t, i18n } = useTranslation();
-  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     document.title = t("page_title");
   }, [t, i18n.language]);
 
   return (
-    // MotionConfig: en móviles/tablets desactiva los estados 'hidden' iniciales
-    // garantizando que el contenido SIEMPRE esté visible y no desaparezca al scrollear
-    <MotionConfig reducedMotion={isDesktop ? "never" : "always"}>
+    <MotionConfig reducedMotion="user">
       <div className="relative min-h-[100dvh] bg-[#09090b] text-slate-100 antialiased selection:bg-violet-500/40">
         <Navbar />
-        <main>
-          <Hero isDesktop={isDesktop} />
+        <main className="relative z-10 opacity-100 visible">
+          <Hero />
 
-          <section id="propuesta" className="scroll-mt-16">
+          <section id="propuesta" className="relative z-10 scroll-mt-16 opacity-100 visible">
             <PropuestaValor />
           </section>
 
