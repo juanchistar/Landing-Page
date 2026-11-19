@@ -17,10 +17,33 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-slate-950">
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-6 px-6 py-8 md:flex-row">
-        {/* A la izquierda: Copyright */}
-        <p className="text-sm text-slate-500 text-center md:text-left">
-          {t("footer.copyright")}
-        </p>
+        {/* A la izquierda: Copyright y Branding de Soneium con Clear Space (1/2 H) */}
+        <div className="flex flex-col items-center md:items-start gap-3">
+          <p className="text-sm text-slate-500 text-center md:text-left">
+            {t("footer.copyright")}
+          </p>
+
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-slate-500 font-medium">
+              {t("footer.poweredBy")}
+            </span>
+            <a
+              href="https://soneium.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t("footer.soneiumTitle")}
+              aria-label={t("footer.soneiumAria")}
+              className="inline-flex items-center p-2 rounded-md transition-opacity duration-200 opacity-75 hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-violet-400"
+            >
+              <img
+                src="/one-line-white.svg"
+                alt="Soneium"
+                className="h-4 sm:h-[18px] w-auto object-contain pointer-events-none select-none"
+                style={{ maxHeight: "20px" }}
+              />
+            </a>
+          </div>
+        </div>
 
         {/* A la derecha: Menú legal, correo oficial y botón de X (Twitter) */}
         <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 md:justify-end">

@@ -151,6 +151,9 @@ const resources = {
       },
       footer: {
         copyright: "© 2026 BlockMaker. Todos los derechos reservados.",
+        poweredBy: "Impulsado por",
+        soneiumTitle: "Soneium — Ecosistema y Red L2 de Sony",
+        soneiumAria: "Visitar el sitio oficial de Soneium (abre en nueva pestaña)",
         terms: "Términos y Condiciones",
         privacy: "Política de Privacidad",
         disclaimer: "Descargo de Responsabilidad",
@@ -399,6 +402,9 @@ const resources = {
       },
       footer: {
         copyright: "© 2026 BlockMaker. All rights reserved.",
+        poweredBy: "Powered by",
+        soneiumTitle: "Soneium — Sony's Layer 2 Blockchain",
+        soneiumAria: "Visit official Soneium website (opens in a new tab)",
         terms: "Terms & Conditions",
         privacy: "Privacy Policy",
         disclaimer: "Disclaimer",
