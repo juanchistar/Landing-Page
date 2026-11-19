@@ -11,7 +11,7 @@ import ClosingCta from "./ClosingCta";
 import Footer from "./Footer";
 import WebGLErrorBoundary from "./WebGLErrorBoundary";
 import HeroOrbitalText from "./HeroOrbitalText";
-import { EXPLORER_URL } from "./TestnetContractCard";
+import { CONTRACT_ADDRESS, EXPLORER_URL } from "./TestnetContractCard";
 
 // Modelo 3D (Three.js) cargado de forma optimizada
 const HeroBackground3D = lazy(() => import("./HeroBackground3D"));
@@ -90,7 +90,7 @@ function Hero({ isMobile }) {
             </span>
             <span className="text-violet-300 font-semibold">{t("testnet.pillPrefix")}</span>
             <span className="text-slate-500">•</span>
-            <span className="font-mono text-cyan-300">0x3c61...db7a</span>
+            <span className="font-mono text-cyan-300">{`${CONTRACT_ADDRESS.slice(0, 6)}...${CONTRACT_ADDRESS.slice(-4)}`}</span>
             <ExternalLink className="h-3 w-3 text-slate-400 group-hover:text-cyan-300 transition-colors" />
           </a>
         </motion.div>

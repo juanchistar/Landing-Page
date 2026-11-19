@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Copy, Check, ExternalLink, ShieldCheck } from "lucide-react";
 
-export const CONTRACT_ADDRESS = "0x3c612A46B26eD10B4e4C905a877d64fDDe17db7a";
+export const CONTRACT_ADDRESS = "0x284AA6Ef4eab7345a451603Cf25ae67ddCa81E7F";
 export const EXPLORER_URL = `https://soneium-minato.blockscout.com/address/${CONTRACT_ADDRESS}`;
 
 export default function TestnetContractCard() {
