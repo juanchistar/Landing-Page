@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { BookOpen, Shield, Database, Cpu } from "lucide-react";
 import WhitepaperButton from "./WhitepaperButton";
+import TestnetContractCard from "./TestnetContractCard";
 
 export default function Whitepaper() {
   const { t } = useTranslation();
@@ -18,7 +19,7 @@ export default function Whitepaper() {
   return (
     <section
       id="whitepaper"
-      className="relative z-10 scroll-mt-16 border-t border-white/5 py-28 lg:py-32 overflow-x-clip"
+      className="relative z-10 scroll-mt-28 border-t border-white/5 py-20 lg:py-24 overflow-x-clip"
     >
       {/* Glow ambiental central con radial-gradient (0 costo de GPU blur) */}
       <div
@@ -31,7 +32,7 @@ export default function Whitepaper() {
       />
 
       <div className="relative z-10 mx-auto max-w-5xl px-6">
-        {/* Tarjeta Ancha */}
+        {/* Tarjeta Ancha de Arquitectura */}
         <motion.div
           initial={isMobile ? false : { opacity: 0, y: 28 }}
           whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
@@ -81,6 +82,9 @@ export default function Whitepaper() {
               <Shield className="pointer-events-none h-3.5 w-3.5 text-fuchsia-400" /> {t("whitepaper.specs.royalty")}
             </span>
           </div>
+
+          {/* Bloque interactivo del Contrato Verificado ERC-1155 en Soneium Minato */}
+          <TestnetContractCard />
 
           {/* Botón principal de lectura / descarga con idioma dinámico */}
           <div className="relative z-30 mt-10 flex justify-center pointer-events-auto">

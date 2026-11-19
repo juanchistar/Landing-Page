@@ -70,7 +70,7 @@ export default function Ecosistema() {
   ];
 
   return (
-    <section id="ecosistema" className="relative z-10 scroll-mt-16 border-t border-white/5 py-28 overflow-x-clip">
+    <section id="ecosistema" className="relative z-10 scroll-mt-28 border-t border-white/5 py-28 overflow-x-clip">
       {/* Glow ambiental de fondo con radial-gradient (0 costo de GPU blur) */}
       <div
         aria-hidden="true"

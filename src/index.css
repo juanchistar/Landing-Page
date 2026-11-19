@@ -39,11 +39,27 @@ body {
 /* ---------- Visibilidad y Capas Garantizadas ---------- */
 main,
 section,
+article,
 footer {
   position: relative;
   z-index: 10;
   opacity: 1;
   visibility: visible;
+}
+
+/* ---------- Prevención estricta de contenidos en blanco por animaciones en mobile ---------- */
+@media (max-width: 768px), (pointer: coarse) {
+  main section,
+  main article,
+  main h1,
+  main h2,
+  main h3,
+  main p,
+  main a,
+  main button {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
 }
 
 /* ---------- Interactividad garantizada en botones y enlaces ---------- */

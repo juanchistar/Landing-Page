@@ -53,7 +53,7 @@ export default function Roadmap() {
   return (
     <section
       id="roadmap"
-      className="relative z-10 scroll-mt-16 border-t border-white/5 py-28 lg:py-32 overflow-x-clip"
+      className="relative z-10 scroll-mt-28 border-t border-white/5 py-28 lg:py-32 overflow-x-clip"
     >
       {/* Glows ambientales ligeros con radial-gradient (0 costo de GPU blur en mobile) */}
       <div

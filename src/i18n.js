@@ -15,6 +15,7 @@ const resources = {
       },
       hero: {
         badge: "El marketplace Web3 para creadores 3D",
+        orbitalPhrase: "EL MARKETPLACE WEB3 PARA CREADORES 3D • SONEIUM L2 • IP ERC-1155",
         titleLine1: "Creá, tokenizá y vendé",
         titleLine2: "tus modelos 3D on-chain",
         subtitle:
@@ -130,6 +131,24 @@ const resources = {
         button: "Leer Whitepaper",
         readButton: "Leer Whitepaper",
       },
+      testnet: {
+        pillPrefix: "Soneium Minato Testnet",
+        networkBadge: "Soneium Minato L2",
+        mvpBadge: "Alpha MVP",
+        contractLabel: "Contrato Verificado",
+        copy: "Copiar Contrato",
+        copied: "¡Copiado!",
+        viewExplorer: "Ver en Blockscout",
+        notice: "BlockMaker opera actualmente en modo Alpha MVP sobre la red de pruebas Soneium Minato.",
+      },
+      closingCta: {
+        badge: "Economía Creadora On-Chain",
+        titlePrefix: "¿Listo para tokenizar tus",
+        titleHighlight: "modelos 3D?",
+        subtitle:
+          "Conectá tu wallet, protegé tu propiedad intelectual con licencias descentralizadas y comenzá a vender en Soneium L2.",
+        primaryButton: "Lanzar DApp",
+      },
       footer: {
         copyright: "© 2026 BlockMaker. Todos los derechos reservados.",
         terms: "Términos y Condiciones",
@@ -244,6 +263,7 @@ const resources = {
       },
       hero: {
         badge: "The Web3 marketplace for 3D creators",
+        orbitalPhrase: "THE WEB3 MARKETPLACE FOR 3D CREATORS • SONEIUM L2 • ERC-1155 IP",
         titleLine1: "Create, tokenize and sell",
         titleLine2: "your 3D models on-chain",
         subtitle:
@@ -358,6 +378,24 @@ const resources = {
         download: "Download Whitepaper (PDF)",
         button: "Read Whitepaper",
         readButton: "Read Whitepaper",
+      },
+      testnet: {
+        pillPrefix: "Soneium Minato Testnet",
+        networkBadge: "Soneium Minato L2",
+        mvpBadge: "Alpha MVP",
+        contractLabel: "Verified Contract",
+        copy: "Copy Contract",
+        copied: "Copied!",
+        viewExplorer: "View on Blockscout",
+        notice: "BlockMaker is currently operating in Alpha MVP on Soneium Minato Testnet.",
+      },
+      closingCta: {
+        badge: "On-Chain Creator Economy",
+        titlePrefix: "Ready to tokenize your",
+        titleHighlight: "3D models?",
+        subtitle:
+          "Connect your wallet, protect your IP with decentralized licensing, and start selling on Soneium L2.",
+        primaryButton: "Launch DApp",
       },
       footer: {
         copyright: "© 2026 BlockMaker. All rights reserved.",
