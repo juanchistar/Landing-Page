@@ -28,17 +28,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 pointer-events-auto transition-colors duration-300 ${
         scrolled || open
           ? "border-b border-white/10 bg-[#09090b]/95 backdrop-blur-md"
-          : "border-b border-white/5 bg-[#09090b]/80 md:border-transparent md:bg-transparent"
+          : "border-b border-white/5 bg-[#09090b]/85 md:border-transparent md:bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+      <nav className="relative z-50 mx-auto flex h-16 max-w-7xl items-center justify-between px-6 pointer-events-auto">
         {/* Logo de la marca */}
         <a
           href="#"
-          className="flex items-center gap-2.5 font-semibold tracking-tight text-white group cursor-pointer"
+          className="relative z-50 flex items-center gap-2.5 font-semibold tracking-tight text-white group cursor-pointer pointer-events-auto touch-manipulation"
           onClick={() => setOpen(false)}
         >
           <img
@@ -55,7 +55,10 @@ export default function Navbar() {
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-sm text-slate-300 transition-colors hover:text-white">
+              <a
+                href={l.href}
+                className="text-sm text-slate-300 transition-colors hover:text-white pointer-events-auto touch-manipulation"
+              >
                 {l.label}
               </a>
             </li>
@@ -69,7 +72,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => i18n.changeLanguage("es")}
-              className={`transition-colors duration-200 cursor-pointer ${
+              className={`transition-colors duration-200 cursor-pointer pointer-events-auto touch-manipulation ${
                 currentLang.startsWith("es")
                   ? "text-cyan-400 font-bold"
                   : "text-slate-400 hover:text-cyan-400"
@@ -82,7 +85,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => i18n.changeLanguage("en")}
-              className={`transition-colors duration-200 cursor-pointer ${
+              className={`transition-colors duration-200 cursor-pointer pointer-events-auto touch-manipulation ${
                 currentLang.startsWith("en")
                   ? "text-cyan-400 font-bold"
                   : "text-slate-400 hover:text-cyan-400"
@@ -99,7 +102,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="BlockMaker on X (Twitter)"
-            className="text-gray-400 transition-colors duration-200 hover:text-cyan-400"
+            className="text-gray-400 transition-colors duration-200 hover:text-cyan-400 pointer-events-auto touch-manipulation"
           >
             <XTwitterIcon className="h-4 w-4" />
           </a>
@@ -108,7 +111,7 @@ export default function Navbar() {
             href={DAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-200 transition hover:bg-violet-500/20"
+            className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-200 transition hover:bg-violet-500/20 pointer-events-auto touch-manipulation"
           >
             {t("nav.launchDapp")}
           </a>
@@ -117,24 +120,24 @@ export default function Navbar() {
         {/* Botón hamburguesa móvil con área táctil cómoda (44x44px) */}
         <button
           type="button"
-          className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition-colors hover:bg-white/10 hover:text-white md:hidden cursor-pointer"
+          className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition-colors hover:bg-white/10 hover:text-white md:hidden cursor-pointer pointer-events-auto touch-manipulation"
           onClick={() => setOpen((prev) => !prev)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="h-6 w-6 pointer-events-none" /> : <Menu className="h-6 w-6 pointer-events-none" />}
         </button>
       </nav>
 
       {/* Menú desplegable para móviles con fondo sólido oscuro */}
       {open && (
-        <div className="flex max-h-[calc(100dvh-4rem)] flex-col gap-4 overflow-y-auto border-t border-white/10 bg-[#09090b] px-6 pb-6 pt-4 md:hidden shadow-2xl">
+        <div className="relative z-50 flex max-h-[calc(100svh-4rem)] flex-col gap-4 overflow-y-auto border-t border-white/10 bg-[#09090b] px-6 pb-6 pt-4 md:hidden shadow-2xl pointer-events-auto">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="py-1 text-base text-slate-300 transition-colors hover:text-white"
+              className="py-1 text-base text-slate-300 transition-colors hover:text-white pointer-events-auto touch-manipulation"
             >
               {l.label}
             </a>
@@ -147,7 +150,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => i18n.changeLanguage("es")}
-                className={`py-1 px-2 rounded cursor-pointer ${
+                className={`py-1.5 px-2.5 rounded cursor-pointer pointer-events-auto touch-manipulation ${
                   currentLang.startsWith("es") ? "bg-cyan-500/10 text-cyan-400 font-bold" : "text-slate-400"
                 }`}
               >
@@ -157,7 +160,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => i18n.changeLanguage("en")}
-                className={`py-1 px-2 rounded cursor-pointer ${
+                className={`py-1.5 px-2.5 rounded cursor-pointer pointer-events-auto touch-manipulation ${
                   currentLang.startsWith("en") ? "bg-cyan-500/10 text-cyan-400 font-bold" : "text-slate-400"
                 }`}
               >
@@ -174,7 +177,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="BlockMaker on X (Twitter)"
-              className="flex items-center gap-2 text-sm text-gray-400 transition-colors duration-200 hover:text-cyan-400"
+              className="flex items-center gap-2 text-sm text-gray-400 transition-colors duration-200 hover:text-cyan-400 pointer-events-auto touch-manipulation"
             >
               <XTwitterIcon className="h-4 w-4" />
               <span>@BlockMaker3D</span>
@@ -186,7 +189,7 @@ export default function Navbar() {
             target="_blank"
             rel="noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-xl bg-violet-600 px-4 py-3 text-center font-medium text-white shadow-lg transition hover:bg-violet-500"
+            className="mt-2 rounded-xl bg-violet-600 px-4 py-3 text-center font-medium text-white shadow-lg transition hover:bg-violet-500 pointer-events-auto touch-manipulation"
           >
             {t("nav.launchDapp")}
           </a>

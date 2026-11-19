@@ -30,16 +30,17 @@ function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden pt-16 z-10">
+    <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-16 z-10">
       {/* Escena 3D animada (poliedro / red de nodos) en el fondo del Hero.
-          pointer-events: none garantiza cero bloqueo de scroll y toques */}
+          pointer-events: none y touch-action: pan-y garantizan cero bloqueo de scroll y toques */}
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        aria-hidden="true"
+        className="hero-canvas-wrapper pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+        style={{ pointerEvents: "none", touchAction: "pan-y" }}
       >
         <WebGLErrorBoundary
           fallback={
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.18),transparent_70%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.18),transparent_70%)]" />
           }
         >
           <Suspense fallback={null}>
@@ -48,19 +49,19 @@ function Hero() {
         </WebGLErrorBoundary>
       </div>
 
-      {/* Fondo: glows ambientales + grilla sutil */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
-        <div className="absolute right-[10%] top-[55%] h-[350px] w-[350px] rounded-full bg-cyan-500/15 blur-[120px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      {/* Fondo: glows ambientales + grilla sutil (100% inerte a eventos táctiles) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 select-none">
+        <div className="pointer-events-none absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
+        <div className="pointer-events-none absolute right-[10%] top-[55%] h-[350px] w-[350px] rounded-full bg-cyan-500/15 blur-[120px]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
-      {/* Contenido del Hero sobre el 3D con z-10 */}
+      {/* Contenido interactivo del Hero por encima de todas las capas decorativas (z-30) */}
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 mx-auto max-w-5xl px-6 text-center"
+        className="relative z-30 mx-auto max-w-5xl px-6 text-center pointer-events-auto"
       >
         <motion.div
           variants={fadeUp}
@@ -88,24 +89,27 @@ function Hero() {
           {t("hero.subtitle")}
         </motion.p>
 
-        <motion.div variants={fadeUp} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <motion.div
+          variants={fadeUp}
+          className="relative z-30 mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row pointer-events-auto"
+        >
           <a
             href={DAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-4 font-semibold text-white shadow-[0_0_40px_-8px_rgba(139,92,246,0.7)] transition-all duration-300 hover:shadow-[0_0_60px_-6px_rgba(139,92,246,0.9)] hover:-translate-y-0.5"
+            className="group relative z-30 inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-4 font-semibold text-white shadow-[0_0_40px_-8px_rgba(139,92,246,0.7)] transition-all duration-300 hover:shadow-[0_0_60px_-6px_rgba(139,92,246,0.9)] hover:-translate-y-0.5 pointer-events-auto touch-manipulation cursor-pointer"
           >
-            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            <Rocket className="relative h-5 w-5" />
-            <span className="relative">{t("hero.ctaPrimary")}</span>
+            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            <Rocket className="pointer-events-none relative h-5 w-5" />
+            <span className="pointer-events-none relative">{t("hero.ctaPrimary")}</span>
           </a>
 
           <a
             href={WHITEPAPER_URL}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-8 py-4 font-semibold text-slate-200 backdrop-blur transition-all duration-300 hover:border-white/30 hover:bg-white/10"
+            className="relative z-30 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-8 py-4 font-semibold text-slate-200 backdrop-blur transition-all duration-300 hover:border-white/30 hover:bg-white/10 pointer-events-auto touch-manipulation cursor-pointer"
           >
-            <FileText className="h-5 w-5" />
-            {t("hero.ctaSecondary")}
+            <FileText className="pointer-events-none h-5 w-5" />
+            <span className="pointer-events-none">{t("hero.ctaSecondary")}</span>
           </a>
         </motion.div>
       </motion.div>
@@ -123,12 +127,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-[100dvh] bg-[#09090b] text-slate-100 antialiased selection:bg-violet-500/40">
+      <div className="relative min-h-svh bg-[#09090b] text-slate-100 antialiased selection:bg-violet-500/40">
         <Navbar />
-        <main className="relative z-10 opacity-100 visible">
+        <main className="relative z-20 opacity-100 visible">
           <Hero />
 
-          <section id="propuesta" className="relative z-10 scroll-mt-16 opacity-100 visible">
+          <section id="propuesta" className="relative z-20 scroll-mt-16 opacity-100 visible">
             <PropuestaValor />
           </section>
 

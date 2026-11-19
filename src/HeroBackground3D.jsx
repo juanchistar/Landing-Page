@@ -1,7 +1,15 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Icosahedron } from "@react-three/drei";
 import * as THREE from "three";
+
+// Desactiva el gestor de eventos internos de R3F para que nunca intercepte touch/scroll/clicks
+const NOOP_EVENTS = () => ({
+  enabled: false,
+  priority: 0,
+  compute: () => {},
+  connected: undefined,
+});
 
 /**
  * "Token" 3D: un icosaedro wireframe con nodos en cada vértice,
@@ -24,22 +32,16 @@ function TokenizedModel() {
     return [...seen.values()];
   }, []);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (!group.current) return;
-    // Rotación suave continua (con delta acotado para evitar saltos de frame)
-    group.current.rotation.y += Math.min(delta, 0.1) * 0.18;
-
-    // Reacción sutil al mouse en desktop
-    if (state.pointer) {
-      const targetX = state.pointer.y * 0.25;
-      const targetZ = -state.pointer.x * 0.2;
-      group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, targetX, 0.05);
-      group.current.rotation.z = THREE.MathUtils.lerp(group.current.rotation.z, targetZ, 0.05);
-    }
+    // Rotación suave continua (con delta acotado para evitar saltos tras pausar el loop)
+    const dt = Math.min(delta, 0.05);
+    group.current.rotation.y += dt * 0.2;
+    group.current.rotation.x = Math.sin(group.current.rotation.y * 0.7) * 0.12;
   });
 
   return (
-    <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
+    <Float speed={1.4} rotationIntensity={0.18} floatIntensity={0.45}>
       <group ref={group}>
         {/* Malla wireframe exterior */}
         <Icosahedron args={[1.6, 1]}>
@@ -49,7 +51,7 @@ function TokenizedModel() {
         {/* Nodos de la red */}
         {nodes.map((p, i) => (
           <mesh key={i} position={p}>
-            <sphereGeometry args={[0.045, 10, 10]} />
+            <sphereGeometry args={[0.045, 8, 8]} />
             <meshBasicMaterial color="#22d3ee" />
           </mesh>
         ))}
@@ -85,40 +87,115 @@ function TokenizedModel() {
 }
 
 export default function HeroBackground3D() {
-  // Detección de móvil para limitar DPR a [1, 1.5] y apagar antialias en teléfonos
-  const isMobile =
-    typeof window !== "undefined" &&
-    (window.innerWidth < 768 || (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0));
+  const wrapperRef = useRef(null);
+  const canvasElRef = useRef(null);
+  const [isInView, setIsInView] = useState(true);
+  const [isPageVisible, setIsPageVisible] = useState(true);
+  const [contextLost, setContextLost] = useState(false);
+
+  // Detección de dispositivo móvil / táctil
+  const isMobile = useMemo(() => {
+    if (typeof window === "undefined") return false;
+    return (
+      window.innerWidth < 768 ||
+      (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches)
+    );
+  }, []);
+
+  // Pausar loop de renderizado WebGL cuando el Hero sale del viewport al scrollear
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.01, rootMargin: "120px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Pausar loop si la pestaña pasa a segundo plano en el teléfono
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setIsPageVisible(!document.hidden);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange, { passive: true });
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
+
+  // Limpieza de listeners de WebGL context lost / restored al desmontar
+  useEffect(() => {
+    return () => {
+      const canvas = canvasElRef.current;
+      if (canvas && canvas.__bmCleanup) {
+        canvas.__bmCleanup();
+      }
+    };
+  }, []);
+
+  const shouldRender = isInView && isPageVisible && !contextLost;
 
   return (
-    <Canvas
-      camera={{ position: [0, 0, 6], fov: 45 }}
-      // En móviles limitamos el DPR a 1.5 máximo para evitar saturar la memoria VRAM de iOS Safari
-      dpr={isMobile ? [1, 1.5] : [1, 2]}
-      gl={{
-        antialias: !isMobile,
-        alpha: true,
-        powerPreference: "low-power",
-        preserveDrawingBuffer: false,
-        failIfMajorPerformanceCaveat: false,
-      }}
-      style={{ pointerEvents: "none", width: "100%", height: "100%" }}
-      onCreated={({ gl }) => {
-        // Manejo silencioso de pérdida de contexto WebGL
-        gl.domElement.addEventListener(
-          "webglcontextlost",
-          (e) => {
-            e.preventDefault();
-            console.warn("WebGL context lost handled gracefully");
-          },
-          false
-        );
-      }}
+    <div
+      ref={wrapperRef}
+      aria-hidden="true"
+      className="hero-canvas-wrapper pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      style={{ pointerEvents: "none", touchAction: "pan-y" }}
     >
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[3, 4, 5]} intensity={1} color="#c4b5fd" />
-      <pointLight position={[-4, -2, 3]} intensity={8} color="#22d3ee" />
-      <TokenizedModel />
-    </Canvas>
+      <Canvas
+        camera={{ position: [0, 0, 6], fov: 45 }}
+        // En móviles limitamos el DPR a [1, 1.5] para nunca saturar la GPU / VRAM
+        dpr={isMobile ? [1, 1.5] : [1, 2]}
+        shadows={false}
+        // Pausamos completamente el loop de WebGL cuando el usuario scrollea fuera del Hero
+        frameloop={shouldRender ? "always" : "never"}
+        // Evita que ocultar/mostrar la barra de direcciones móvil dispare resize en cada frame de scroll
+        resize={{ scroll: false, debounce: { scroll: 150, resize: 250 } }}
+        // Desactivamos los listeners de puntero internos de R3F para no interferir con el scroll táctil
+        events={NOOP_EVENTS}
+        gl={{
+          antialias: !isMobile,
+          alpha: true,
+          powerPreference: "low-power",
+          preserveDrawingBuffer: false,
+          failIfMajorPerformanceCaveat: false,
+          depth: true,
+          stencil: false,
+        }}
+        style={{ pointerEvents: "none", touchAction: "pan-y", width: "100%", height: "100%" }}
+        onCreated={({ gl }) => {
+          const domElement = gl.domElement;
+          canvasElRef.current = domElement;
+          domElement.style.pointerEvents = "none";
+          domElement.style.touchAction = "pan-y";
+
+          const handleContextLost = (e) => {
+            e.preventDefault();
+            setContextLost(true);
+          };
+
+          const handleContextRestored = () => {
+            setContextLost(false);
+          };
+
+          domElement.addEventListener("webglcontextlost", handleContextLost, false);
+          domElement.addEventListener("webglcontextrestored", handleContextRestored, false);
+
+          domElement.__bmCleanup = () => {
+            domElement.removeEventListener("webglcontextlost", handleContextLost, false);
+            domElement.removeEventListener("webglcontextrestored", handleContextRestored, false);
+          };
+        }}
+      >
+        <ambientLight intensity={0.45} />
+        <directionalLight position={[3, 4, 5]} intensity={1} color="#c4b5fd" />
+        <pointLight position={[-4, -2, 3]} intensity={8} color="#22d3ee" />
+        <TokenizedModel />
+      </Canvas>
+    </div>
   );
 }

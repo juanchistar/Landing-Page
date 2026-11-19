@@ -1,24 +1,32 @@
 @import "tailwindcss";
 
-/* ---------- Base Global Sólida (Previene pantalla negra / flashes) ---------- */
-html {
-  background-color: #09090b !important;
-  color: #f8fafc;
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-}
-
+/* ---------- Base Global Sólida y Scroll Nativo Fluido (iOS Safari / Android Chrome) ---------- */
+html,
 body {
   background-color: #09090b !important;
-  min-height: 100dvh;
+  color: #f8fafc;
   overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
   margin: 0;
   padding: 0;
 }
 
 #root {
   background-color: #09090b !important;
-  min-height: 100dvh;
+  min-height: 100svh;
+}
+
+/* ---------- Aislar eventos táctiles del Canvas 3D / WebGL ---------- */
+.hero-canvas-wrapper,
+.hero-canvas-wrapper *,
+.hero-canvas-wrapper canvas {
+  pointer-events: none !important;
+  touch-action: pan-y !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
 
 /* ---------- Visibilidad y Capas Garantizadas ---------- */
@@ -29,4 +37,12 @@ footer {
   z-index: 10;
   opacity: 1;
   visibility: visible;
+}
+
+/* ---------- Interactividad garantizada en botones y enlaces ---------- */
+header,
+nav,
+a,
+button {
+  touch-action: manipulation;
 }
