@@ -160,10 +160,41 @@ const resources = {
         },
       },
       whitepaper: {
-        badge: "Documentación Técnica · v1.0",
-        titlePrefix: "Fundamentos y",
-        titleHighlight: "Arquitectura",
-        text: "Descubrí los detalles técnicos detrás de BlockMaker. Explorá nuestra arquitectura de contratos inteligentes en Soneium, el modelo de almacenamiento descentralizado en IPFS y la estructura de regalías que empodera a los creadores 3D.",
+        badge: "Documentación Técnica Oficial",
+        tabs: {
+          core: "Whitepaper Principal (v1.0)",
+          addendum: "Anexo IP 3D (Sec. 08 · v1.2)",
+        },
+        core: {
+          badge: "Documentación Técnica · v1.0",
+          titlePrefix: "Fundamentos y",
+          titleHighlight: "Arquitectura",
+          text: "Descubrí los detalles técnicos detrás de BlockMaker. Explorá nuestra arquitectura de contratos inteligentes en Soneium, el modelo de almacenamiento descentralizado en IPFS y la estructura de regalías que empodera a los creadores 3D.",
+          specs: {
+            execution: "Ejecución en Soneium L2",
+            storage: "Almacenamiento Inmutable IPFS",
+            royalty: "97.5% para el Creador",
+          },
+          readButton: "Descargar Whitepaper Base (PDF)",
+          viewButton: "Ver Whitepaper v1.0",
+        },
+        addendum: {
+          badge: "Anexo Técnico del Whitepaper · Sec. 08",
+          titlePrefix: "Infraestructura de IP en 3D y",
+          titleHighlight: "Gestión de Derechos",
+          subtitle:
+            "Arquitectura de protección por capas, licenciamiento comercial on-chain y liquidación programable de regalías para la manufactura física bajo demanda en Soneium.",
+          specs: {
+            protocol: "BlockMaker Infrastructure",
+            network: "Soneium L2 (Minato / Mainnet)",
+            standards: "ERC-1155 / ERC-2981",
+            status: "v1.2 — Especificación Técnica",
+          },
+          summary:
+            "Alineado con la tesis de IP de Soneium y Sony: conecta licencias digitales con producción física local mediante defensa en 4 capas, marcas geométricas auditables y contratos de regalías sin intermediarios logísticos.",
+          readButton: "Descargar Anexo Técnico IP (PDF)",
+          viewButton: "Ver Anexo en Nueva Pestaña",
+        },
         specs: {
           execution: "Ejecución en Soneium L2",
           storage: "Almacenamiento Inmutable IPFS",
@@ -453,10 +484,41 @@ const resources = {
         },
       },
       whitepaper: {
-        badge: "Technical Documentation · v1.0",
-        titlePrefix: "Fundamentals &",
-        titleHighlight: "Architecture",
-        text: "Dive into the technical details behind BlockMaker. Explore our Smart Contract architecture on Soneium, our decentralized IPFS storage model, and the royalty structure that empowers 3D creators.",
+        badge: "Official Technical Documentation",
+        tabs: {
+          core: "Core Whitepaper (v1.0)",
+          addendum: "3D IP Addendum (Sec. 08 · v1.2)",
+        },
+        core: {
+          badge: "Technical Documentation · v1.0",
+          titlePrefix: "Fundamentals &",
+          titleHighlight: "Architecture",
+          text: "Dive into the technical details behind BlockMaker. Explore our Smart Contract architecture on Soneium, our decentralized IPFS storage model, and the royalty structure that empowers 3D creators.",
+          specs: {
+            execution: "Soneium L2 Execution",
+            storage: "IPFS Immutable Storage",
+            royalty: "97.5% Creator Royalty Split",
+          },
+          readButton: "Download Core Whitepaper (PDF)",
+          viewButton: "View Whitepaper v1.0",
+        },
+        addendum: {
+          badge: "Whitepaper Technical Addendum · Sec. 08",
+          titlePrefix: "Programmable 3D IP Infrastructure &",
+          titleHighlight: "Rights Management",
+          subtitle:
+            "Layered protection architecture, verifiable on-chain commercial licensing, and programmable royalty settlement for on-demand physical manufacturing on Soneium.",
+          specs: {
+            protocol: "BlockMaker Infrastructure",
+            network: "Soneium L2 (Minato / Mainnet)",
+            standards: "ERC-1155 / ERC-2981",
+            status: "v1.2 — Technical Spec",
+          },
+          summary:
+            "Aligned with Soneium and Sony's IP thesis: bridging digital licenses with local physical manufacturing through a 4-layer defense, auditable mesh watermarking, and intermediary-free on-chain royalty contracts.",
+          readButton: "Download IP Addendum (PDF)",
+          viewButton: "View Addendum in New Tab",
+        },
         specs: {
           execution: "Soneium L2 Execution",
           storage: "IPFS Immutable Storage",

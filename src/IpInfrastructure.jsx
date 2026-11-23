@@ -269,7 +269,7 @@ export default function IpInfrastructure() {
             </a>
 
             <a
-              href="#whitepaper"
+              href="#whitepaper-addendum"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-white/30 hover:bg-white/10 transition-colors pointer-events-auto touch-manipulation cursor-pointer"
             >
               <FileText className="h-4 w-4 pointer-events-none text-slate-400" />
