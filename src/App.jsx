@@ -3,6 +3,7 @@ import { motion, MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Rocket, FileText, ExternalLink } from "lucide-react";
 import Navbar from "./Navbar";
+import IpInfrastructure from "./IpInfrastructure";
 import PropuestaValor from "./PropuestaValor";
 import Ecosistema from "./Ecosistema";
 import Roadmap from "./Roadmap";
@@ -163,6 +164,8 @@ export default function App() {
         <Navbar />
         <main className="relative z-20 opacity-100 visible">
           <Hero isMobile={isMobile} />
+
+          <IpInfrastructure />
 
           <section id="propuesta" className="relative z-20 scroll-mt-28 opacity-100 visible overflow-x-clip">
             <PropuestaValor />

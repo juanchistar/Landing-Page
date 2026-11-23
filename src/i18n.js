@@ -7,6 +7,7 @@ const resources = {
     translation: {
       page_title: "BlockMaker | Marketplace 3D Descentralizado en Soneium",
       nav: {
+        infrastructure: "Infraestructura IP",
         propuesta: "Propuesta",
         ecosistema: "Ecosistema",
         roadmap: "Roadmap",
@@ -22,6 +23,47 @@ const resources = {
           "BlockMaker conecta a artistas 3D con coleccionistas y estudios. Propiedad verificable, regalías automáticas y un marketplace descentralizado diseñado para tu arte.",
         ctaPrimary: "Lanzar DApp",
         ctaSecondary: "Leer Whitepaper",
+      },
+      infrastructure: {
+        eyebrow: "Infraestructura de IP 3D Programable",
+        titleLine1: "Tus diseños 3D son propiedad intelectual.",
+        titleHighlight: "No solo archivos.",
+        subtitle:
+          "Los marketplaces 3D tradicionales dejan a los creadores indefensos ante la piratería en cuanto se descarga un archivo. Construido sobre Soneium, BlockMaker transforma modelos CAD y STL en activos de propiedad intelectual protegidos, trazables y programables, uniendo la propiedad digital con la fabricación física bajo demanda.",
+        cards: {
+          storage: {
+            badge: "Cero Exposición Pública",
+            title: "Almacenamiento Encriptado Token-Gated",
+            description:
+              "Los archivos STL originales nunca se exponen en URLs públicas. Los compradores inspeccionan una vista previa 3D interactiva on-chain, mientras que el archivo de fabricación de alta precisión permanece encriptado en IPFS, desbloqueándose estrictamente mediante firma criptográfica de titulares verificados de licencias ERC-1155.",
+          },
+          watermarking: {
+            badge: "Trazabilidad Anti-Piratería",
+            title: "Marca de Agua en Malla Geométrica",
+            description:
+              "Cada modelo descargado incorpora dinámicamente una firma geométrica invisible y de sub-tolerancia vinculada a la wallet del comprador y al hash de la transacción. Si un archivo se filtra fuera de la cadena, la fuente es auditable y los derechos comerciales pueden revocarse on-chain.",
+          },
+          licensing: {
+            badge: "Listo para B2B y Granjas de Impresión",
+            title: "Licencias Comerciales Verificables On-Chain",
+            description:
+              "Los creadores emiten derechos escalonados directamente desde un smart contract: pases de impresión personal o Tokens de Licencia Comercial verificables para talleres y marcas. Los fabricantes pueden demostrar autorización legal para producir y comercializar piezas físicas en cualquier lugar del mundo.",
+          },
+          streaming: {
+            badge: "Roadmap · Nivel Marcas y Estudios",
+            title: "Cloud Slicing y Transmisión Directa a Impresoras",
+            description:
+              "Diseñado para franquicias de entretenimiento y grandes titulares de IP. En lugar de distribuir mallas editables sin procesar, BlockMaker transmite instrucciones de máquina listas para imprimir adaptadas a la impresora del usuario, facilitando merchandising oficial local con cero logística y regalías ERC-2981 instantáneas (97.5% para creadores).",
+          },
+        },
+        callout: {
+          badge: "Ecosistema Soneium L2 · ERC-2981",
+          title: "Diseñado para Regalías Justas y Cero Fugas Off-Chain",
+          description:
+            "Regalías automatizadas del 97.5% para el creador y 2.5% para el protocolo aplicadas a nivel de contrato inteligente en cada minteo, reventa y pase de fabricación comercial en Soneium.",
+          primaryCta: "Lanzar DApp",
+          secondaryCta: "Leer Whitepaper",
+        },
       },
       propuesta: {
         eyebrow: "Propuesta de valor",
@@ -258,6 +300,7 @@ const resources = {
     translation: {
       page_title: "BlockMaker | Decentralized 3D Marketplace on Soneium",
       nav: {
+        infrastructure: "IP Infrastructure",
         propuesta: "Why BlockMaker",
         ecosistema: "Ecosystem",
         roadmap: "Roadmap",
@@ -273,6 +316,47 @@ const resources = {
           "BlockMaker connects 3D artists with collectors and studios. Verifiable ownership, automated royalties, and a decentralized marketplace built for your craft.",
         ctaPrimary: "Launch DApp",
         ctaSecondary: "Read Whitepaper",
+      },
+      infrastructure: {
+        eyebrow: "Programmable 3D IP Infrastructure",
+        titleLine1: "Your 3D Designs Are Intellectual Property.",
+        titleHighlight: "Not Just Files.",
+        subtitle:
+          "Traditional 3D marketplaces leave creators defenseless against piracy the second a file is downloaded. Built on Soneium, BlockMaker turns CAD and STL models into protected, traceable, and programmable IP assets—bridging digital ownership with on-demand physical manufacturing.",
+        cards: {
+          storage: {
+            badge: "Zero Public Exposure",
+            title: "Token-Gated Encrypted Storage",
+            description:
+              "Raw STL files are never exposed on public URLs. Buyers inspect an interactive 3D preview on-chain, while the high-precision manufacturing file stays encrypted on IPFS—unlocked strictly via cryptographic signature by verified ERC-1155 license holders.",
+          },
+          watermarking: {
+            badge: "Anti-Piracy Traceability",
+            title: "Geometric Mesh Watermarking",
+            description:
+              "Every downloaded model is dynamically embedded with an invisible, sub-tolerance geometric signature tied to the buyer’s wallet and transaction hash. If a file leaks off-chain, the source is auditable and commercial rights can be revoked on-chain.",
+          },
+          licensing: {
+            badge: "B2B & Print-Farm Ready",
+            title: "Verifiable On-Chain Commercial Licenses",
+            description:
+              "Creators issue tiered rights directly from one smart contract: personal print passes or verifiable Commercial License Tokens for workshops and brands. Makers can prove legal authorization to produce and sell physical goods anywhere in the world.",
+          },
+          streaming: {
+            badge: "Roadmap · Brand & Studio Grade",
+            title: "Cloud Slicing & Direct-to-Printer Streaming",
+            description:
+              "Designed for entertainment franchises and major IP holders. Instead of distributing raw editable meshes, BlockMaker streams ready-to-print machine instructions tailored to the user's printer—enabling official local merchandise with zero logistics and instant ERC-2981 royalties (97.5% to creators).",
+          },
+        },
+        callout: {
+          badge: "Soneium L2 Ecosystem · ERC-2981",
+          title: "Engineered for Fair Splits and Zero Off-Chain Leaks",
+          description:
+            "Automated 97.5% creator / 2.5% protocol royalty splits enforced at the protocol level on every mint, secondary transfer, and commercial fabrication pass on Soneium.",
+          primaryCta: "Launch dApp",
+          secondaryCta: "Technical Whitepaper",
+        },
       },
       propuesta: {
         eyebrow: "Value proposition",

@@ -13,6 +13,7 @@ export default function Navbar() {
   const currentLang = i18n.language || "es";
 
   const navLinks = [
+    { label: t("nav.infrastructure"), href: "#infrastructure" },
     { label: t("nav.propuesta"), href: "#propuesta" },
     { label: t("nav.ecosistema"), href: "#ecosistema" },
     { label: t("nav.roadmap"), href: "#roadmap" },
@@ -55,7 +56,7 @@ export default function Navbar() {
         </a>
 
         {/* Enlaces de navegación de escritorio */}
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 lg:gap-8 md:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
               <a
