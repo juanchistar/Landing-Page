@@ -60,6 +60,8 @@ export default function IpInfrastructure() {
       badgeStyle: "border-violet-500/30 bg-violet-500/10 text-violet-300",
       dotColor: "bg-violet-400",
       borderGlow: "lg:hover:border-violet-500/40",
+      footerLeft: "Soneium L2 · ERC-1155",
+      footerRight: "IPFS · Signature Gate",
     },
     {
       key: "watermarking",
@@ -72,6 +74,8 @@ export default function IpInfrastructure() {
       badgeStyle: "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-300",
       dotColor: "bg-fuchsia-400",
       borderGlow: "lg:hover:border-fuchsia-500/40",
+      footerLeft: "Audit Provenance",
+      footerRight: "Sub-Tolerance Mesh",
     },
     {
       key: "licensing",
@@ -84,6 +88,8 @@ export default function IpInfrastructure() {
       badgeStyle: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
       dotColor: "bg-cyan-400",
       borderGlow: "lg:hover:border-cyan-500/40",
+      footerLeft: "ERC-2981 Standard",
+      footerRight: "97.5% Split · On-Chain",
     },
     {
       key: "streaming",
@@ -96,6 +102,8 @@ export default function IpInfrastructure() {
       badgeStyle: "border-teal-500/30 bg-teal-500/10 text-teal-300",
       dotColor: "bg-teal-400",
       borderGlow: "lg:hover:border-teal-500/40",
+      footerLeft: "Roadmap · Enterprise",
+      footerRight: "G-Code / Machine Stream",
     },
   ];
 
@@ -193,11 +201,11 @@ export default function IpInfrastructure() {
                   </p>
                 </div>
 
-                {/* Pie de tarjeta con indicador sutil de confianza */}
+                {/* Pie de tarjeta con indicador sutil de mecanismo y estándar */}
                 <div className="mt-8 flex items-center justify-between pt-4 border-t border-white/5 text-xs text-slate-500 font-mono">
-                  <span>Soneium L2 Verified</span>
+                  <span>{pillar.footerLeft}</span>
                   <span className="text-slate-600 font-sans group-hover:text-slate-400 transition-colors">
-                    ERC-1155 · IPFS
+                    {pillar.footerRight}
                   </span>
                 </div>
               </motion.article>
@@ -214,12 +222,29 @@ export default function IpInfrastructure() {
           className="mt-10 lg:mt-12 rounded-2xl border border-white/10 bg-gradient-to-r from-violet-950/40 via-slate-900/90 to-cyan-950/40 p-6 sm:p-8 backdrop-blur-md shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left"
         >
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-3">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
-              </span>
-              {t("infrastructure.callout.badge")}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-3">
+              <a
+                href="https://soneium.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Soneium Official Website"
+                aria-label="Soneium"
+                className="inline-flex items-center opacity-85 hover:opacity-100 transition-opacity p-1"
+              >
+                <img
+                  src="/one-line-white.svg"
+                  alt="Soneium"
+                  className="h-3.5 sm:h-4 w-auto object-contain pointer-events-none select-none"
+                />
+              </a>
+              <span className="hidden sm:inline-block h-3.5 w-px bg-white/20" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
+                </span>
+                {t("infrastructure.callout.badge")}
+              </div>
             </div>
 
             <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight">

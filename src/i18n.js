@@ -29,38 +29,38 @@ const resources = {
         titleLine1: "Tus diseños 3D son propiedad intelectual.",
         titleHighlight: "No solo archivos.",
         subtitle:
-          "Los marketplaces 3D tradicionales dejan a los creadores indefensos ante la piratería en cuanto se descarga un archivo. Construido sobre Soneium, BlockMaker transforma modelos CAD y STL en activos de propiedad intelectual protegidos, trazables y programables, uniendo la propiedad digital con la fabricación física bajo demanda.",
+          "Si bien la copia local de un archivo no puede evitarse por completo una vez desencriptado, BlockMaker ofrece una defensa pragmática en capas: control de acceso criptográfico, marcas de agua geométricas auditables, licencias comerciales verificables y regalías ERC-2981 automatizadas sobre Soneium, uniendo la propiedad digital con la fabricación física bajo demanda.",
         cards: {
           storage: {
-            badge: "Cero Exposición Pública",
+            badge: "Acceso Controlado · ERC-1155",
             title: "Almacenamiento Encriptado Token-Gated",
             description:
-              "Los archivos STL originales nunca se exponen en URLs públicas. Los compradores inspeccionan una vista previa 3D interactiva on-chain, mientras que el archivo de fabricación de alta precisión permanece encriptado en IPFS, desbloqueándose estrictamente mediante firma criptográfica de titulares verificados de licencias ERC-1155.",
+              "Los archivos STL/CAD de alta precisión no se exponen en URLs públicas por defecto. Los compradores exploran una vista previa 3D interactiva primero, mientras que los archivos protegidos están resguardados tras verificación de firma criptográfica para titulares válidos de licencias ERC-1155, reconociendo que los archivos locales quedan sujetos a la manipulación del usuario una vez desencriptados.",
           },
           watermarking: {
-            badge: "Trazabilidad Anti-Piratería",
+            badge: "Capa de Trazabilidad y Auditoría",
             title: "Marca de Agua en Malla Geométrica",
             description:
-              "Cada modelo descargado incorpora dinámicamente una firma geométrica invisible y de sub-tolerancia vinculada a la wallet del comprador y al hash de la transacción. Si un archivo se filtra fuera de la cadena, la fuente es auditable y los derechos comerciales pueden revocarse on-chain.",
+              "Las descargas autorizadas pueden incorporar una firma geométrica sutil y de sub-tolerancia vinculada a la wallet del comprador y al contexto de la transacción para facilitar la auditoría de procedencia ante filtraciones, reconociendo que el remodelado profundo o remallado off-chain puede degradar las marcas geométricas.",
           },
           licensing: {
-            badge: "Listo para B2B y Granjas de Impresión",
+            badge: "Derechos Personales vs. Comerciales",
             title: "Licencias Comerciales Verificables On-Chain",
             description:
-              "Los creadores emiten derechos escalonados directamente desde un smart contract: pases de impresión personal o Tokens de Licencia Comercial verificables para talleres y marcas. Los fabricantes pueden demostrar autorización legal para producir y comercializar piezas físicas en cualquier lugar del mundo.",
+              "Los creadores pueden distinguir derechos de impresión personal de Tokens de Licencia Comercial verificables para talleres, makers y marcas que producen bienes físicos, permitiendo una prueba de licencia clara y regalías ERC-2981 automatizadas (97.5% creador / 2.5% tesorería).",
           },
           streaming: {
-            badge: "Roadmap · Nivel Marcas y Estudios",
+            badge: "Roadmap · IP Empresarial",
             title: "Cloud Slicing y Transmisión Directa a Impresoras",
             description:
-              "Diseñado para franquicias de entretenimiento y grandes titulares de IP. En lugar de distribuir mallas editables sin procesar, BlockMaker transmite instrucciones de máquina listas para imprimir adaptadas a la impresora del usuario, facilitando merchandising oficial local con cero logística y regalías ERC-2981 instantáneas (97.5% para creadores).",
+              "Planificado para estudios y grandes titulares de IP que buscan un control más estricto sobre mallas fuente editables: transmitir instrucciones de corte listas para imprimir en lugar de archivos editables sin procesar, impulsando merchandising localizado bajo demanda y flujos inmediatos de regalías on-chain.",
           },
         },
         callout: {
           badge: "Ecosistema Soneium L2 · ERC-2981",
-          title: "Diseñado para Regalías Justas y Cero Fugas Off-Chain",
+          title: "Diseñado para Licencias Verificables y Regalías Transparentes",
           description:
-            "Regalías automatizadas del 97.5% para el creador y 2.5% para el protocolo aplicadas a nivel de contrato inteligente en cada minteo, reventa y pase de fabricación comercial en Soneium.",
+            "División automatizada del 97.5% para el creador y 2.5% para la tesorería aplicada a nivel de contrato inteligente en cada minteo, reventa y pase de fabricación comercial en Soneium.",
           primaryCta: "Lanzar DApp",
           secondaryCta: "Leer Whitepaper",
         },
@@ -322,38 +322,38 @@ const resources = {
         titleLine1: "Your 3D Designs Are Intellectual Property.",
         titleHighlight: "Not Just Files.",
         subtitle:
-          "Traditional 3D marketplaces leave creators defenseless against piracy the second a file is downloaded. Built on Soneium, BlockMaker turns CAD and STL models into protected, traceable, and programmable IP assets—bridging digital ownership with on-demand physical manufacturing.",
+          "While local file copying cannot be completely prevented once decrypted, BlockMaker delivers a pragmatic layered defense: cryptographic access gating, auditable mesh watermarking, verifiable commercial licensing, and automated ERC-2981 royalties built on Soneium—bridging digital ownership with on-demand physical manufacturing.",
         cards: {
           storage: {
-            badge: "Zero Public Exposure",
+            badge: "Controlled Access · ERC-1155",
             title: "Token-Gated Encrypted Storage",
             description:
-              "Raw STL files are never exposed on public URLs. Buyers inspect an interactive 3D preview on-chain, while the high-precision manufacturing file stays encrypted on IPFS—unlocked strictly via cryptographic signature by verified ERC-1155 license holders.",
+              "High-precision STL/CAD files are not exposed on public URLs by default. Buyers explore an interactive 3D preview first, while protected files are gated behind cryptographic signature verification for valid ERC-1155 license holders—recognizing that local files remain subject to user handling once decrypted.",
           },
           watermarking: {
-            badge: "Anti-Piracy Traceability",
+            badge: "Traceability & Audit Layer",
             title: "Geometric Mesh Watermarking",
             description:
-              "Every downloaded model is dynamically embedded with an invisible, sub-tolerance geometric signature tied to the buyer’s wallet and transaction hash. If a file leaks off-chain, the source is auditable and commercial rights can be revoked on-chain.",
+              "Authorized downloads can embed a subtle, sub-tolerance geometric signature tied to the buyer's wallet and transaction context to aid provenance auditing if a leak occurs—while acknowledging that heavy mesh re-modeling or remeshing off-chain can degrade geometric watermarks.",
           },
           licensing: {
-            badge: "B2B & Print-Farm Ready",
+            badge: "Personal vs. Commercial Rights",
             title: "Verifiable On-Chain Commercial Licenses",
             description:
-              "Creators issue tiered rights directly from one smart contract: personal print passes or verifiable Commercial License Tokens for workshops and brands. Makers can prove legal authorization to produce and sell physical goods anywhere in the world.",
+              "Creators can distinguish personal printing rights from verifiable Commercial License Tokens for workshops, makers, and brands producing physical goods—enabling clear licensing proof and automated ERC-2981 royalties (97.5% creator / 2.5% treasury split).",
           },
           streaming: {
-            badge: "Roadmap · Brand & Studio Grade",
+            badge: "Roadmap · Enterprise IP",
             title: "Cloud Slicing & Direct-to-Printer Streaming",
             description:
-              "Designed for entertainment franchises and major IP holders. Instead of distributing raw editable meshes, BlockMaker streams ready-to-print machine instructions tailored to the user's printer—enabling official local merchandise with zero logistics and instant ERC-2981 royalties (97.5% to creators).",
+              "Planned for studios and major IP holders seeking tighter control over editable source meshes: streaming printer-ready slicing instructions rather than raw editable files to support localized on-demand merchandise and instant on-chain royalty flows.",
           },
         },
         callout: {
           badge: "Soneium L2 Ecosystem · ERC-2981",
-          title: "Engineered for Fair Splits and Zero Off-Chain Leaks",
+          title: "Engineered for Verifiable Licensing and Fair Royalty Splits",
           description:
-            "Automated 97.5% creator / 2.5% protocol royalty splits enforced at the protocol level on every mint, secondary transfer, and commercial fabrication pass on Soneium.",
+            "Automated 97.5% creator / 2.5% treasury splits enforced at the smart contract level on every mint, secondary transfer, and commercial fabrication license on Soneium.",
           primaryCta: "Launch dApp",
           secondaryCta: "Technical Whitepaper",
         },
