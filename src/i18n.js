@@ -69,7 +69,7 @@ const resources = {
         eyebrow: "ALINEACIÓN CON SONEIUM ENTERTAINMENT & IP",
         title: "De la Protección de IP a la Mercancía Bajo Demanda y la Co-Creación de Fans",
         lead:
-          "A medida que el entretenimiento en Soneium evoluciona de coleccionables aislados hacia utilidad real, derechos de propiedad intelectual verificables y co-creación comunitaria, BlockMaker conecta la propiedad digital con la manufactura física en el mundo real. Priorizamos una incorporación fluida para que creadores, fans y talleres participen sin complejidad innecesaria de Web3, mantenemos una hoja de ruta clara de emisión de tokens alineada al crecimiento del ecosistema, y estamos plenamente preparados para integrarnos al portal Play Onchain de Sony Group.",
+          "A medida que el entretenimiento en Soneium evoluciona de coleccionables aislados hacia utilidad real, derechos de propiedad intelectual verificables y co-creación comunitaria, BlockMaker conecta la propiedad digital con la manufactura física en el mundo real. Priorizamos una incorporación fluida para que creadores, fans y talleres participen sin complejidad innecesaria de Web3, mantenemos una hoja de ruta clara de emisión de tokens alineada al crecimiento del ecosistema y diseñamos la plataforma para integrarse de forma natural en el ecosistema Soneium y sus portales de aplicaciones onchain.",
         pillars: {
           merchandise: {
             badge: "Consumer & IP Fit",
@@ -86,11 +86,11 @@ const resources = {
             footer: "UX Abstraída · Enfoque Maker",
           },
           tokenRoadmap: {
-            badge: "Ecosystem Alignment",
-            title: "Hoja de Ruta de Tokens y Play Onchain",
+            badge: "ECOSYSTEM ALIGNMENT",
+            title: "Hoja de Ruta de Tokens y Ecosistema Soneium",
             copy:
-              "Respaldado por una hoja de ruta definida de emisión de tokens que impulsa la utilidad y gobernanza en Soneium, con total preparación para listarse en el portal Play Onchain de Sony Group.",
-            footer: "Sony Group Play Onchain · Utilidad",
+              "Respaldado por una hoja de ruta definida de emisión de tokens que impulsa la utilidad y la participación en Soneium, con arquitectura preparada para sumarse a directorios y portales de aplicaciones onchain del ecosistema.",
+            footer: "Soneium Ecosystem · Utility Roadmap",
           },
         },
       },
@@ -422,7 +422,7 @@ const resources = {
         eyebrow: "ALIGNED WITH SONEIUM ENTERTAINMENT & IP",
         title: "From IP Protection to On-Demand Merchandise & Fan Co-Creation",
         lead:
-          "As entertainment on Soneium shifts from isolated collectibles to utility, verifiable IP rights, and community co-creation, BlockMaker connects digital ownership with real-world physical production. We prioritize low-friction onboarding so creators, fans, and workshops can participate without unnecessary Web3 complexity, maintain a clear token issuance roadmap aligned with ecosystem growth, and welcome listing on Sony Group's Play Onchain portal.",
+          "As entertainment on Soneium shifts from isolated collectibles to utility, verifiable IP rights, and community co-creation, BlockMaker bridges digital ownership with real-world physical production. We prioritize low-friction onboarding so creators, fans, and workshops can participate without unnecessary Web3 complexity, maintain a clear token issuance roadmap aligned with ecosystem growth, and structure the platform to integrate naturally into the Soneium ecosystem and its onchain app portals.",
         pillars: {
           merchandise: {
             badge: "Consumer & IP Fit",
@@ -439,11 +439,11 @@ const resources = {
             footer: "Abstracted UX · Maker-First",
           },
           tokenRoadmap: {
-            badge: "Ecosystem Alignment",
-            title: "Token Roadmap & Play Onchain Readiness",
+            badge: "ECOSYSTEM ALIGNMENT",
+            title: "Token Roadmap & Soneium Ecosystem",
             copy:
-              "Backed by a defined token issuance roadmap supporting ecosystem utility and growth on Soneium, with full readiness to list on Sony Group's Play Onchain portal.",
-            footer: "Sony Group Play Onchain · Token Utility",
+              "Backed by a defined token issuance roadmap supporting utility and participation on Soneium, with architecture ready to integrate into onchain app portals across the ecosystem.",
+            footer: "Soneium Ecosystem · Utility Roadmap",
           },
         },
       },
