@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Rocket, FileText, ExternalLink } from "lucide-react";
 import Navbar from "./Navbar";
 import IpInfrastructure from "./IpInfrastructure";
+import SoneiumAlignment from "./SoneiumAlignment";
 import PropuestaValor from "./PropuestaValor";
 import Ecosistema from "./Ecosistema";
 import Roadmap from "./Roadmap";
@@ -166,6 +167,8 @@ export default function App() {
           <Hero isMobile={isMobile} />
 
           <IpInfrastructure />
+
+          <SoneiumAlignment />
 
           <section id="propuesta" className="relative z-20 scroll-mt-28 opacity-100 visible overflow-x-clip">
             <PropuestaValor />

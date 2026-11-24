@@ -65,6 +65,35 @@ const resources = {
           secondaryCta: "Leer Whitepaper",
         },
       },
+      soneiumAlignment: {
+        eyebrow: "ALINEACIÓN CON SONEIUM ENTERTAINMENT & IP",
+        title: "De la Protección de IP a la Mercancía Bajo Demanda y la Co-Creación de Fans",
+        lead:
+          "A medida que el entretenimiento en Soneium evoluciona de coleccionables aislados hacia utilidad real, derechos de propiedad intelectual verificables y co-creación comunitaria, BlockMaker conecta la propiedad digital con la manufactura física en el mundo real. Priorizamos una incorporación fluida para que creadores, fans y talleres participen sin complejidad innecesaria de Web3, mantenemos una hoja de ruta clara de emisión de tokens alineada al crecimiento del ecosistema, y estamos plenamente preparados para integrarnos al portal Play Onchain de Sony Group.",
+        pillars: {
+          merchandise: {
+            badge: "Consumer & IP Fit",
+            title: "Mercancía y Co-Creación de Fans",
+            copy:
+              "Permite a titulares de IP, creadores y comunidades transformar activos 3D en mercancía física licenciada y piezas co-creadas, con división automatizada de regalías vía ERC-2981 (97.5% creador / 2.5% protocolo).",
+            footer: "ERC-2981 Royalties · 97.5% / 2.5%",
+          },
+          onboarding: {
+            badge: "Accessible Flow",
+            title: "Onboarding y UX sin Fricción",
+            copy:
+              "Diseñado para abstraer fricciones innecesarias de Web3, permitiendo que makers y usuarios cotidianos se concentren en crear, licenciar y producir físicamente en lugar de lidiar con mecánicas complejas de wallets.",
+            footer: "UX Abstraída · Enfoque Maker",
+          },
+          tokenRoadmap: {
+            badge: "Ecosystem Alignment",
+            title: "Hoja de Ruta de Tokens y Play Onchain",
+            copy:
+              "Respaldado por una hoja de ruta definida de emisión de tokens que impulsa la utilidad y gobernanza en Soneium, con total preparación para listarse en el portal Play Onchain de Sony Group.",
+            footer: "Sony Group Play Onchain · Utilidad",
+          },
+        },
+      },
       propuesta: {
         eyebrow: "Propuesta de valor",
         titlePrefix: "Por qué elegir",
@@ -387,6 +416,35 @@ const resources = {
             "Automated 97.5% creator / 2.5% treasury splits enforced at the smart contract level on every mint, secondary transfer, and commercial fabrication license on Soneium.",
           primaryCta: "Launch dApp",
           secondaryCta: "Technical Whitepaper",
+        },
+      },
+      soneiumAlignment: {
+        eyebrow: "ALIGNED WITH SONEIUM ENTERTAINMENT & IP",
+        title: "From IP Protection to On-Demand Merchandise & Fan Co-Creation",
+        lead:
+          "As entertainment on Soneium shifts from isolated collectibles to utility, verifiable IP rights, and community co-creation, BlockMaker connects digital ownership with real-world physical production. We prioritize low-friction onboarding so creators, fans, and workshops can participate without unnecessary Web3 complexity, maintain a clear token issuance roadmap aligned with ecosystem growth, and welcome listing on Sony Group's Play Onchain portal.",
+        pillars: {
+          merchandise: {
+            badge: "Consumer & IP Fit",
+            title: "Merchandise & Fan Co-Creation",
+            copy:
+              "Enables IP holders, creators, and communities to turn 3D assets into licensed physical merchandise and co-created pieces—with automated ERC-2981 royalty splits (97.5% creator / 2.5% protocol).",
+            footer: "ERC-2981 Royalties · 97.5% / 2.5%",
+          },
+          onboarding: {
+            badge: "Accessible Flow",
+            title: "Low-Friction Onboarding & UX",
+            copy:
+              "Designed to abstract unnecessary crypto friction so makers and everyday users focus on creating, licensing, and manufacturing rather than complex wallet mechanics.",
+            footer: "Abstracted UX · Maker-First",
+          },
+          tokenRoadmap: {
+            badge: "Ecosystem Alignment",
+            title: "Token Roadmap & Play Onchain Readiness",
+            copy:
+              "Backed by a defined token issuance roadmap supporting ecosystem utility and growth on Soneium, with full readiness to list on Sony Group's Play Onchain portal.",
+            footer: "Sony Group Play Onchain · Token Utility",
+          },
         },
       },
       propuesta: {
