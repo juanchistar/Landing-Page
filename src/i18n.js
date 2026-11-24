@@ -162,7 +162,9 @@ const resources = {
           p2: {
             title: "Mainnet y Experiencia de Usuario",
             items: [
-              "Lanzamiento en la red principal (Mainnet) de Soneium.",
+              "Lanzamiento en Soneium Mainnet con entrega encriptada de archivos IPFS token-gated.",
+              "Licencias Comerciales Verificables On-Chain (uso personal vs. talleres y marcas) con regalías ERC-2981.",
+              "Pipeline de marcas de agua geométricas en malla para auditoría de procedencia en descargas.",
               "Storefronts: Perfiles de creadores enlazados a ENS (ej. creador.eth).",
               "Account Abstraction: Inicios de sesión sociales y transacciones sin gas para usuarios no técnicos.",
               "Integración de rampas Fiat (tarjetas de crédito a stablecoins).",
@@ -175,6 +177,7 @@ const resources = {
               "Minería de Liquidez y Airdrops retroactivos para early adopters.",
               "Activación de pools de Staking para reducción de fees.",
               "Split Contracts: Distribución automática de ganancias para diseños colaborativos.",
+              "Piloto Enterprise: Cloud Slicing y transmisión directa a impresoras (G-code sin exponer mallas editables).",
             ],
           },
           p4: {
@@ -515,7 +518,9 @@ const resources = {
           p2: {
             title: "Mainnet & User Experience",
             items: [
-              "Launch on Soneium Mainnet.",
+              "Launch on Soneium Mainnet with token-gated encrypted IPFS file delivery.",
+              "Verifiable On-Chain Commercial Licenses (personal vs. workshop/brand rights) with ERC-2981 royalties.",
+              "Geometric mesh watermarking pipeline for provenance auditing of authorized downloads.",
               "Storefronts: creator profiles linked to ENS (e.g. creator.eth).",
               "Account Abstraction: social logins and gasless transactions for non-crypto-native users.",
               "Fiat On-Ramps integration (credit cards to stablecoins).",
@@ -528,6 +533,7 @@ const resources = {
               "Liquidity Mining and retroactive Airdrops for early adopters.",
               "Staking pools activation for fee reductions.",
               "Split Contracts: automated revenue sharing for collaborative designs.",
+              "Enterprise IP pilot: Cloud Slicing & Direct-to-Printer Streaming for studios and brands (G-code without raw meshes).",
             ],
           },
           p4: {
