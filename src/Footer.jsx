@@ -64,6 +64,31 @@ export default function Footer() {
 
           <span className="hidden h-4 w-px bg-white/10 sm:inline-block" aria-hidden="true" />
 
+          {/* Acceso discreto a la Tesis Estratégica (EN / ES) */}
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-slate-400">
+            <a
+              href="/docs/blockmaker-strategic-thesis-en.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-cyan-400"
+            >
+              Strategic Thesis (EN)
+            </a>
+            <span className="text-slate-600 select-none" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="/docs/blockmaker-tesis-estrategica-es.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-cyan-400"
+            >
+              Tesis Estratégica (ES)
+            </a>
+          </div>
+
+          <span className="hidden h-4 w-px bg-white/10 sm:inline-block" aria-hidden="true" />
+
           {/* Grupo de contacto oficial y redes */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             {/* Correo de contacto oficial */}
