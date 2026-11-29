@@ -12,6 +12,7 @@ const resources = {
         ecosistema: "Ecosistema",
         roadmap: "Roadmap",
         whitepaper: "Whitepaper",
+        paymaker: "PayMaker",
         launchDapp: "Lanzar DApp",
       },
       hero: {
@@ -246,6 +247,32 @@ const resources = {
         viewExplorer: "Ver en Blockscout",
         notice: "BlockMaker opera actualmente en modo Alpha MVP sobre la red de pruebas Soneium Minato.",
       },
+      paymaker: {
+        badge: "PayMaker · Gateway de Cobros On-Chain",
+        titlePrefix: "Cobrá en USDC sobre",
+        titleHighlight: "Soneium Minato",
+        subtitle:
+          "Diseñado para creadores 3D, talleres de impresión y comercios Web3. PayMaker procesa cobros on-chain en USDC / mUSDC sobre Soneium Minato Testnet (Chain ID 1946) con split automático 99% comercio / 1% fee y recibos verificables.",
+        highlights: {
+          network: {
+            label: "USDC / mUSDC",
+            title: "Soneium Minato Testnet",
+            desc: "Pagos nativos en stablecoin sobre Chain ID 1946 con confirmación rápida y bajo gas.",
+          },
+          split: {
+            label: "Split On-Chain",
+            title: "99% Comercio / 1% Fee",
+            desc: "Liquidación directa a la wallet del comercio en cada cobro, sin intermediarios.",
+          },
+          receipts: {
+            label: "Trazabilidad",
+            title: "Recibos Verificables",
+            desc: "Comprobantes on-chain auditables con historial en tiempo real en el dashboard.",
+          },
+        },
+        ctaPrimary: "Abrir PayMaker",
+        ctaSecondary: "Ir al Dashboard",
+      },
       closingCta: {
         badge: "Economía Creadora On-Chain",
         titlePrefix: "¿Listo para tokenizar tus",
@@ -368,6 +395,7 @@ const resources = {
         ecosistema: "Ecosystem",
         roadmap: "Roadmap",
         whitepaper: "Whitepaper",
+        paymaker: "PayMaker",
         launchDapp: "Launch DApp",
       },
       hero: {
@@ -601,6 +629,32 @@ const resources = {
         copied: "Copied!",
         viewExplorer: "View on Blockscout",
         notice: "BlockMaker is currently operating in Alpha MVP on Soneium Minato Testnet.",
+      },
+      paymaker: {
+        badge: "PayMaker · On-Chain Payment Gateway",
+        titlePrefix: "Accept USDC Payments on",
+        titleHighlight: "Soneium Minato",
+        subtitle:
+          "Built for 3D creators, print farms, and Web3 merchants. PayMaker enables on-chain USDC / mUSDC checkout on Soneium Minato Testnet (Chain ID 1946) with a 99% merchant / 1% fee split and verifiable receipts.",
+        highlights: {
+          network: {
+            label: "USDC / mUSDC",
+            title: "Soneium Minato Testnet",
+            desc: "Native stablecoin checkout on Chain ID 1946 with fast settlement and near-zero gas.",
+          },
+          split: {
+            label: "Smart Contract Split",
+            title: "99% Merchant / 1% Fee",
+            desc: "Direct settlement to the merchant wallet on every payment without intermediaries.",
+          },
+          receipts: {
+            label: "Proof of Payment",
+            title: "Verifiable Receipts",
+            desc: "Auditable on-chain receipts with real-time order tracking in the merchant dashboard.",
+          },
+        },
+        ctaPrimary: "Open PayMaker",
+        ctaSecondary: "Merchant Dashboard",
       },
       closingCta: {
         badge: "On-Chain Creator Economy",

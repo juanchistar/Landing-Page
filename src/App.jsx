@@ -9,6 +9,7 @@ import PropuestaValor from "./PropuestaValor";
 import Ecosistema from "./Ecosistema";
 import Roadmap from "./Roadmap";
 import Whitepaper from "./Whitepaper";
+import PayMakerSection from "./PayMakerSection";
 import ClosingCta from "./ClosingCta";
 import Footer from "./Footer";
 import WebGLErrorBoundary from "./WebGLErrorBoundary";
@@ -179,6 +180,8 @@ export default function App() {
           <Roadmap />
 
           <Whitepaper />
+
+          <PayMakerSection />
 
           <ClosingCta />
         </main>

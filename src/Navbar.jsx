@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ExternalLink } from "lucide-react";
 import XTwitterIcon from "./XTwitterIcon";
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
@@ -18,6 +18,7 @@ export default function Navbar() {
     { label: t("nav.ecosistema"), href: "#ecosistema" },
     { label: t("nav.roadmap"), href: "#roadmap" },
     { label: t("nav.whitepaper"), href: "#whitepaper" },
+    { label: t("nav.paymaker"), href: "https://pay.blockmaker.xyz", external: true },
   ];
 
   useEffect(() => {
@@ -56,14 +57,18 @@ export default function Navbar() {
         </a>
 
         {/* Enlaces de navegación de escritorio */}
-        <ul className="hidden items-center gap-6 lg:gap-8 md:flex">
+        <ul className="hidden items-center gap-5 lg:gap-7 md:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="text-sm text-slate-300 transition-colors hover:text-white pointer-events-auto touch-manipulation"
+                {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={`inline-flex items-center gap-1 text-sm transition-colors pointer-events-auto touch-manipulation ${
+                  l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
+                }`}
               >
-                {l.label}
+                <span>{l.label}</span>
+                {l.external && <ExternalLink className="h-3 w-3 opacity-75" />}
               </a>
             </li>
           ))}
@@ -140,10 +145,14 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
+              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               onClick={() => setOpen(false)}
-              className="py-1 text-base text-slate-300 transition-colors hover:text-white pointer-events-auto touch-manipulation"
+              className={`inline-flex items-center gap-1.5 py-1 text-base transition-colors pointer-events-auto touch-manipulation ${
+                l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
+              }`}
             >
-              {l.label}
+              <span>{l.label}</span>
+              {l.external && <ExternalLink className="h-3.5 w-3.5 opacity-75" />}
             </a>
           ))}
 
