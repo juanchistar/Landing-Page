@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Menu, X, ExternalLink } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import XTwitterIcon from "./XTwitterIcon";
+import PayMakerLogo from "./PayMakerLogo";
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
 
@@ -63,12 +64,12 @@ export default function Navbar() {
               <a
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`inline-flex items-center gap-1 text-sm transition-colors pointer-events-auto touch-manipulation ${
+                className={`inline-flex items-center gap-1.5 text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
                   l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
                 }`}
               >
                 <span>{l.label}</span>
-                {l.external && <ExternalLink className="h-3 w-3 opacity-75" />}
+                {l.external && <PayMakerLogo className="h-[17px] w-auto shrink-0" />}
               </a>
             </li>
           ))}
@@ -151,8 +152,8 @@ export default function Navbar() {
                 l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
               }`}
             >
-              <span>{l.label}</span>
-              {l.external && <ExternalLink className="h-3.5 w-3.5 opacity-75" />}
+              <span className="leading-none">{l.label}</span>
+              {l.external && <PayMakerLogo className="h-[18px] w-auto shrink-0" />}
             </a>
           ))}
 

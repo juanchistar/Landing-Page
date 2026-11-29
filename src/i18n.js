@@ -169,6 +169,7 @@ const resources = {
               "Storefronts: Perfiles de creadores enlazados a ENS (ej. creador.eth).",
               "Account Abstraction: Inicios de sesión sociales y transacciones sin gas para usuarios no técnicos.",
               "Integración de rampas Fiat (tarjetas de crédito a stablecoins).",
+              "Integración nativa de PayMaker (pay.blockmaker.xyz) como método de pago no custodial en USDC con liquidación automática 99% / 1% dentro de la dApp de BlockMaker.",
             ],
           },
           p3: {
@@ -552,6 +553,7 @@ const resources = {
               "Storefronts: creator profiles linked to ENS (e.g. creator.eth).",
               "Account Abstraction: social logins and gasless transactions for non-crypto-native users.",
               "Fiat On-Ramps integration (credit cards to stablecoins).",
+              "Native integration of PayMaker (pay.blockmaker.xyz) as a non-custodial USDC payment method with automated 99% / 1% settlement inside the BlockMaker dApp.",
             ],
           },
           p3: {
