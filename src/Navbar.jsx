@@ -40,31 +40,37 @@ export default function Navbar() {
           : "border-b border-white/5 bg-[#09090b]/85 md:border-transparent md:bg-transparent"
       }`}
     >
-      <nav className="relative z-50 mx-auto flex h-16 max-w-7xl items-center justify-between px-6 pointer-events-auto">
+      <nav className="relative z-50 mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 pointer-events-auto">
         {/* Logo de la marca */}
         <a
           href="#"
-          className="relative z-50 flex items-center gap-2.5 font-semibold tracking-tight text-white group cursor-pointer pointer-events-auto touch-manipulation"
+          className="relative z-50 flex shrink-0 items-center gap-3 font-bold tracking-tight text-white group cursor-pointer pointer-events-auto touch-manipulation"
           onClick={() => setOpen(false)}
         >
           <img
             src="/logo.png"
             alt="BlockMaker Logo"
-            className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-10 sm:h-11 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="text-lg">
-            Block<span className="text-violet-400">Maker</span>
+          <span className="text-xl sm:text-2xl leading-none tracking-tight text-white">
+            Block
+            <span
+              className="bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
+              style={{ WebkitTextFillColor: "transparent" }}
+            >
+              Maker
+            </span>
           </span>
         </a>
 
         {/* Enlaces de navegación de escritorio */}
-        <ul className="hidden items-center gap-5 lg:gap-7 md:flex">
+        <ul className="hidden items-center gap-3.5 lg:gap-5 xl:gap-7 md:flex whitespace-nowrap">
           {navLinks.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`inline-flex items-center gap-1.5 text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
+                className={`inline-flex items-center gap-1.5 text-[13px] lg:text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
                   l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -76,7 +82,7 @@ export default function Navbar() {
         </ul>
 
         {/* Zona derecha: Selector de idioma, X y botón DApp en escritorio */}
-        <div className="hidden md:flex md:items-center md:gap-5">
+        <div className="hidden shrink-0 whitespace-nowrap md:flex md:items-center md:gap-3.5 lg:gap-5">
           {/* Selector minimalista ES / EN */}
           <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider">
             <button
@@ -121,7 +127,7 @@ export default function Navbar() {
             href={DAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-200 transition hover:bg-violet-500/20 pointer-events-auto touch-manipulation"
+            className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-3.5 lg:px-4 py-2 text-xs lg:text-sm font-medium text-violet-200 transition hover:bg-violet-500/20 pointer-events-auto touch-manipulation"
           >
             {t("nav.launchDapp")}
           </a>
@@ -141,7 +147,7 @@ export default function Navbar() {
 
       {/* Menú desplegable para móviles con fondo sólido oscuro */}
       {open && (
-        <div className="relative z-50 flex max-h-[calc(100svh-4rem)] flex-col gap-4 overflow-y-auto border-t border-white/10 bg-[#09090b] px-6 pb-6 pt-4 md:hidden shadow-2xl pointer-events-auto">
+        <div className="relative z-50 flex max-h-[calc(100svh-4.5rem)] flex-col gap-4 overflow-y-auto border-t border-white/10 bg-[#09090b] px-6 pb-6 pt-4 md:hidden shadow-2xl pointer-events-auto">
           {navLinks.map((l) => (
             <a
               key={l.href}
