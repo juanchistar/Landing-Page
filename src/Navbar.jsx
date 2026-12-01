@@ -20,7 +20,7 @@ export default function Navbar() {
     { label: t("nav.roadmap"), href: "#roadmap" },
     { label: t("nav.whitepaper"), href: "#whitepaper" },
     { label: t("nav.paymaker"), href: "https://pay.blockmaker.xyz", external: true },
-    { label: t("nav.animaker"), comingSoon: true },
+    { label: t("nav.animaker"), href: "#animaker", animaker: true },
   ];
 
   useEffect(() => {
@@ -68,30 +68,31 @@ export default function Navbar() {
         <ul className="hidden items-center gap-3 lg:gap-4 xl:gap-6 md:flex whitespace-nowrap">
           {navLinks.map((l) => (
             <li key={l.label}>
-              {l.comingSoon ? (
-                <span
-                  aria-disabled="true"
-                  className="inline-flex items-center gap-1.5 text-[13px] lg:text-sm leading-none font-medium text-cyan-300/90 cursor-default select-none pointer-events-auto"
-                >
-                  <span>{l.label}</span>
+              <a
+                href={l.href}
+                {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                onClick={
+                  l.animaker
+                    ? (e) => {
+                        e.preventDefault();
+                        document.getElementById("animaker")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    : undefined
+                }
+                className={`inline-flex items-center gap-1.5 text-[13px] lg:text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
+                  l.external || l.animaker ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
+                }`}
+              >
+                <span>{l.label}</span>
+                {l.external && <PayMakerLogo className="h-[17px] w-auto shrink-0" />}
+                {l.animaker && (
                   <img
                     src="/animaker-logo.png"
                     alt="AniMaker"
                     className="h-[19px] w-auto shrink-0 object-contain"
                   />
-                </span>
-              ) : (
-                <a
-                  href={l.href}
-                  {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={`inline-flex items-center gap-1.5 text-[13px] lg:text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
-                    l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
-                  }`}
-                >
-                  <span>{l.label}</span>
-                  {l.external && <PayMakerLogo className="h-[17px] w-auto shrink-0" />}
-                </a>
-              )}
+                )}
+              </a>
             </li>
           ))}
         </ul>
@@ -163,35 +164,33 @@ export default function Navbar() {
       {/* Menú desplegable para móviles con fondo sólido oscuro */}
       {open && (
         <div className="relative z-50 flex max-h-[calc(100svh-4.5rem)] flex-col gap-4 overflow-y-auto border-t border-white/10 bg-[#09090b] px-6 pb-6 pt-4 md:hidden shadow-2xl pointer-events-auto">
-          {navLinks.map((l) =>
-            l.comingSoon ? (
-              <span
-                key={l.label}
-                aria-disabled="true"
-                className="inline-flex items-center gap-1.5 py-1 text-base font-medium text-cyan-300/90 cursor-default select-none pointer-events-auto"
-              >
-                <span className="leading-none">{l.label}</span>
+          {navLinks.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              onClick={(e) => {
+                if (l.animaker) {
+                  e.preventDefault();
+                  document.getElementById("animaker")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+                setOpen(false);
+              }}
+              className={`inline-flex items-center gap-1.5 py-1 text-base transition-colors pointer-events-auto touch-manipulation ${
+                l.external || l.animaker ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
+              }`}
+            >
+              <span className="leading-none">{l.label}</span>
+              {l.external && <PayMakerLogo className="h-[18px] w-auto shrink-0" />}
+              {l.animaker && (
                 <img
                   src="/animaker-logo.png"
                   alt="AniMaker"
                   className="h-5 w-auto shrink-0 object-contain"
                 />
-              </span>
-            ) : (
-              <a
-                key={l.label}
-                href={l.href}
-                {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                onClick={() => setOpen(false)}
-                className={`inline-flex items-center gap-1.5 py-1 text-base transition-colors pointer-events-auto touch-manipulation ${
-                  l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
-                }`}
-              >
-                <span className="leading-none">{l.label}</span>
-                {l.external && <PayMakerLogo className="h-[18px] w-auto shrink-0" />}
-              </a>
-            )
-          )}
+              )}
+            </a>
+          ))}
 
           {/* Selector de idioma en móvil */}
           <div className="flex items-center justify-between border-t border-white/10 pt-3">

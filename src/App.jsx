@@ -10,6 +10,7 @@ import Ecosistema from "./Ecosistema";
 import Roadmap from "./Roadmap";
 import Whitepaper from "./Whitepaper";
 import PayMakerSection from "./PayMakerSection";
+import AniMakerSection from "./AniMakerSection";
 import ClosingCta from "./ClosingCta";
 import Footer from "./Footer";
 import WebGLErrorBoundary from "./WebGLErrorBoundary";
@@ -182,6 +183,8 @@ export default function App() {
           <Whitepaper />
 
           <PayMakerSection />
+
+          <AniMakerSection />
 
           <ClosingCta />
         </main>

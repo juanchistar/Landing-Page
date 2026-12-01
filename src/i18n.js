@@ -275,6 +275,30 @@ const resources = {
         ctaPrimary: "Abrir PayMaker",
         ctaSecondary: "Ir al Dashboard",
       },
+      animaker: {
+        badge: "CONSIGNA DEL ECOSISTEMA",
+        status: "SOON",
+        subtitle:
+          "Tu Personaje es más que un avatar: es IP que posees, personalizas y puedes tener en tus manos.",
+        cards: {
+          c1: {
+            title: "Mint Your Character NFT",
+            desc: "Tu Personaje vive en Soneium con su IP registrada onchain.",
+          },
+          c2: {
+            title: "AniMaker — Juega, diviértete",
+            desc: "Explora el mundo de AniMaker, juega y diviértete con tu Personaje.",
+          },
+          c3: {
+            title: "Personaliza",
+            desc: "Personaliza tu Personaje, ajusta sus detalles y dale tu propio estilo dentro de la experiencia.",
+          },
+          c4: {
+            title: "Exportar e Imprimir en 3D",
+            desc: "Exporta tu Personaje en 3D (STL / 3MF) con registro de IP onchain en BlockMaker y llévalo a impresión 3D.",
+          },
+        },
+      },
       closingCta: {
         badge: "Economía Creadora On-Chain",
         titlePrefix: "¿Listo para tokenizar tus",
@@ -659,6 +683,30 @@ const resources = {
         },
         ctaPrimary: "Open PayMaker",
         ctaSecondary: "Merchant Dashboard",
+      },
+      animaker: {
+        badge: "ECOSYSTEM MOTTO",
+        status: "SOON",
+        subtitle:
+          "Your Character is more than an avatar: it's IP you own, customize, and can hold in your hands.",
+        cards: {
+          c1: {
+            title: "Mint Your Character NFT",
+            desc: "Your Character lives on Soneium with its IP registered onchain.",
+          },
+          c2: {
+            title: "AniMaker — Play, have fun",
+            desc: "Explore the world of AniMaker, play, and have fun with your Character.",
+          },
+          c3: {
+            title: "Customize",
+            desc: "Customize your Character, fine-tune its details, and give it your own style inside the experience.",
+          },
+          c4: {
+            title: "3D Export & 3D Print",
+            desc: "Export your Character in 3D (STL / 3MF) with onchain IP registration on BlockMaker and bring it to 3D printing.",
+          },
+        },
       },
       closingCta: {
         badge: "On-Chain Creator Economy",
