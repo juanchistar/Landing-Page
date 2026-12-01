@@ -13,6 +13,7 @@ const resources = {
         roadmap: "Roadmap",
         whitepaper: "Whitepaper",
         paymaker: "PayMaker",
+        animaker: "AniMaker",
         launchDapp: "Lanzar DApp",
       },
       hero: {
@@ -249,8 +250,8 @@ const resources = {
         notice: "BlockMaker opera actualmente en modo Alpha MVP sobre la red de pruebas Soneium Minato.",
       },
       paymaker: {
-        badge: "PayMaker · Gateway de Cobros On-Chain",
-        titlePrefix: "Cobrá en USDC sobre",
+        badge: "PAYMAKER · TESTNET ON-CHAIN",
+        titlePrefix: "Introduciendo pagos en USDC sobre",
         titleHighlight: "Soneium Minato",
         subtitle:
           "Diseñado para creadores 3D, talleres de impresión y comercios Web3. PayMaker procesa cobros on-chain en USDC / mUSDC sobre Soneium Minato Testnet (Chain ID 1946) con split automático 99% comercio / 1% fee y recibos verificables.",
@@ -397,6 +398,7 @@ const resources = {
         roadmap: "Roadmap",
         whitepaper: "Whitepaper",
         paymaker: "PayMaker",
+        animaker: "AniMaker",
         launchDapp: "Launch DApp",
       },
       hero: {
@@ -634,7 +636,7 @@ const resources = {
       },
       paymaker: {
         badge: "PayMaker · On-Chain Payment Gateway",
-        titlePrefix: "Accept USDC Payments on",
+        titlePrefix: "Introducing USDC payments on",
         titleHighlight: "Soneium Minato",
         subtitle:
           "Built for 3D creators, print farms, and Web3 merchants. PayMaker enables on-chain USDC / mUSDC checkout on Soneium Minato Testnet (Chain ID 1946) with a 99% merchant / 1% fee split and verifiable receipts.",

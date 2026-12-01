@@ -69,20 +69,20 @@ export default function PayMakerSection() {
             className="pointer-events-none select-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500"
           />
 
-          <div className="text-center max-w-3xl mx-auto">
+          <div className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
               <CreditCard className="h-3.5 w-3.5 text-cyan-400 pointer-events-none" />
               <span>{t("paymaker.badge")}</span>
             </div>
 
-            <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.15] [text-wrap:balance]">
               {t("paymaker.titlePrefix")}{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent sm:whitespace-nowrap">
                 {t("paymaker.titleHighlight")}
               </span>
             </h2>
 
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-300">
+            <p className="mt-5 mx-auto max-w-3xl text-base sm:text-lg leading-relaxed text-slate-300">
               {t("paymaker.subtitle")}
             </p>
           </div>
