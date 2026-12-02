@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Sparkles, Gamepad2, SlidersHorizontal, Box } from "lucide-react";
+import { Upload, Gamepad2, SlidersHorizontal, Sparkles, Box } from "lucide-react";
 
 export default function AniMakerSection() {
   const { t } = useTranslation();
@@ -18,7 +18,7 @@ export default function AniMakerSection() {
     {
       key: "c1",
       step: "01",
-      icon: Sparkles,
+      icon: Upload,
       accent: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
       stepBadge: "border-cyan-500/25 bg-cyan-500/10 text-cyan-300",
       title: t("animaker.cards.c1.title"),
@@ -28,8 +28,8 @@ export default function AniMakerSection() {
       key: "c2",
       step: "02",
       icon: Gamepad2,
-      accent: "text-blue-300 border-blue-500/30 bg-blue-500/10",
-      stepBadge: "border-blue-500/25 bg-blue-500/10 text-blue-300",
+      accent: "text-sky-300 border-sky-500/30 bg-sky-500/10",
+      stepBadge: "border-sky-500/25 bg-sky-500/10 text-sky-300",
       title: t("animaker.cards.c2.title"),
       desc: t("animaker.cards.c2.desc"),
     },
@@ -37,19 +37,28 @@ export default function AniMakerSection() {
       key: "c3",
       step: "03",
       icon: SlidersHorizontal,
-      accent: "text-violet-300 border-violet-500/30 bg-violet-500/10",
-      stepBadge: "border-violet-500/25 bg-violet-500/10 text-violet-300",
+      accent: "text-blue-300 border-blue-500/30 bg-blue-500/10",
+      stepBadge: "border-blue-500/25 bg-blue-500/10 text-blue-300",
       title: t("animaker.cards.c3.title"),
       desc: t("animaker.cards.c3.desc"),
     },
     {
       key: "c4",
       step: "04",
+      icon: Sparkles,
+      accent: "text-violet-300 border-violet-500/30 bg-violet-500/10",
+      stepBadge: "border-violet-500/25 bg-violet-500/10 text-violet-300",
+      title: t("animaker.cards.c4.title"),
+      desc: t("animaker.cards.c4.desc"),
+    },
+    {
+      key: "c5",
+      step: "05",
       icon: Box,
       accent: "text-fuchsia-300 border-fuchsia-500/30 bg-fuchsia-500/10",
       stepBadge: "border-fuchsia-500/25 bg-fuchsia-500/10 text-fuchsia-300",
-      title: t("animaker.cards.c4.title"),
-      desc: t("animaker.cards.c4.desc"),
+      title: t("animaker.cards.c5.title"),
+      desc: t("animaker.cards.c5.desc"),
     },
   ];
 
@@ -64,13 +73,13 @@ export default function AniMakerSection() {
         className="pointer-events-none select-none absolute left-1/2 top-1/2 -z-10 h-[480px] w-[760px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(56,189,248,0.12),rgba(168,85,247,0.1),transparent)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
         <motion.div
           initial={isMobile ? false : { opacity: 0, y: 24 }}
           whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/90 p-8 sm:p-12 lg:p-14 shadow-2xl backdrop-blur-md"
+          className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/90 p-7 sm:p-10 lg:p-12 shadow-2xl backdrop-blur-md"
         >
           {/* Línea superior con gradiente */}
           <div
@@ -126,16 +135,16 @@ export default function AniMakerSection() {
             />
           </div>
 
-          {/* 4 Tarjetas de información */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 5 Tarjetas del flujo */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {cards.map((card) => {
               const Icon = card.icon;
               return (
                 <div
                   key={card.key}
-                  className="flex flex-col rounded-2xl border border-white/10 bg-slate-950/70 p-6 transition-colors duration-200 hover:border-white/20"
+                  className="flex flex-col rounded-2xl border border-white/10 bg-slate-950/70 p-5 transition-colors duration-200 hover:border-white/20"
                 >
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center justify-between gap-2">
                     <span
                       className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${card.accent}`}
                     >
@@ -148,7 +157,7 @@ export default function AniMakerSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-base font-semibold text-white leading-snug">
+                  <h3 className="mt-4 text-[15px] font-semibold text-white leading-snug">
                     {card.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">

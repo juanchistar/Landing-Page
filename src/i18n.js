@@ -282,8 +282,8 @@ const resources = {
           "Tu Personaje es más que un avatar: es IP que posees, personalizas y puedes tener en tus manos.",
         cards: {
           c1: {
-            title: "Mint Your Character NFT",
-            desc: "Tu Personaje vive en Soneium con su IP registrada onchain.",
+            title: "Importar Personaje",
+            desc: "Ingresa e importa tu Personaje a la experiencia.",
           },
           c2: {
             title: "AniMaker — Juega, diviértete",
@@ -291,11 +291,15 @@ const resources = {
           },
           c3: {
             title: "Personaliza",
-            desc: "Personaliza tu Personaje, ajusta sus detalles y dale tu propio estilo dentro de la experiencia.",
+            desc: "Personaliza tu Personaje y define su estilo final dentro de la experiencia.",
           },
           c4: {
-            title: "Exportar e Imprimir en 3D",
-            desc: "Exporta tu Personaje en 3D (STL / 3MF) con registro de IP onchain en BlockMaker y llévalo a impresión 3D.",
+            title: "Mint NFT",
+            desc: "Mintea tu Personaje ya personalizado en Soneium con su IP registrada on-chain.",
+          },
+          c5: {
+            title: "3D Export & 3D Print",
+            desc: "Exporta tu Personaje en 3D (STL / 3MF) con registro de IP on-chain en BlockMaker y llévalo a impresión 3D.",
           },
         },
       },
@@ -691,20 +695,24 @@ const resources = {
           "Your Character is more than an avatar: it's IP you own, customize, and can hold in your hands.",
         cards: {
           c1: {
-            title: "Mint Your Character NFT",
-            desc: "Your Character lives on Soneium with its IP registered onchain.",
+            title: "Import Character",
+            desc: "Bring and import your Character into the experience.",
           },
           c2: {
-            title: "AniMaker — Play, have fun",
+            title: "AniMaker — Play, Have Fun",
             desc: "Explore the world of AniMaker, play, and have fun with your Character.",
           },
           c3: {
             title: "Customize",
-            desc: "Customize your Character, fine-tune its details, and give it your own style inside the experience.",
+            desc: "Customize your Character and define its final style inside the experience.",
           },
           c4: {
+            title: "Mint NFT",
+            desc: "Mint your already-customized Character on Soneium with its IP registered on-chain.",
+          },
+          c5: {
             title: "3D Export & 3D Print",
-            desc: "Export your Character in 3D (STL / 3MF) with onchain IP registration on BlockMaker and bring it to 3D printing.",
+            desc: "Export your Character in 3D (STL / 3MF) with on-chain IP registration on BlockMaker and bring it to 3D printing.",
           },
         },
       },
