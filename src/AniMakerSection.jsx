@@ -90,16 +90,21 @@ export default function AniMakerSection() {
           <div className="text-center max-w-4xl mx-auto">
             {/* Identificador AniMaker + Consigna + SOON */}
             <div className="inline-flex flex-wrap items-center justify-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/70 px-3.5 py-1.5">
+              <a
+                href="https://play.blockmaker.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/70 px-3.5 py-1.5 transition-colors hover:border-cyan-400/40"
+              >
                 <img
                   src="/animaker-logo.png"
                   alt="AniMaker"
-                  className="h-5 w-auto shrink-0 object-contain"
+                  className="animaker-logo-float h-5 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-110"
                 />
-                <span className="text-xs font-bold tracking-wider uppercase text-white">
+                <span className="text-xs font-bold tracking-wider uppercase text-white group-hover:text-cyan-200 transition-colors">
                   AniMaker
                 </span>
-              </div>
+              </a>
 
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
                 <span>{t("animaker.badge")}</span>
@@ -128,11 +133,18 @@ export default function AniMakerSection() {
 
           {/* Logo principal de AniMaker grande y centrado previo a las tarjetas */}
           <div className="my-8 sm:my-10 flex justify-center">
-            <img
-              src="/animaker-logo-full.png"
-              alt="AniMaker"
-              className="h-40 sm:h-48 lg:h-56 w-auto max-w-full object-contain select-none drop-shadow-[0_0_28px_rgba(56,189,248,0.22)]"
-            />
+            <a
+              href="https://play.blockmaker.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center"
+            >
+              <img
+                src="/animaker-logo-full.png"
+                alt="AniMaker"
+                className="animaker-logo-float h-40 sm:h-48 lg:h-56 w-auto max-w-full object-contain select-none drop-shadow-[0_0_28px_rgba(56,189,248,0.22)] transition-transform duration-300 group-hover:scale-105"
+              />
+            </a>
           </div>
 
           {/* 5 Tarjetas del flujo */}
