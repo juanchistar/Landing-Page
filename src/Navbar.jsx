@@ -53,10 +53,10 @@ export default function Navbar() {
             alt="BlockMaker Logo"
             className="h-10 sm:h-11 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="text-xl sm:text-2xl leading-none tracking-tight text-white">
-            Block
+          <span className="inline-flex items-baseline text-xl sm:text-2xl leading-none tracking-tight text-white">
+            <span className="brand-block">Block</span>
             <span
-              className="bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
+              className="brand-maker bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
               style={{ WebkitTextFillColor: "transparent" }}
             >
               Maker

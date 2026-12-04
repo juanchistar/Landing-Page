@@ -93,3 +93,95 @@ button {
     animation: none;
   }
 }
+
+/* ---------- Animación periódica (4s) y hover para el logo "BlockMaker" ---------- */
+@keyframes makerBump {
+  0%,
+  18%,
+  100% {
+    transform: translateX(0);
+  }
+  4% {
+    transform: translateX(4px);
+  }
+  9% {
+    transform: translateX(-2.5px);
+  }
+  13% {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes blockRecoil {
+  0%,
+  8%,
+  19%,
+  100% {
+    transform: translateX(0);
+  }
+  11% {
+    transform: translateX(-4px);
+  }
+  15% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes makerBumpHover {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-2.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes blockRecoilHover {
+  0%,
+  42%,
+  100% {
+    transform: translateX(0);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  82% {
+    transform: translateX(1px);
+  }
+}
+
+.brand-block {
+  display: inline-block;
+  animation: blockRecoil 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.brand-maker {
+  display: inline-block;
+  animation: makerBump 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.group:hover .brand-block {
+  animation: blockRecoilHover 0.65s ease-in-out 1;
+}
+
+.group:hover .brand-maker {
+  animation: makerBumpHover 0.65s ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-block,
+  .brand-maker,
+  .group:hover .brand-block,
+  .group:hover .brand-maker {
+    animation: none;
+  }
+}
