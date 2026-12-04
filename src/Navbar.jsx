@@ -19,8 +19,8 @@ export default function Navbar() {
     { label: t("nav.ecosistema"), href: "#ecosistema" },
     { label: t("nav.roadmap"), href: "#roadmap" },
     { label: t("nav.whitepaper"), href: "#whitepaper" },
-    { label: t("nav.paymaker"), href: "https://pay.blockmaker.xyz", external: true },
-    { label: t("nav.animaker"), href: "#animaker", animaker: true },
+    { label: t("nav.paymaker"), href: "https://pay.blockmaker.xyz", external: true, paymaker: true },
+    { label: t("nav.animaker"), href: "https://play.blockmaker.xyz", external: true, animaker: true },
   ];
 
   useEffect(() => {
@@ -71,20 +71,12 @@ export default function Navbar() {
               <a
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                onClick={
-                  l.animaker
-                    ? (e) => {
-                        e.preventDefault();
-                        document.getElementById("animaker")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }
-                    : undefined
-                }
                 className={`inline-flex items-center gap-1.5 text-[13px] lg:text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
-                  l.external || l.animaker ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
+                  l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
                 }`}
               >
                 <span>{l.label}</span>
-                {l.external && <PayMakerLogo className="h-[17px] w-auto shrink-0" />}
+                {l.paymaker && <PayMakerLogo className="h-[17px] w-auto shrink-0" />}
                 {l.animaker && (
                   <img
                     src="/animaker-logo.png"
@@ -169,19 +161,13 @@ export default function Navbar() {
               key={l.label}
               href={l.href}
               {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              onClick={(e) => {
-                if (l.animaker) {
-                  e.preventDefault();
-                  document.getElementById("animaker")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-                setOpen(false);
-              }}
+              onClick={() => setOpen(false)}
               className={`inline-flex items-center gap-1.5 py-1 text-base transition-colors pointer-events-auto touch-manipulation ${
-                l.external || l.animaker ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
+                l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
               }`}
             >
               <span className="leading-none">{l.label}</span>
-              {l.external && <PayMakerLogo className="h-[18px] w-auto shrink-0" />}
+              {l.paymaker && <PayMakerLogo className="h-[18px] w-auto shrink-0" />}
               {l.animaker && (
                 <img
                   src="/animaker-logo.png"
