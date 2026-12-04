@@ -71,7 +71,7 @@ export default function Navbar() {
               <a
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`inline-flex items-center gap-1.5 text-[13px] lg:text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
+                className={`group inline-flex items-center gap-1.5 text-[13px] lg:text-sm leading-none transition-colors pointer-events-auto touch-manipulation ${
                   l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -81,7 +81,7 @@ export default function Navbar() {
                   <img
                     src="/animaker-logo.png"
                     alt="AniMaker"
-                    className="h-[19px] w-auto shrink-0 object-contain"
+                    className="animaker-logo-float h-[19px] w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.55)]"
                   />
                 )}
               </a>
@@ -162,7 +162,7 @@ export default function Navbar() {
               href={l.href}
               {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               onClick={() => setOpen(false)}
-              className={`inline-flex items-center gap-1.5 py-1 text-base transition-colors pointer-events-auto touch-manipulation ${
+              className={`group inline-flex items-center gap-1.5 py-1 text-base transition-colors pointer-events-auto touch-manipulation ${
                 l.external ? "font-medium text-cyan-300 hover:text-cyan-200" : "text-slate-300 hover:text-white"
               }`}
             >
@@ -172,7 +172,7 @@ export default function Navbar() {
                 <img
                   src="/animaker-logo.png"
                   alt="AniMaker"
-                  className="h-5 w-auto shrink-0 object-contain"
+                  className="animaker-logo-float h-5 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.55)]"
                 />
               )}
             </a>
