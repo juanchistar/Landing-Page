@@ -88,7 +88,7 @@ button {
   will-change: transform, filter;
 }
 
-/* ---------- Animación periódica (4s) y hover para el logo "BlockMaker" ---------- */
+/* ---------- Animación periódica automática (4s) para el logo "BlockMaker" ---------- */
 @keyframes makerBump {
   0%,
   20%,
@@ -121,36 +121,6 @@ button {
   }
 }
 
-@keyframes makerBumpHover {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(8px);
-  }
-  48% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(2px);
-  }
-}
-
-@keyframes blockRecoilHover {
-  0%,
-  42%,
-  100% {
-    transform: translateX(0);
-  }
-  62% {
-    transform: translateX(-7px);
-  }
-  84% {
-    transform: translateX(2px);
-  }
-}
-
 .brand-block {
   display: inline-block;
   animation: blockRecoil 4s ease-in-out infinite;
@@ -161,12 +131,4 @@ button {
   display: inline-block;
   animation: makerBump 4s ease-in-out infinite;
   will-change: transform;
-}
-
-.group:hover .brand-block {
-  animation: blockRecoilHover 0.7s ease-in-out 1;
-}
-
-.group:hover .brand-maker {
-  animation: makerBumpHover 0.7s ease-in-out 1;
 }
