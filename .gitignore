@@ -18,6 +18,10 @@ dist-ssr
 !.env.example
 .vercel
 
+# Commercial / investor documents
+blockmaker_preseed_investors.*
+blockmaker_accelerators_incubators.*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
