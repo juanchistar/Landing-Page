@@ -7,16 +7,41 @@ import PayMakerLogo from "./PayMakerLogo";
 import LayoutTextFlip from "./LayoutTextFlip";
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
-const LOGO_WORDS = ["Maker", "3D", "IP", "Forge"];
+const LOGO_WORDS = [
+  {
+    text: "Maker",
+    duration: 4500,
+    isPrimary: true,
+    className: "bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent",
+  },
+  {
+    text: "3D",
+    duration: 2000,
+    isPrimary: false,
+    className: "border-[#38bdf8]/40 bg-[#0b1220]/75 text-[#38bdf8] shadow-[0_0_12px_-3px_rgba(56,189,248,0.45)]",
+  },
+  {
+    text: "IP",
+    duration: 2000,
+    isPrimary: false,
+    className: "border-[#a855f7]/40 bg-[#120d22]/75 text-[#a855f7] shadow-[0_0_12px_-3px_rgba(168,85,247,0.45)]",
+  },
+  {
+    text: "Forge",
+    duration: 2000,
+    isPrimary: false,
+    className: "border-[#f472b6]/40 bg-[#1c0f1b]/75 text-[#f472b6] shadow-[0_0_12px_-3px_rgba(244,114,182,0.45)]",
+  },
+];
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [wordSweepKey, setWordSweepKey] = useState(0);
+  const [sweepState, setSweepState] = useState({ key: 0, isPrimary: true });
 
-  const handleWordChange = useCallback(() => {
-    setWordSweepKey((prev) => prev + 1);
+  const handleWordChange = useCallback((_, item) => {
+    setSweepState((prev) => ({ key: prev.key + 1, isPrimary: Boolean(item?.isPrimary) }));
   }, []);
 
   const currentLang = i18n.language || "es";
@@ -61,51 +86,70 @@ export default function Navbar() {
             alt="BlockMaker Logo"
             className="h-10 sm:h-11 w-auto shrink-0 object-contain"
           />
-          <span className="inline-flex items-baseline text-xl sm:text-2xl leading-none tracking-tight text-white">
+          <span className="inline-flex items-center text-xl sm:text-2xl leading-none tracking-tight text-white">
             {/* "Block" fijo con barrido especular, resplandor celeste/violeta y pulso sutil sincronizado */}
-            <span className="relative inline-block overflow-hidden align-baseline">
-              {wordSweepKey === 0 ? (
+            <span className="relative inline-block overflow-hidden align-middle">
+              {sweepState.key === 0 ? (
                 <span className="relative z-10 inline-block text-white">Block</span>
               ) : (
                 <motion.span
-                  key={`glow-${wordSweepKey}`}
+                  key={`glow-${sweepState.key}`}
                   initial={{
                     textShadow: "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
                     filter: "brightness(1) contrast(1)",
                   }}
                   animate={{
-                    textShadow: [
-                      "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
-                      "0 0 14px rgba(56,189,248,0.55), 0 0 26px rgba(168,85,247,0.4)",
-                      "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
-                    ],
-                    filter: [
-                      "brightness(1) contrast(1)",
-                      "brightness(1.16) contrast(1.06)",
-                      "brightness(1) contrast(1)",
-                    ],
+                    textShadow: sweepState.isPrimary
+                      ? [
+                          "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
+                          "0 0 18px rgba(56,189,248,0.75), 0 0 32px rgba(168,85,247,0.55)",
+                          "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
+                        ]
+                      : [
+                          "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
+                          "0 0 10px rgba(56,189,248,0.42), 0 0 18px rgba(168,85,247,0.3)",
+                          "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
+                        ],
+                    filter: sweepState.isPrimary
+                      ? [
+                          "brightness(1) contrast(1)",
+                          "brightness(1.24) contrast(1.08)",
+                          "brightness(1) contrast(1)",
+                        ]
+                      : [
+                          "brightness(1) contrast(1)",
+                          "brightness(1.12) contrast(1.04)",
+                          "brightness(1) contrast(1)",
+                        ],
                   }}
-                  transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: sweepState.isPrimary ? 0.85 : 0.6,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="relative z-10 inline-block text-white"
                 >
                   Block
                 </motion.span>
               )}
 
-              {wordSweepKey > 0 && (
+              {sweepState.key > 0 && (
                 <motion.span
-                  key={`sweep-${wordSweepKey}`}
+                  key={`sweep-${sweepState.key}`}
                   aria-hidden="true"
                   initial={{ backgroundPosition: "150% 0%", opacity: 0 }}
                   animate={{
                     backgroundPosition: ["150% 0%", "-60% 0%"],
-                    opacity: [0, 1, 1, 0],
+                    opacity: sweepState.isPrimary ? [0, 1, 1, 0] : [0, 0.72, 0.72, 0],
                   }}
-                  transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: sweepState.isPrimary ? 0.72 : 0.54,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="pointer-events-none absolute inset-0 z-20 inline-block select-none bg-clip-text text-transparent"
                   style={{
-                    backgroundImage:
-                      "linear-gradient(110deg, transparent 0%, transparent 32%, rgba(56,189,248,0.85) 45%, rgba(255,255,255,0.98) 50%, rgba(168,85,247,0.85) 55%, transparent 68%, transparent 100%)",
+                    backgroundImage: sweepState.isPrimary
+                      ? "linear-gradient(110deg, transparent 0%, transparent 28%, rgba(56,189,248,0.95) 44%, rgba(255,255,255,1) 50%, rgba(168,85,247,0.95) 56%, transparent 72%, transparent 100%)"
+                      : "linear-gradient(110deg, transparent 0%, transparent 34%, rgba(56,189,248,0.75) 46%, rgba(255,255,255,0.9) 50%, rgba(168,85,247,0.75) 54%, transparent 66%, transparent 100%)",
                     backgroundSize: "240% 100%",
                     WebkitTextFillColor: "transparent",
                   }}
@@ -117,7 +161,6 @@ export default function Navbar() {
 
             <LayoutTextFlip
               words={LOGO_WORDS}
-              duration={2800}
               onWordChange={handleWordChange}
               wordClassName="bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
             />
