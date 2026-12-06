@@ -16,7 +16,7 @@ export default function Navbar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setSweepKey((prev) => prev + 1);
-    }, 4300);
+    }, 3800);
     return () => clearInterval(interval);
   }, []);
 
@@ -62,50 +62,88 @@ export default function Navbar() {
             alt="BlockMaker Logo"
             className="h-10 sm:h-11 w-auto shrink-0 object-contain"
           />
-          <span className="relative inline-block overflow-hidden text-xl sm:text-2xl leading-none tracking-tight text-white">
-            {/* Texto base en blanco puro #FFFFFF */}
-            <span className="relative z-10 inline-block whitespace-nowrap text-white">
-              BlockMaker
+          <span className="relative inline-block text-xl sm:text-2xl leading-none tracking-tight text-white">
+            {/* Contenedor con overflow-hidden para el texto y el barrido */}
+            <span className="relative inline-block overflow-hidden align-baseline">
+              {/* Texto base en blanco puro #FFFFFF */}
+              <span className="relative z-10 inline-block whitespace-nowrap text-white">
+                BlockMaker
+              </span>
+
+              {/* Barrido con relleno progresivo del degradado (violeta -> celeste -> aqua) y desvanecimiento suave a blanco */}
+              {sweepKey > 0 && (
+                <motion.span
+                  key={`fill-${sweepKey}`}
+                  aria-hidden="true"
+                  initial={{
+                    clipPath: "inset(0 100% 0 0)",
+                    opacity: 1,
+                    filter: "drop-shadow(0 0 8px rgba(56,189,248,0.28)) brightness(1)",
+                  }}
+                  animate={{
+                    clipPath: [
+                      "inset(0 100% 0 0)",
+                      "inset(0 0% 0 0)",
+                      "inset(0 0% 0 0)",
+                    ],
+                    opacity: [1, 1, 0],
+                    filter: [
+                      "drop-shadow(0 0 8px rgba(56,189,248,0.28)) brightness(1)",
+                      "drop-shadow(0 0 16px rgba(56,189,248,0.68)) brightness(1.22)",
+                      "drop-shadow(0 0 4px rgba(56,189,248,0.12)) brightness(1)",
+                    ],
+                  }}
+                  transition={{
+                    clipPath: {
+                      duration: 2.2,
+                      times: [0, 0.43, 1],
+                      ease: [0.25, 0.1, 0.25, 1],
+                    },
+                    opacity: {
+                      duration: 2.2,
+                      times: [0, 0.62, 1],
+                      ease: "easeInOut",
+                    },
+                    filter: {
+                      duration: 2.2,
+                      times: [0, 0.48, 1],
+                      ease: "easeInOut",
+                    },
+                  }}
+                  className="pointer-events-none absolute inset-0 z-20 inline-block select-none whitespace-nowrap bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(90deg, #a855f7 0%, #c084fc 30%, #38bdf8 68%, #2dd4bf 100%)",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  BlockMaker
+                </motion.span>
+              )}
             </span>
 
-            {/* Barrido con relleno progresivo del degradado (violeta -> celeste -> aqua) y desvanecimiento suave a blanco */}
+            {/* Destello estelar sutil al finalizar el barrido sobre la última letra */}
             {sweepKey > 0 && (
               <motion.span
-                key={`fill-${sweepKey}`}
+                key={`sparkle-${sweepKey}`}
                 aria-hidden="true"
-                initial={{
-                  clipPath: "inset(0 100% 0 0)",
-                  opacity: 1,
-                }}
+                initial={{ opacity: 0, scale: 0, rotate: 0 }}
                 animate={{
-                  clipPath: [
-                    "inset(0 100% 0 0)",
-                    "inset(0 0% 0 0)",
-                    "inset(0 0% 0 0)",
-                  ],
-                  opacity: [1, 1, 0],
+                  opacity: [0, 1, 0],
+                  scale: [0, 1.15, 0],
+                  rotate: [0, 35, 70],
                 }}
                 transition={{
-                  clipPath: {
-                    duration: 2.6,
-                    times: [0, 0.52, 1],
-                    ease: [0.25, 0.1, 0.25, 1],
-                  },
-                  opacity: {
-                    duration: 2.6,
-                    times: [0, 0.68, 1],
-                    ease: "easeInOut",
-                  },
+                  duration: 0.55,
+                  delay: 0.88,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className="pointer-events-none absolute inset-0 z-20 inline-block select-none whitespace-nowrap bg-clip-text text-transparent"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(90deg, #a855f7 0%, #c084fc 30%, #38bdf8 68%, #2dd4bf 100%)",
-                  WebkitTextFillColor: "transparent",
-                  filter: "drop-shadow(0 0 10px rgba(56,189,248,0.32))",
-                }}
+                className="pointer-events-none absolute -right-2 -top-1.5 z-30 flex h-4 w-4 items-center justify-center select-none"
               >
-                BlockMaker
+                <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.85)_0%,rgba(168,85,247,0.35)_55%,transparent_75%)] blur-[1px]" />
+                <svg viewBox="0 0 24 24" className="relative h-3.5 w-3.5 fill-white drop-shadow-[0_0_6px_rgba(56,189,248,0.95)]">
+                  <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+                </svg>
               </motion.span>
             )}
           </span>
