@@ -16,7 +16,7 @@ export default function Navbar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setSweepKey((prev) => prev + 1);
-    }, 3800);
+    }, 3500);
     return () => clearInterval(interval);
   }, []);
 
@@ -95,18 +95,18 @@ export default function Navbar() {
                   }}
                   transition={{
                     clipPath: {
-                      duration: 2.2,
-                      times: [0, 0.43, 1],
-                      ease: [0.25, 0.1, 0.25, 1],
+                      duration: 1.75,
+                      times: [0, 0.39, 1],
+                      ease: [0.22, 1, 0.36, 1],
                     },
                     opacity: {
-                      duration: 2.2,
-                      times: [0, 0.62, 1],
+                      duration: 1.75,
+                      times: [0, 0.58, 1],
                       ease: "easeInOut",
                     },
                     filter: {
-                      duration: 2.2,
-                      times: [0, 0.48, 1],
+                      duration: 1.75,
+                      times: [0, 0.42, 1],
                       ease: "easeInOut",
                     },
                   }}
@@ -134,8 +134,8 @@ export default function Navbar() {
                   rotate: [0, 35, 70],
                 }}
                 transition={{
-                  duration: 0.55,
-                  delay: 0.88,
+                  duration: 0.42,
+                  delay: 0.64,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="pointer-events-none absolute -right-2 -top-1.5 z-30 flex h-4 w-4 items-center justify-center select-none"
