@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Menu, X } from "lucide-react";
 import XTwitterIcon from "./XTwitterIcon";
 import PayMakerLogo from "./PayMakerLogo";
+import LayoutTextFlip from "./LayoutTextFlip";
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
 
@@ -45,7 +46,7 @@ export default function Navbar() {
         {/* Logo de la marca */}
         <a
           href="#"
-          className="relative z-50 flex shrink-0 items-center gap-3 font-bold tracking-tight text-white group cursor-pointer pointer-events-auto touch-manipulation"
+          className="relative z-50 flex shrink-0 min-w-[166px] sm:min-w-[190px] items-center gap-3 font-bold tracking-tight text-white group cursor-pointer pointer-events-auto touch-manipulation"
           onClick={() => setOpen(false)}
         >
           <img
@@ -55,12 +56,11 @@ export default function Navbar() {
           />
           <span className="inline-flex items-baseline text-xl sm:text-2xl leading-none tracking-tight text-white">
             <span className="brand-block">Block</span>
-            <span
-              className="brand-maker bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
-              style={{ WebkitTextFillColor: "transparent" }}
-            >
-              Maker
-            </span>
+            <LayoutTextFlip
+              words={["Maker", "Chain", "Forge", "3D", "IP"]}
+              duration={3800}
+              wordClassName="bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
+            />
           </span>
         </a>
 
