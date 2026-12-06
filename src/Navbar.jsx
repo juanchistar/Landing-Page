@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Menu, X } from "lucide-react";
 import XTwitterIcon from "./XTwitterIcon";
@@ -6,11 +7,17 @@ import PayMakerLogo from "./PayMakerLogo";
 import LayoutTextFlip from "./LayoutTextFlip";
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
+const LOGO_WORDS = ["Maker", "3D", "IP", "Forge"];
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [wordSweepKey, setWordSweepKey] = useState(0);
+
+  const handleWordChange = useCallback(() => {
+    setWordSweepKey((prev) => prev + 1);
+  }, []);
 
   const currentLang = i18n.language || "es";
 
@@ -55,10 +62,63 @@ export default function Navbar() {
             className="h-10 sm:h-11 w-auto shrink-0 object-contain"
           />
           <span className="inline-flex items-baseline text-xl sm:text-2xl leading-none tracking-tight text-white">
-            <span>Block</span>
+            {/* "Block" fijo con barrido especular, resplandor celeste/violeta y pulso sutil sincronizado */}
+            <span className="relative inline-block overflow-hidden align-baseline">
+              {wordSweepKey === 0 ? (
+                <span className="relative z-10 inline-block text-white">Block</span>
+              ) : (
+                <motion.span
+                  key={`glow-${wordSweepKey}`}
+                  initial={{
+                    textShadow: "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
+                    filter: "brightness(1) contrast(1)",
+                  }}
+                  animate={{
+                    textShadow: [
+                      "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
+                      "0 0 14px rgba(56,189,248,0.55), 0 0 26px rgba(168,85,247,0.4)",
+                      "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
+                    ],
+                    filter: [
+                      "brightness(1) contrast(1)",
+                      "brightness(1.16) contrast(1.06)",
+                      "brightness(1) contrast(1)",
+                    ],
+                  }}
+                  transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative z-10 inline-block text-white"
+                >
+                  Block
+                </motion.span>
+              )}
+
+              {wordSweepKey > 0 && (
+                <motion.span
+                  key={`sweep-${wordSweepKey}`}
+                  aria-hidden="true"
+                  initial={{ backgroundPosition: "150% 0%", opacity: 0 }}
+                  animate={{
+                    backgroundPosition: ["150% 0%", "-60% 0%"],
+                    opacity: [0, 1, 1, 0],
+                  }}
+                  transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute inset-0 z-20 inline-block select-none bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(110deg, transparent 0%, transparent 32%, rgba(56,189,248,0.85) 45%, rgba(255,255,255,0.98) 50%, rgba(168,85,247,0.85) 55%, transparent 68%, transparent 100%)",
+                    backgroundSize: "240% 100%",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  Block
+                </motion.span>
+              )}
+            </span>
+
             <LayoutTextFlip
-              words={["Maker", "Chain", "Forge", "3D", "IP"]}
-              duration={3500}
+              words={LOGO_WORDS}
+              duration={2800}
+              onWordChange={handleWordChange}
               wordClassName="bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
             />
           </span>
