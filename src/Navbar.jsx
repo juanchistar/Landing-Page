@@ -16,7 +16,7 @@ export default function Navbar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setSweepKey((prev) => prev + 1);
-    }, 3600);
+    }, 4200);
     return () => clearInterval(interval);
   }, []);
 
@@ -79,8 +79,8 @@ export default function Navbar() {
                     opacity: [0, 1, 1, 0],
                   }}
                   transition={{
-                    duration: 0.48,
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: 0.95,
+                    ease: [0.25, 0.1, 0.25, 1],
                   }}
                   className="pointer-events-none absolute inset-0 z-20 inline-block select-none whitespace-nowrap bg-clip-text text-transparent"
                   style={{
@@ -126,19 +126,19 @@ export default function Navbar() {
                   transition={{
                     clipPath: {
                       duration: 1.65,
-                      delay: 0.28,
+                      delay: 0.58,
                       times: [0, 0.36, 1],
                       ease: [0.22, 1, 0.36, 1],
                     },
                     opacity: {
                       duration: 1.65,
-                      delay: 0.28,
+                      delay: 0.58,
                       times: [0, 0.56, 1],
                       ease: "easeInOut",
                     },
                     filter: {
                       duration: 1.65,
-                      delay: 0.28,
+                      delay: 0.58,
                       times: [0, 0.4, 1],
                       ease: "easeInOut",
                     },
@@ -168,7 +168,7 @@ export default function Navbar() {
                 }}
                 transition={{
                   duration: 0.7,
-                  delay: 0.82,
+                  delay: 1.12,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="pointer-events-none absolute -right-4 -top-2 z-30 flex h-6 w-6 items-center justify-center select-none"
