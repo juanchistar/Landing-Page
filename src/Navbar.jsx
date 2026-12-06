@@ -6,6 +6,7 @@ import XTwitterIcon from "./XTwitterIcon";
 import PayMakerLogo from "./PayMakerLogo";
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
+const MAKER_LETTERS = ["M", "a", "k", "e", "r"];
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
@@ -16,7 +17,7 @@ export default function Navbar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setSweepKey((prev) => prev + 1);
-    }, 4500);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
 
@@ -122,11 +123,51 @@ export default function Navbar() {
               )}
             </span>
 
-            <span
-              className="inline-block whitespace-nowrap bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
-              style={{ WebkitTextFillColor: "transparent" }}
-            >
-              Maker
+            {/* "Maker" sincronizado: micro-onda elástica por letra + desplazamiento de degradado holográfico */}
+            <span className="inline-flex items-baseline whitespace-nowrap py-1 -my-1">
+              {MAKER_LETTERS.map((letter, idx) =>
+                sweepKey === 0 ? (
+                  <span
+                    key={idx}
+                    className="inline-block bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
+                    style={{ WebkitTextFillColor: "transparent" }}
+                  >
+                    {letter}
+                  </span>
+                ) : (
+                  <motion.span
+                    key={`maker-${sweepKey}-${idx}`}
+                    initial={{
+                      y: 0,
+                      backgroundPosition: "0% 50%",
+                      filter: "brightness(1)",
+                    }}
+                    animate={{
+                      y: [0, -2.5, 0],
+                      backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                      filter: [
+                        "brightness(1) drop-shadow(0 0 0px rgba(56,189,248,0))",
+                        "brightness(1.35) drop-shadow(0 0 8px rgba(56,189,248,0.55))",
+                        "brightness(1) drop-shadow(0 0 0px rgba(56,189,248,0))",
+                      ],
+                    }}
+                    transition={{
+                      duration: 0.56,
+                      delay: 0.36 + idx * 0.04,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block bg-clip-text text-transparent"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(90deg, #A855F7 0%, #8B5CF6 28%, #22D3EE 52%, #C084FC 76%, #A855F7 100%)",
+                      backgroundSize: "220% 100%",
+                      WebkitTextFillColor: "transparent",
+                    }}
+                  >
+                    {letter}
+                  </motion.span>
+                )
+              )}
             </span>
           </span>
         </a>
