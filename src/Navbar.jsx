@@ -16,7 +16,7 @@ export default function Navbar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setSweepKey((prev) => prev + 1);
-    }, 5200);
+    }, 4300);
     return () => clearInterval(interval);
   }, []);
 
@@ -87,13 +87,13 @@ export default function Navbar() {
                 }}
                 transition={{
                   clipPath: {
-                    duration: 3.5,
-                    times: [0, 0.54, 1],
+                    duration: 2.6,
+                    times: [0, 0.52, 1],
                     ease: [0.25, 0.1, 0.25, 1],
                   },
                   opacity: {
-                    duration: 3.5,
-                    times: [0, 0.7, 1],
+                    duration: 2.6,
+                    times: [0, 0.68, 1],
                     ease: "easeInOut",
                   },
                 }}
