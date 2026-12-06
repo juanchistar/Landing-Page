@@ -6,7 +6,6 @@ import XTwitterIcon from "./XTwitterIcon";
 import PayMakerLogo from "./PayMakerLogo";
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
-const MAKER_LETTERS = ["M", "a", "k", "e", "r"];
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
@@ -63,112 +62,45 @@ export default function Navbar() {
             alt="BlockMaker Logo"
             className="h-10 sm:h-11 w-auto shrink-0 object-contain"
           />
-          <span className="inline-flex items-baseline text-xl sm:text-2xl leading-none tracking-tight text-white">
-            {/* "Block" fijo con barrido especular, resplandor celeste/violeta y pulso sutil */}
-            <span className="relative inline-block overflow-hidden align-baseline">
-              {sweepKey === 0 ? (
-                <span className="relative z-10 inline-block text-white">Block</span>
-              ) : (
-                <motion.span
-                  key={`glow-${sweepKey}`}
-                  initial={{
-                    textShadow: "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
-                    filter: "brightness(1) contrast(1)",
-                  }}
-                  animate={{
-                    textShadow: [
-                      "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
-                      "0 0 18px rgba(56,189,248,0.75), 0 0 32px rgba(168,85,247,0.55)",
-                      "0 0 0px rgba(56,189,248,0), 0 0 0px rgba(168,85,247,0)",
-                    ],
-                    filter: [
-                      "brightness(1) contrast(1)",
-                      "brightness(1.24) contrast(1.08)",
-                      "brightness(1) contrast(1)",
-                    ],
-                  }}
-                  transition={{
-                    duration: 0.85,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="relative z-10 inline-block text-white"
-                >
-                  Block
-                </motion.span>
-              )}
-
-              {sweepKey > 0 && (
-                <motion.span
-                  key={`sweep-${sweepKey}`}
-                  aria-hidden="true"
-                  initial={{ backgroundPosition: "150% 0%", opacity: 0 }}
-                  animate={{
-                    backgroundPosition: ["150% 0%", "-60% 0%"],
-                    opacity: [0, 1, 1, 0],
-                  }}
-                  transition={{
-                    duration: 0.72,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="pointer-events-none absolute inset-0 z-20 inline-block select-none bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(110deg, transparent 0%, transparent 28%, rgba(56,189,248,0.95) 44%, rgba(255,255,255,1) 50%, rgba(168,85,247,0.95) 56%, transparent 72%, transparent 100%)",
-                    backgroundSize: "240% 100%",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  Block
-                </motion.span>
-              )}
+          <span className="relative inline-block overflow-hidden text-xl sm:text-2xl leading-none tracking-tight text-white">
+            {/* Texto base en blanco puro #FFFFFF */}
+            <span className="relative z-10 inline-block whitespace-nowrap text-white">
+              BlockMaker
             </span>
 
-            {/* "Maker" sincronizado: micro-onda elástica por letra + desplazamiento de degradado holográfico */}
-            <span className="inline-flex items-baseline whitespace-nowrap py-1 -my-1">
-              {MAKER_LETTERS.map((letter, idx) =>
-                sweepKey === 0 ? (
-                  <span
-                    key={idx}
-                    className="inline-block bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent"
-                    style={{ WebkitTextFillColor: "transparent" }}
-                  >
-                    {letter}
-                  </span>
-                ) : (
-                  <motion.span
-                    key={`maker-${sweepKey}-${idx}`}
-                    initial={{
-                      y: 0,
-                      backgroundPosition: "0% 50%",
-                      filter: "brightness(1)",
-                    }}
-                    animate={{
-                      y: [0, -2.5, 0],
-                      backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                      filter: [
-                        "brightness(1) drop-shadow(0 0 0px rgba(56,189,248,0))",
-                        "brightness(1.35) drop-shadow(0 0 8px rgba(56,189,248,0.55))",
-                        "brightness(1) drop-shadow(0 0 0px rgba(56,189,248,0))",
-                      ],
-                    }}
-                    transition={{
-                      duration: 0.56,
-                      delay: 0.36 + idx * 0.04,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="inline-block bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(90deg, #A855F7 0%, #8B5CF6 28%, #22D3EE 52%, #C084FC 76%, #A855F7 100%)",
-                      backgroundSize: "220% 100%",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
-                    {letter}
-                  </motion.span>
-                )
-              )}
-            </span>
+            {/* Barrido con relleno progresivo del degradado (violeta -> celeste -> aqua) y desvanecimiento suave a blanco */}
+            {sweepKey > 0 && (
+              <motion.span
+                key={`fill-${sweepKey}`}
+                aria-hidden="true"
+                initial={{
+                  clipPath: "inset(0 100% 0 0)",
+                  opacity: 1,
+                }}
+                animate={{
+                  clipPath: [
+                    "inset(0 100% 0 0)",
+                    "inset(0 0% 0 0)",
+                    "inset(0 0% 0 0)",
+                  ],
+                  opacity: [1, 1, 0],
+                }}
+                transition={{
+                  duration: 2.1,
+                  times: [0, 0.45, 1],
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="pointer-events-none absolute inset-0 z-20 inline-block select-none whitespace-nowrap bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg, #a855f7 0%, #c084fc 30%, #38bdf8 68%, #2dd4bf 100%)",
+                  WebkitTextFillColor: "transparent",
+                  filter: "drop-shadow(0 0 10px rgba(56,189,248,0.32))",
+                }}
+              >
+                BlockMaker
+              </motion.span>
+            )}
           </span>
         </a>
 
