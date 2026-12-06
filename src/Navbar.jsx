@@ -73,20 +73,27 @@ export default function Navbar() {
                 <motion.span
                   key={`block-sweep-${sweepKey}`}
                   aria-hidden="true"
-                  initial={{ backgroundPosition: "160% 0%", opacity: 0 }}
+                  initial={{ backgroundPosition: "120% 0%", opacity: 0 }}
                   animate={{
-                    backgroundPosition: ["160% 0%", "-60% 0%"],
+                    backgroundPosition: ["120% 0%", "-20% 0%"],
                     opacity: [0, 1, 1, 0],
                   }}
                   transition={{
-                    duration: 0.95,
-                    ease: [0.25, 0.1, 0.25, 1],
+                    backgroundPosition: {
+                      duration: 0.56,
+                      ease: "linear",
+                    },
+                    opacity: {
+                      duration: 0.56,
+                      times: [0, 0.12, 0.88, 1],
+                      ease: "linear",
+                    },
                   }}
                   className="pointer-events-none absolute inset-0 z-20 inline-block select-none whitespace-nowrap bg-clip-text text-transparent"
                   style={{
                     backgroundImage:
-                      "linear-gradient(110deg, transparent 0%, transparent 32%, rgba(56,189,248,0.85) 45%, rgba(255,255,255,1) 50%, rgba(168,85,247,0.75) 55%, transparent 68%, transparent 100%)",
-                    backgroundSize: "240% 100%",
+                      "linear-gradient(110deg, transparent 0%, transparent 36%, rgba(56,189,248,0.85) 46%, rgba(255,255,255,1) 50%, rgba(168,85,247,0.8) 54%, transparent 64%, transparent 100%)",
+                    backgroundSize: "220% 100%",
                     WebkitTextFillColor: "transparent",
                   }}
                 >
@@ -125,20 +132,20 @@ export default function Navbar() {
                   }}
                   transition={{
                     clipPath: {
-                      duration: 1.65,
-                      delay: 0.58,
+                      duration: 1.55,
+                      delay: 0.48,
                       times: [0, 0.36, 1],
-                      ease: [0.22, 1, 0.36, 1],
+                      ease: "linear",
                     },
                     opacity: {
-                      duration: 1.65,
-                      delay: 0.58,
-                      times: [0, 0.56, 1],
+                      duration: 1.55,
+                      delay: 0.48,
+                      times: [0, 0.58, 1],
                       ease: "easeInOut",
                     },
                     filter: {
-                      duration: 1.65,
-                      delay: 0.58,
+                      duration: 1.55,
+                      delay: 0.48,
                       times: [0, 0.4, 1],
                       ease: "easeInOut",
                     },
@@ -167,8 +174,8 @@ export default function Navbar() {
                   rotate: [-15, 25, 65, 90],
                 }}
                 transition={{
-                  duration: 0.7,
-                  delay: 1.12,
+                  duration: 0.65,
+                  delay: 1.0,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="pointer-events-none absolute -right-4 -top-2 z-30 flex h-6 w-6 items-center justify-center select-none"
