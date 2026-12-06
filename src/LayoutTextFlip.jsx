@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /**
- * Aceternity-inspired LayoutTextFlip adapted for React + Framer Motion.
- * Smoothly flips between words vertically while fluidly animating container width.
+ * Smooth vertical text flip for the second part of the BlockMaker logo.
+ * Uses a fixed min-width and overflow-hidden without `layout` so sibling text
+ * ("Block") and navbar links never shift horizontally.
  */
 export default function LayoutTextFlip({
   words = ["Maker", "Chain", "Forge", "3D", "IP"],
-  duration = 3800,
+  duration = 3500,
   className = "",
   wordClassName = "",
 }) {
@@ -22,24 +23,22 @@ export default function LayoutTextFlip({
   }, [words, duration]);
 
   return (
-    <motion.span
-      layout
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative inline-flex items-center overflow-hidden align-baseline ${className}`}
+    <span
+      className={`relative inline-flex min-w-[84px] sm:min-w-[100px] items-center overflow-hidden align-baseline ${className}`}
     >
-      <AnimatePresence mode="popLayout" initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={words[currentIndex]}
-          initial={{ y: -22, opacity: 0, filter: "blur(4px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: 22, opacity: 0, filter: "blur(4px)" }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ y: -11, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 11, opacity: 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className={`inline-block whitespace-nowrap ${wordClassName}`}
           style={{ WebkitTextFillColor: "transparent" }}
         >
           {words[currentIndex]}
         </motion.span>
       </AnimatePresence>
-    </motion.span>
+    </span>
   );
 }
