@@ -16,7 +16,7 @@ export default function Navbar() {
   useEffect(() => {
     const interval = setInterval(() => {
       setSweepKey((prev) => prev + 1);
-    }, 3500);
+    }, 3600);
     return () => clearInterval(interval);
   }, []);
 
@@ -62,90 +62,128 @@ export default function Navbar() {
             alt="BlockMaker Logo"
             className="h-10 sm:h-11 w-auto shrink-0 object-contain"
           />
-          <span className="relative inline-block text-xl sm:text-2xl leading-none tracking-tight text-white">
-            {/* Contenedor con overflow-hidden para el texto y el barrido */}
+          <span className="relative inline-flex items-baseline text-xl sm:text-2xl leading-none tracking-tight text-white">
+            {/* "Block": siempre blanco #FFFFFF con barrido de luz sutil que da paso a "Maker" */}
             <span className="relative inline-block overflow-hidden align-baseline">
-              {/* Texto base en blanco puro #FFFFFF */}
               <span className="relative z-10 inline-block whitespace-nowrap text-white">
-                BlockMaker
+                Block
               </span>
 
-              {/* Barrido con relleno progresivo del degradado (violeta -> celeste -> aqua) y desvanecimiento suave a blanco */}
               {sweepKey > 0 && (
                 <motion.span
-                  key={`fill-${sweepKey}`}
+                  key={`block-sweep-${sweepKey}`}
                   aria-hidden="true"
-                  initial={{
-                    clipPath: "inset(0 100% 0 0)",
-                    opacity: 1,
-                    filter: "drop-shadow(0 0 8px rgba(56,189,248,0.28)) brightness(1)",
-                  }}
+                  initial={{ backgroundPosition: "160% 0%", opacity: 0 }}
                   animate={{
-                    clipPath: [
-                      "inset(0 100% 0 0)",
-                      "inset(0 0% 0 0)",
-                      "inset(0 0% 0 0)",
-                    ],
-                    opacity: [1, 1, 0],
-                    filter: [
-                      "drop-shadow(0 0 8px rgba(56,189,248,0.28)) brightness(1)",
-                      "drop-shadow(0 0 16px rgba(56,189,248,0.68)) brightness(1.22)",
-                      "drop-shadow(0 0 4px rgba(56,189,248,0.12)) brightness(1)",
-                    ],
+                    backgroundPosition: ["160% 0%", "-60% 0%"],
+                    opacity: [0, 1, 1, 0],
                   }}
                   transition={{
-                    clipPath: {
-                      duration: 1.75,
-                      times: [0, 0.39, 1],
-                      ease: [0.22, 1, 0.36, 1],
-                    },
-                    opacity: {
-                      duration: 1.75,
-                      times: [0, 0.58, 1],
-                      ease: "easeInOut",
-                    },
-                    filter: {
-                      duration: 1.75,
-                      times: [0, 0.42, 1],
-                      ease: "easeInOut",
-                    },
+                    duration: 0.48,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                   className="pointer-events-none absolute inset-0 z-20 inline-block select-none whitespace-nowrap bg-clip-text text-transparent"
                   style={{
                     backgroundImage:
-                      "linear-gradient(90deg, #a855f7 0%, #c084fc 30%, #38bdf8 68%, #2dd4bf 100%)",
+                      "linear-gradient(110deg, transparent 0%, transparent 32%, rgba(56,189,248,0.85) 45%, rgba(255,255,255,1) 50%, rgba(168,85,247,0.75) 55%, transparent 68%, transparent 100%)",
+                    backgroundSize: "240% 100%",
                     WebkitTextFillColor: "transparent",
                   }}
                 >
-                  BlockMaker
+                  Block
                 </motion.span>
               )}
             </span>
 
-            {/* Destello estelar sutil al finalizar el barrido sobre la última letra */}
-            {sweepKey > 0 && (
-              <motion.span
-                key={`sparkle-${sweepKey}`}
-                aria-hidden="true"
-                initial={{ opacity: 0, scale: 0, rotate: 0 }}
-                animate={{
-                  opacity: [0, 1, 0],
-                  scale: [0, 1.15, 0],
-                  rotate: [0, 35, 70],
-                }}
-                transition={{
-                  duration: 0.42,
-                  delay: 0.64,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="pointer-events-none absolute -right-2 -top-1.5 z-30 flex h-4 w-4 items-center justify-center select-none"
-              >
-                <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.85)_0%,rgba(168,85,247,0.35)_55%,transparent_75%)] blur-[1px]" />
-                <svg viewBox="0 0 24 24" className="relative h-3.5 w-3.5 fill-white drop-shadow-[0_0_6px_rgba(56,189,248,0.95)]">
-                  <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
-                </svg>
-              </motion.span>
-            )}
+            {/* "Maker": base blanca #FFFFFF + relleno progresivo del degradado + destello visible al final de la "r" */}
+            <span className="relative inline-block align-baseline">
+              <span className="relative inline-block overflow-hidden align-baseline">
+                <span className="relative z-10 inline-block whitespace-nowrap text-white">
+                  Maker
+                </span>
+
+                {sweepKey > 0 && (
+                  <motion.span
+                    key={`maker-fill-${sweepKey}`}
+                    aria-hidden="true"
+                    initial={{
+                      clipPath: "inset(0 100% 0 0)",
+                      opacity: 1,
+                      filter: "drop-shadow(0 0 8px rgba(56,189,248,0.3)) brightness(1)",
+                    }}
+                    animate={{
+                      clipPath: [
+                        "inset(0 100% 0 0)",
+                        "inset(0 0% 0 0)",
+                        "inset(0 0% 0 0)",
+                      ],
+                      opacity: [1, 1, 0],
+                      filter: [
+                        "drop-shadow(0 0 8px rgba(56,189,248,0.3)) brightness(1)",
+                        "drop-shadow(0 0 18px rgba(56,189,248,0.75)) brightness(1.25)",
+                        "drop-shadow(0 0 4px rgba(56,189,248,0.1)) brightness(1)",
+                      ],
+                    }}
+                    transition={{
+                      clipPath: {
+                        duration: 1.65,
+                        delay: 0.28,
+                        times: [0, 0.36, 1],
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                      opacity: {
+                        duration: 1.65,
+                        delay: 0.28,
+                        times: [0, 0.56, 1],
+                        ease: "easeInOut",
+                      },
+                      filter: {
+                        duration: 1.65,
+                        delay: 0.28,
+                        times: [0, 0.4, 1],
+                        ease: "easeInOut",
+                      },
+                    }}
+                    className="pointer-events-none absolute inset-0 z-20 inline-block select-none whitespace-nowrap bg-clip-text text-transparent"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(90deg, #a855f7 0%, #c084fc 30%, #38bdf8 68%, #2dd4bf 100%)",
+                      WebkitTextFillColor: "transparent",
+                    }}
+                  >
+                    Maker
+                  </motion.span>
+                )}
+              </span>
+
+              {/* Destello estelar bien visible al terminar en la letra "r" */}
+              {sweepKey > 0 && (
+                <motion.span
+                  key={`sparkle-${sweepKey}`}
+                  aria-hidden="true"
+                  initial={{ opacity: 0, scale: 0, rotate: -15 }}
+                  animate={{
+                    opacity: [0, 1, 0.95, 0],
+                    scale: [0, 1.35, 0.95, 0],
+                    rotate: [-15, 25, 65, 90],
+                  }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.82,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="pointer-events-none absolute -right-4 -top-2 z-30 flex h-6 w-6 items-center justify-center select-none"
+                >
+                  <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.95)_0%,rgba(168,85,247,0.5)_50%,transparent_75%)] blur-[2px]" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="relative h-5 w-5 fill-white drop-shadow-[0_0_8px_rgba(56,189,248,1)]"
+                  >
+                    <path d="M12 0.5L14.8 9.2L23.5 12L14.8 14.8L12 23.5L9.2 14.8L0.5 12L9.2 9.2L12 0.5Z" />
+                  </svg>
+                </motion.span>
+              )}
+            </span>
           </span>
         </a>
 
