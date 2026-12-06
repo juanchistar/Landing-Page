@@ -1,8 +1,9 @@
-import { useEffect, useMemo, lazy, Suspense } from "react";
+import { useEffect, useMemo } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Rocket, FileText, ExternalLink } from "lucide-react";
 import Navbar from "./Navbar";
+import DotDistortionBackground from "./DotDistortionBackground";
 import IpInfrastructure from "./IpInfrastructure";
 import SoneiumAlignment from "./SoneiumAlignment";
 import PropuestaValor from "./PropuestaValor";
@@ -13,12 +14,7 @@ import PayMakerSection from "./PayMakerSection";
 import AniMakerSection from "./AniMakerSection";
 import ClosingCta from "./ClosingCta";
 import Footer from "./Footer";
-import WebGLErrorBoundary from "./WebGLErrorBoundary";
-import HeroOrbitalText from "./HeroOrbitalText";
 import { CONTRACT_ADDRESS, EXPLORER_URL } from "./TestnetContractCard";
-
-// Modelo 3D (Three.js) cargado de forma optimizada
-const HeroBackground3D = lazy(() => import("./HeroBackground3D"));
 
 const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
 const WHITEPAPER_URL = "#whitepaper";
@@ -37,34 +33,9 @@ function Hero({ isMobile }) {
   const { t } = useTranslation();
 
   return (
-    <section className="relative isolate flex min-h-svh items-center justify-center overflow-x-clip pt-16 z-10">
-      {/* Escena 3D animada (poliedro / red de nodos) en el fondo del Hero.
-          pointer-events: none y touch-action: pan-y garantizan cero bloqueo de scroll y toques */}
-      <div
-        aria-hidden="true"
-        className="hero-canvas-wrapper pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
-        style={{ pointerEvents: "none", touchAction: "pan-y" }}
-      >
-        <WebGLErrorBoundary
-          fallback={
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.18),transparent_70%)]" />
-          }
-        >
-          <Suspense fallback={null}>
-            <HeroBackground3D />
-          </Suspense>
-        </WebGLErrorBoundary>
-      </div>
-
-      {/* Anillo de texto orbital que gira suavemente alrededor de la esfera 3D */}
-      <HeroOrbitalText />
-
-      {/* Fondo: glows ambientales con radial-gradient + grilla sutil (0 costo de GPU blur y 100% inerte) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 select-none">
-        <div className="pointer-events-none absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(124,58,237,0.22),transparent)]" />
-        <div className="pointer-events-none absolute right-[10%] top-[55%] h-[350px] w-[350px] bg-[radial-gradient(closest-side,rgba(6,182,212,0.14),transparent)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-      </div>
+    <section className="relative isolate flex min-h-svh items-center justify-center overflow-x-clip pt-16 z-10 bg-[#05070c]">
+      {/* Fondo interactivo Dot Distortion Shader (Canvas 2D) */}
+      <DotDistortionBackground />
 
       {/* Contenido interactivo del Hero por encima de todas las capas decorativas (z-30) */}
       <motion.div
@@ -76,7 +47,7 @@ function Hero({ isMobile }) {
         {/* Degradado radial sutil detrás del bloque central de texto para legibilidad y contraste 10/10 */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(9,9,11,0.85)_0%,rgba(9,9,11,0.5)_60%,transparent_100%)] select-none"
+          className="pointer-events-none absolute inset-0 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(5,7,12,0.82)_0%,rgba(5,7,12,0.45)_62%,transparent_100%)] select-none"
         />
 
         {/* Pill interactivo de Testnet Soneium Minato con enlace al explorador de bloques */}
