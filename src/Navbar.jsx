@@ -164,9 +164,9 @@ export default function Navbar() {
               )}
             </span>
 
-            {/* Logo oficial de Soneium en 3D girando junto a "Maker" */}
+            {/* Logo oficial de Soneium en 3D blanco sincronizado con el barrido */}
             <Suspense fallback={<span className="ml-1.5 inline-block h-7 w-7 sm:h-8 sm:w-8 shrink-0" />}>
-              <SoneiumLogoMini3D className="ml-1.5 self-center" />
+              <SoneiumLogoMini3D className="ml-1.5 self-center" sweepKey={sweepKey} />
             </Suspense>
           </span>
         </a>
