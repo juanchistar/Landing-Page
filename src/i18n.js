@@ -108,11 +108,11 @@ const resources = {
           },
           earnings: {
             title: "Ganancias Directas",
-            text: "Olvidate de las comisiones abusivas. Llevate el 97.5% de cada venta directamente a tu wallet en cada transacción.",
+            text: "Olvidate de las comisiones abusivas. Llevate el 97.5% de cada venta en el marketplace directamente a tu wallet, complementado por PayMaker para cobros no custodiales en USDC (split 99/1).",
           },
           speed: {
             title: "Velocidad y Bajo Costo",
-            text: "Construido sobre la red Soneium L2. Disfrutá de transacciones ultra rápidas con comisiones de red casi nulas.",
+            text: "Construido sobre Soneium L2 (actualmente en entorno de pruebas Minato Testnet · Chain ID 1946). Disfrutá de transacciones rápidas con comisiones de red mínimas.",
           },
         },
       },
@@ -526,11 +526,11 @@ const resources = {
           },
           earnings: {
             title: "Direct Earnings",
-            text: "Forget predatory platform fees. Keep 97.5% of every sale, settled straight to your wallet on every transaction.",
+            text: "Forget predatory platform fees. Keep 97.5% of every marketplace sale settled straight to your wallet, complemented by PayMaker for non-custodial USDC checkout (99/1 split).",
           },
           speed: {
             title: "Speed & Low Cost",
-            text: "Built on Soneium L2. Enjoy lightning-fast transactions with near-zero gas fees.",
+            text: "Built on Soneium L2 (currently running in Minato Testnet · Chain ID 1946). Enjoy fast transactions with minimal network gas fees.",
           },
         },
       },
