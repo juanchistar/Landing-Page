@@ -22,6 +22,8 @@ export default function SoneiumAlignment() {
       title: t("soneiumAlignment.pillars.merchandise.title"),
       description: t("soneiumAlignment.pillars.merchandise.copy"),
       footer: t("soneiumAlignment.pillars.merchandise.footer"),
+      statusLabel: t("soneiumAlignment.pillars.merchandise.statusLabel"),
+      statusHref: "#infrastructure",
       accent: "from-fuchsia-500 via-pink-500 to-rose-500",
       iconBg: "bg-fuchsia-500/10 border-fuchsia-500/30 text-fuchsia-300",
       badgeStyle: "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-300",
@@ -35,6 +37,8 @@ export default function SoneiumAlignment() {
       title: t("soneiumAlignment.pillars.onboarding.title"),
       description: t("soneiumAlignment.pillars.onboarding.copy"),
       footer: t("soneiumAlignment.pillars.onboarding.footer"),
+      statusLabel: t("soneiumAlignment.pillars.onboarding.statusLabel"),
+      statusHref: "#paymaker",
       accent: "from-cyan-400 via-sky-500 to-blue-500",
       iconBg: "bg-cyan-500/10 border-cyan-500/30 text-cyan-300",
       badgeStyle: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
@@ -48,6 +52,8 @@ export default function SoneiumAlignment() {
       title: t("soneiumAlignment.pillars.tokenRoadmap.title"),
       description: t("soneiumAlignment.pillars.tokenRoadmap.copy"),
       footer: t("soneiumAlignment.pillars.tokenRoadmap.footer"),
+      statusLabel: t("soneiumAlignment.pillars.tokenRoadmap.statusLabel"),
+      statusHref: "#roadmap",
       accent: "from-violet-500 via-indigo-500 to-purple-500",
       iconBg: "bg-violet-500/10 border-violet-500/30 text-violet-300",
       badgeStyle: "border-violet-500/30 bg-violet-500/10 text-violet-300",
@@ -160,10 +166,13 @@ export default function SoneiumAlignment() {
                 {/* Pie de tarjeta con indicador de estándar */}
                 <div className="mt-8 flex items-center justify-between pt-4 border-t border-white/5 text-xs text-slate-500 font-mono">
                   <span>{pillar.footer}</span>
-                  <span className="text-slate-600 font-sans group-hover:text-slate-400 transition-colors inline-flex items-center gap-1">
-                    Verified
-                    <ArrowRight className="h-3 w-3 opacity-60 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
+                  <a
+                    href={pillar.statusHref}
+                    className="text-slate-400 font-sans hover:text-cyan-300 transition-colors inline-flex items-center gap-1"
+                  >
+                    {pillar.statusLabel}
+                    <ArrowRight className="h-3 w-3 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
                 </div>
               </motion.article>
             );

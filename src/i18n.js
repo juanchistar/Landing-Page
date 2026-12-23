@@ -71,7 +71,7 @@ const resources = {
         eyebrow: "ALINEACIÓN CON SONEIUM ENTERTAINMENT & IP",
         title: "De la Protección de IP a la Mercancía Bajo Demanda y la Co-Creación de Fans",
         lead:
-          "A medida que el entretenimiento en Soneium evoluciona de coleccionables aislados hacia utilidad real, derechos de propiedad intelectual verificables y co-creación comunitaria, BlockMaker conecta la propiedad digital con la manufactura física en el mundo real. Priorizamos una incorporación fluida para que creadores, fans y talleres participen sin complejidad innecesaria de Web3, mantenemos una hoja de ruta clara de emisión de tokens alineada al crecimiento del ecosistema y diseñamos la plataforma para integrarse de forma natural en el ecosistema Soneium y sus portales de aplicaciones onchain.",
+          "BlockMaker conecta la propiedad digital en Soneium con la manufactura física real, permitiendo a creadores y fans co-crear personajes en AniMaker y licenciar piezas 3D listas para imprimir. Priorizamos un onboarding sin fricción con checkout directo en USDC vía PayMaker, respaldado por una hoja de ruta de tokens y portales de aplicaciones onchain del ecosistema.",
         pillars: {
           merchandise: {
             badge: "Consumer & IP Fit",
@@ -79,6 +79,7 @@ const resources = {
             copy:
               "Permite a titulares de IP, creadores y comunidades transformar activos 3D en mercancía física licenciada y piezas co-creadas, con división automatizada de regalías vía ERC-2981 (97.5% creador / 2.5% protocolo).",
             footer: "ERC-2981 Royalties · 97.5% / 2.5%",
+            statusLabel: "Verified",
           },
           onboarding: {
             badge: "Accessible Flow",
@@ -86,6 +87,7 @@ const resources = {
             copy:
               "Diseñado para abstraer fricciones innecesarias de Web3, permitiendo que makers y usuarios cotidianos se concentren en crear, licenciar y producir físicamente en lugar de lidiar con mecánicas complejas de wallets.",
             footer: "UX Abstraída · Enfoque Maker",
+            statusLabel: "Testnet Flow",
           },
           tokenRoadmap: {
             badge: "ECOSYSTEM ALIGNMENT",
@@ -93,6 +95,7 @@ const resources = {
             copy:
               "Respaldado por una hoja de ruta definida de emisión de tokens que impulsa la utilidad y la participación en Soneium, con arquitectura preparada para sumarse a directorios y portales de aplicaciones onchain del ecosistema.",
             footer: "Soneium Ecosystem · Utility Roadmap",
+            statusLabel: "Roadmap",
           },
         },
       },
@@ -489,7 +492,7 @@ const resources = {
         eyebrow: "ALIGNED WITH SONEIUM ENTERTAINMENT & IP",
         title: "From IP Protection to On-Demand Merchandise & Fan Co-Creation",
         lead:
-          "As entertainment on Soneium shifts from isolated collectibles to utility, verifiable IP rights, and community co-creation, BlockMaker bridges digital ownership with real-world physical production. We prioritize low-friction onboarding so creators, fans, and workshops can participate without unnecessary Web3 complexity, maintain a clear token issuance roadmap aligned with ecosystem growth, and structure the platform to integrate naturally into the Soneium ecosystem and its onchain app portals.",
+          "BlockMaker bridges digital ownership on Soneium with real-world physical manufacturing, enabling creators and fans to co-create characters in AniMaker and license printable 3D assets. We prioritize low-friction onboarding with direct USDC checkout via PayMaker, backed by a clear token roadmap and integration across Soneium's onchain app portals.",
         pillars: {
           merchandise: {
             badge: "Consumer & IP Fit",
@@ -497,6 +500,7 @@ const resources = {
             copy:
               "Enables IP holders, creators, and communities to turn 3D assets into licensed physical merchandise and co-created pieces—with automated ERC-2981 royalty splits (97.5% creator / 2.5% protocol).",
             footer: "ERC-2981 Royalties · 97.5% / 2.5%",
+            statusLabel: "Verified",
           },
           onboarding: {
             badge: "Accessible Flow",
@@ -504,6 +508,7 @@ const resources = {
             copy:
               "Designed to abstract unnecessary crypto friction so makers and everyday users focus on creating, licensing, and manufacturing rather than complex wallet mechanics.",
             footer: "Abstracted UX · Maker-First",
+            statusLabel: "Testnet Flow",
           },
           tokenRoadmap: {
             badge: "ECOSYSTEM ALIGNMENT",
@@ -511,6 +516,7 @@ const resources = {
             copy:
               "Backed by a defined token issuance roadmap supporting utility and participation on Soneium, with architecture ready to integrate into onchain app portals across the ecosystem.",
             footer: "Soneium Ecosystem · Utility Roadmap",
+            statusLabel: "Roadmap",
           },
         },
       },
