@@ -164,8 +164,10 @@ const resources = {
           p2: {
             title: "Mainnet y Experiencia de Usuario",
             items: [
-              "Lanzamiento en Soneium Mainnet con entrega encriptada de archivos IPFS token-gated.",
+              "Lanzamiento en Soneium Mainnet (Chain ID 1868) con entrega encriptada de archivos IPFS token-gated.",
+              "Resiliencia de almacenamiento: archivado y respaldo multi-proveedor (Filecoin / Arweave en roadmap) junto a IPFS.",
               "Licencias Comerciales Verificables On-Chain (uso personal vs. talleres y marcas) con regalías ERC-2981.",
+              "Compatibilidad condicional con ERC-8432 / IP Graph (sujeta a estabilización del estándar) antes o en paralelo a Mainnet (1868).",
               "Pipeline de marcas de agua geométricas en malla para auditoría de procedencia en descargas.",
               "Storefronts: Perfiles de creadores enlazados a ENS (ej. creador.eth).",
               "Account Abstraction: Inicios de sesión sociales y transacciones sin gas para usuarios no técnicos.",
@@ -179,7 +181,7 @@ const resources = {
               "Evento de Generación del Token (TGE) de Utilidad y Gobernanza.",
               "Minería de Liquidez y Airdrops retroactivos para early adopters.",
               "Activación de pools de Staking para reducción de fees.",
-              "Split Contracts: Distribución automática de ganancias para diseños colaborativos.",
+              "Split Contracts y grafo de derivadas/remixes (IP Graph como extensión condicional): distribución automática de ganancias para diseños colaborativos y derivados.",
               "Piloto Enterprise: Cloud Slicing y transmisión directa a impresoras (G-code sin exponer mallas editables).",
             ],
           },
@@ -198,7 +200,7 @@ const resources = {
         badge: "Documentación Técnica Oficial",
         tabs: {
           core: "Whitepaper Principal (v1.0)",
-          addendum: "Anexo IP 3D (Sec. 08 · v1.2)",
+          addendum: "Anexo IP 3D (Sec. 08 · v1.3)",
         },
         core: {
           badge: "Documentación Técnica · v1.0",
@@ -223,10 +225,13 @@ const resources = {
             protocol: "BlockMaker Infrastructure",
             network: "Soneium L2 (Minato / Mainnet)",
             standards: "ERC-1155 / ERC-2981",
-            status: "v1.2 — Especificación Técnica",
+            status: "v1.3 — Especificación Técnica",
           },
           summary:
             "Alineado con la tesis de IP de Soneium y Sony: conecta licencias digitales con producción física local mediante defensa en 4 capas, marcas geométricas auditables y contratos de regalías sin intermediarios logísticos.",
+          resilienceTitle: "Almacenamiento Resiliente y Compatibilidad IP Graph",
+          resilienceText:
+            "Almacenamiento descentralizado sobre IPFS hoy con archivado multi-proveedor (Filecoin / Arweave) en roadmap, y compatibilidad condicional con ERC-8432 / IP Graph sujeta a la estabilización del estándar.",
           readButton: "Descargar Anexo Técnico IP (PDF)",
           viewButton: "Ver Anexo en Nueva Pestaña",
         },
@@ -577,8 +582,10 @@ const resources = {
           p2: {
             title: "Mainnet & User Experience",
             items: [
-              "Launch on Soneium Mainnet with token-gated encrypted IPFS file delivery.",
+              "Launch on Soneium Mainnet (Chain ID 1868) with token-gated encrypted IPFS file delivery.",
+              "Storage resilience: multi-provider archival and backup (Filecoin / Arweave on roadmap) alongside IPFS.",
               "Verifiable On-Chain Commercial Licenses (personal vs. workshop/brand rights) with ERC-2981 royalties.",
+              "Conditional ERC-8432 / IP Graph compatibility (subject to standard stabilization) ahead of or alongside Mainnet (1868).",
               "Geometric mesh watermarking pipeline for provenance auditing of authorized downloads.",
               "Storefronts: creator profiles linked to ENS (e.g. creator.eth).",
               "Account Abstraction: social logins and gasless transactions for non-crypto-native users.",
@@ -592,7 +599,7 @@ const resources = {
               "Token Generation Event (TGE) for the Utility & Governance token.",
               "Liquidity Mining and retroactive Airdrops for early adopters.",
               "Staking pools activation for fee reductions.",
-              "Split Contracts: automated revenue sharing for collaborative designs.",
+              "Split Contracts & derivative/remix graph (IP Graph as a conditional extension): automated revenue sharing for collaborative and derivative designs.",
               "Enterprise IP pilot: Cloud Slicing & Direct-to-Printer Streaming for studios and brands (G-code without raw meshes).",
             ],
           },
@@ -611,7 +618,7 @@ const resources = {
         badge: "Official Technical Documentation",
         tabs: {
           core: "Core Whitepaper (v1.0)",
-          addendum: "3D IP Addendum (Sec. 08 · v1.2)",
+          addendum: "3D IP Addendum (Sec. 08 · v1.3)",
         },
         core: {
           badge: "Technical Documentation · v1.0",
@@ -636,10 +643,13 @@ const resources = {
             protocol: "BlockMaker Infrastructure",
             network: "Soneium L2 (Minato / Mainnet)",
             standards: "ERC-1155 / ERC-2981",
-            status: "v1.2 — Technical Spec",
+            status: "v1.3 — Technical Spec",
           },
           summary:
             "Aligned with Soneium and Sony's IP thesis: bridging digital licenses with local physical manufacturing through a 4-layer defense, auditable mesh watermarking, and intermediary-free on-chain royalty contracts.",
+          resilienceTitle: "Resilient Storage & IP Graph Compatibility",
+          resilienceText:
+            "Decentralized storage on IPFS today with multi-provider archival (Filecoin / Arweave) on the roadmap, plus conditional ERC-8432 / IP Graph compatibility subject to standard stabilization.",
           readButton: "Download IP Addendum (PDF)",
           viewButton: "View Addendum in New Tab",
         },

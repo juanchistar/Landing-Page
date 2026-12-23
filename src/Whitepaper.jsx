@@ -216,12 +216,23 @@ export default function Whitepaper() {
                 </div>
 
                 {/* Bloque resumen de alineación y arquitectura de 4 capas */}
-                <div className="mt-8 mx-auto max-w-3xl rounded-2xl border border-white/10 bg-slate-950/60 p-6 text-left shadow-inner">
+                <div className="mt-8 mx-auto max-w-3xl rounded-2xl border border-white/10 bg-slate-950/60 p-6 text-left shadow-inner space-y-4">
                   <div className="flex items-start gap-3">
                     <Shield className="h-5 w-5 text-fuchsia-400 shrink-0 mt-0.5" />
                     <p className="text-sm text-slate-300 leading-relaxed">
                       {t("whitepaper.addendum.summary")}
                     </p>
+                  </div>
+                  <div className="border-t border-white/10 pt-4 flex items-start gap-3">
+                    <Database className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1">
+                        {t("whitepaper.addendum.resilienceTitle")}
+                      </h4>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {t("whitepaper.addendum.resilienceText")}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
