@@ -186,6 +186,9 @@ const resources = {
               "Activación de pools de Staking para reducción de fees.",
               "Split Contracts y grafo de derivadas/remixes (IP Graph como extensión condicional): distribución automática de ganancias para diseños colaborativos y derivados.",
               "Piloto Enterprise: Cloud Slicing y transmisión directa a impresoras (G-code sin exponer mallas editables).",
+              "Pilotos comerciales con estudios e IPs (figuras y merchandising bajo demanda sin inventario).",
+              "Licenciamiento comercial de fan-art con regalías automáticas on-chain (ERC-2981).",
+              "Red de talleres locales de impresión 3D para fabricación y entrega distribuida.",
             ],
           },
           p4: {
@@ -607,6 +610,9 @@ const resources = {
               "Staking pools activation for fee reductions.",
               "Split Contracts & derivative/remix graph (IP Graph as a conditional extension): automated revenue sharing for collaborative and derivative designs.",
               "Enterprise IP pilot: Cloud Slicing & Direct-to-Printer Streaming for studios and brands (G-code without raw meshes).",
+              "Commercial pilots with studios and IP holders (on-demand figures and merch with zero inventory).",
+              "Commercial fan-art licensing with automated on-chain royalties (ERC-2981).",
+              "Local 3D printing workshop network for distributed manufacturing and fulfillment.",
             ],
           },
           p4: {
