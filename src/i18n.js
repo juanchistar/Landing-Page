@@ -128,13 +128,13 @@ const resources = {
             tag: "Diseño & CAD",
             title: "Creación y Herramientas",
             description:
-              "Integración fluida para creadores. Ya sea que modeles en software CAD, Blender, o utilices generadores paramétricos y vectorizadores web, BlockMaker es la bóveda definitiva para tus archivos .stl, 3mf.",
+              "Integración fluida para creadores. Ya sea que modeles en software CAD, Blender, personalices personajes en AniMaker, o utilices generadores paramétricos y vectorizadores web, BlockMaker es la bóveda definitiva para tus archivos .stl y .3mf.",
           },
           onchain: {
             tag: "Blockchain & IP",
             title: "Infraestructura On-Chain",
             description:
-              "Respaldado por Soneium L2 y almacenamiento distribuido. La capa actual combina DesignRegistry3D (ERC-1155 / ERC-2981) con metadatos extensibles (ipRights) en IPFS, dejando a ERC-8432 e IP Graph como compatibilidad condicional sujeta a estabilización del estándar.",
+              "Respaldado por Soneium L2 y almacenamiento distribuido. La capa actual combina DesignRegistry3D (ERC-1155 / ERC-2981) con metadatos extensibles (ipRights) en IPFS, dejando a ERC-8432 e IP Graph como compatibilidad condicional sujeta a estabilización del estándar. Los cobros y licencias se liquidan vía PayMaker sobre Soneium L2 (Minato Testnet · 1946).",
           },
           fabrication: {
             tag: "Utilidad en el Mundo Real",
@@ -546,13 +546,13 @@ const resources = {
             tag: "Design & CAD",
             title: "Creation & Tooling",
             description:
-              "Seamless integration for creators. Whether you model in CAD software, Blender, or use parametric generators and web vectorizers, BlockMaker is the ultimate vault for your .stl and .3mf files.",
+              "Seamless integration for creators. Whether you model in CAD software, Blender, customize characters in AniMaker, or use parametric generators and web vectorizers, BlockMaker is the ultimate vault for your .stl and .3mf files.",
           },
           onchain: {
             tag: "Blockchain & IP",
             title: "On-Chain Infrastructure",
             description:
-              "Powered by Soneium L2 and distributed storage. The current layer combines DesignRegistry3D (ERC-1155 / ERC-2981) with extensible IPFS metadata (ipRights), with ERC-8432 and IP Graph planned as conditional compatibility subject to standard stabilization.",
+              "Powered by Soneium L2 and distributed storage. The current layer combines DesignRegistry3D (ERC-1155 / ERC-2981) with extensible IPFS metadata (ipRights), with ERC-8432 and IP Graph planned as conditional compatibility subject to standard stabilization. Payments and licenses settle via PayMaker on Soneium L2 (Minato Testnet · 1946).",
           },
           fabrication: {
             tag: "Real-World Utility",
