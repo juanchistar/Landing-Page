@@ -14,6 +14,13 @@ export default function Footer() {
     { label: t("footer.disclaimer"), type: "disclaimer" },
   ];
 
+  const ecosystemLinks = [
+    { label: "blockmaker.xyz", href: "https://blockmaker.xyz" },
+    { label: "app.blockmaker.xyz", href: "https://app.blockmaker.xyz" },
+    { label: "pay.blockmaker.xyz", href: "https://pay.blockmaker.xyz" },
+    { label: "play.blockmaker.xyz", href: "https://play.blockmaker.xyz" },
+  ];
+
   return (
     <footer className="border-t border-white/10 bg-slate-950">
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-6 px-6 py-8 md:flex-row">
@@ -45,8 +52,26 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* A la derecha: Menú legal, correo oficial y botón de X (Twitter) */}
+        {/* A la derecha: Menú legal, ecosistema, correo oficial y botón de X (Twitter) */}
         <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 md:justify-end">
+          {/* Enlaces del ecosistema */}
+          <ul className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm">
+            {ecosystemLinks.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 transition-colors duration-200 hover:text-cyan-400"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <span className="hidden h-4 w-px bg-white/10 sm:inline-block" aria-hidden="true" />
+
           {/* Enlaces legales */}
           <ul className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             {legalLinks.map((item) => (
