@@ -104,7 +104,7 @@ const resources = {
         cards: {
           ownership: {
             title: "Propiedad Real y Anti-Censura",
-            text: "Tus diseños .stl se almacenan de forma inmutable usando almacenamiento descentralizado (IPFS). Nadie, ni siquiera nosotros, puede censurar o borrar tu trabajo.",
+            text: "Tus diseños .stl y .3mf se direccionan por contenido (content-addressed) sobre IPFS, con archivado multi-proveedor (Filecoin / Arweave) en roadmap para reforzar la disponibilidad a largo plazo sin depender de un único proveedor.",
           },
           earnings: {
             title: "Ganancias Directas",
@@ -134,7 +134,7 @@ const resources = {
             tag: "Blockchain & IP",
             title: "Infraestructura On-Chain",
             description:
-              "Respaldado por Soneium L2 y almacenamiento distribuido. Smart contracts inmutables tokenizan tu arte, garantizando la trazabilidad de la propiedad intelectual y la distribución automática de regalías.",
+              "Respaldado por Soneium L2 y almacenamiento distribuido. La capa actual combina DesignRegistry3D (ERC-1155 / ERC-2981) con metadatos extensibles (ipRights) en IPFS, dejando a ERC-8432 e IP Graph como compatibilidad condicional sujeta a estabilización del estándar.",
           },
           fabrication: {
             tag: "Utilidad en el Mundo Real",
@@ -522,7 +522,7 @@ const resources = {
         cards: {
           ownership: {
             title: "True Ownership & Censorship Resistance",
-            text: "Your .stl designs are stored immutably on decentralized storage (IPFS). No one — not even us — can censor or delete your work.",
+            text: "Your .stl and .3mf designs use content-addressed storage on IPFS, with multi-provider archival (Filecoin / Arweave) on the roadmap to strengthen long-term availability without relying on a single pinning provider.",
           },
           earnings: {
             title: "Direct Earnings",
@@ -552,7 +552,7 @@ const resources = {
             tag: "Blockchain & IP",
             title: "On-Chain Infrastructure",
             description:
-              "Powered by Soneium L2 and distributed storage. Immutable Smart Contracts tokenize your work, guaranteeing IP provenance and automated royalty distribution.",
+              "Powered by Soneium L2 and distributed storage. The current layer combines DesignRegistry3D (ERC-1155 / ERC-2981) with extensible IPFS metadata (ipRights), with ERC-8432 and IP Graph planned as conditional compatibility subject to standard stabilization.",
           },
           fabrication: {
             tag: "Real-World Utility",
