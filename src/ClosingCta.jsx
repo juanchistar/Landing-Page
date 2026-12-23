@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Rocket, ArrowUpRight } from "lucide-react";
-
-const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
+import { DAPP_URL } from "./urls";
 
 export default function ClosingCta() {
   const { t } = useTranslation();

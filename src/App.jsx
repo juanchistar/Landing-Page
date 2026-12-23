@@ -15,8 +15,8 @@ import AniMakerSection from "./AniMakerSection";
 import ClosingCta from "./ClosingCta";
 import Footer from "./Footer";
 import { CONTRACT_ADDRESS, EXPLORER_URL } from "./TestnetContractCard";
+import { DAPP_URL } from "./urls";
 
-const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
 const WHITEPAPER_URL = "#whitepaper";
 
 /* ----------------------------------- Hero ---------------------------------- */
@@ -95,7 +95,7 @@ function Hero({ isMobile }) {
           <a
             href={DAPP_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="group relative z-30 inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-4 font-semibold text-white shadow-[0_0_40px_-8px_rgba(139,92,246,0.7)] transition-colors duration-200 pointer-events-auto touch-manipulation cursor-pointer"
           >
             <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 lg:group-hover:translate-x-full" />

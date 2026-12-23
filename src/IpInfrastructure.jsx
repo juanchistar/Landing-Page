@@ -12,8 +12,7 @@ import {
   ArrowUpRight,
   Cpu,
 } from "lucide-react";
-
-const DAPP_URL = (import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz").replace("://www.", "://");
+import { DAPP_URL } from "./urls";
 
 const containerVariants = {
   hidden: {},

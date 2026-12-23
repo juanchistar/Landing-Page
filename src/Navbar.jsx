@@ -4,10 +4,9 @@ import { useTranslation } from "react-i18next";
 import { Menu, X } from "lucide-react";
 import XTwitterIcon from "./XTwitterIcon";
 import PayMakerLogo from "./PayMakerLogo";
+import { DAPP_URL } from "./urls";
 
 const SoneiumLogoMini3D = lazy(() => import("./SoneiumLogoMini3D"));
-
-const DAPP_URL = import.meta.env.VITE_DAPP_URL || "https://app.blockmaker.xyz";
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
@@ -241,7 +240,7 @@ export default function Navbar() {
           <a
             href={DAPP_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-3.5 lg:px-4 py-2 text-xs lg:text-sm font-medium text-violet-200 transition hover:bg-violet-500/20 pointer-events-auto touch-manipulation"
           >
             {t("nav.launchDapp")}
@@ -329,7 +328,7 @@ export default function Navbar() {
           <a
             href={DAPP_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className="mt-2 rounded-xl bg-violet-600 px-4 py-3 text-center font-medium text-white shadow-lg transition hover:bg-violet-500 pointer-events-auto touch-manipulation"
           >
