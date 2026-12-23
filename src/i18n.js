@@ -181,6 +181,7 @@ const resources = {
           p3: {
             title: "Expansión del Ecosistema y Tokenización",
             items: [
+              "Creación y lanzamiento de WalletMaker (wallet nativa del ecosistema para gestionar activos 3D, licencias y pagos en Soneium).",
               "Evento de Generación del Token (TGE) de Utilidad y Gobernanza.",
               "Minería de Liquidez y Airdrops retroactivos para early adopters.",
               "Activación de pools de Staking para reducción de fees.",
@@ -607,6 +608,7 @@ const resources = {
           p3: {
             title: "Ecosystem Expansion & Tokenization",
             items: [
+              "Creation and launch of WalletMaker (native ecosystem wallet to manage 3D assets, licenses, and payments on Soneium).",
               "Token Generation Event (TGE) for the Utility & Governance token.",
               "Liquidity Mining and retroactive Airdrops for early adopters.",
               "Staking pools activation for fee reductions.",
