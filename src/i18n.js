@@ -5,7 +5,7 @@ const resources = {
   /* ================================ ESPAÑOL ================================ */
   es: {
     translation: {
-      page_title: "BlockMaker | Marketplace 3D Descentralizado en Soneium",
+      page_title: "BlockMaker | Inicio IP",
       nav: {
         infrastructure: "Infraestructura IP",
         propuesta: "Propuesta",
@@ -432,7 +432,7 @@ const resources = {
   /* ================================ ENGLISH ================================ */
   en: {
     translation: {
-      page_title: "BlockMaker | Decentralized 3D Marketplace on Soneium",
+      page_title: "BlockMaker | Home IP",
       nav: {
         infrastructure: "IP Infrastructure",
         propuesta: "Why BlockMaker",
