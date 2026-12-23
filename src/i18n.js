@@ -125,7 +125,7 @@ const resources = {
         titleHighlight: "Diseño",
         subtitle:
           "De la primera idea en tu software favorito hasta la pieza física en la impresora, BlockMaker conecta cada etapa del flujo con trazabilidad y valor real.",
-        phaseVerified: "Fase {{step}} verificada",
+        stageLabel: "Etapa {{step}}",
         steps: {
           creation: {
             tag: "Diseño & CAD",
@@ -265,12 +265,14 @@ const resources = {
         titlePrefix: "Introduciendo pagos en USDC sobre",
         titleHighlight: "Soneium Minato",
         subtitle:
-          "Diseñado para creadores 3D, talleres de impresión y comercios Web3. PayMaker procesa cobros on-chain en USDC / mUSDC sobre Soneium Minato Testnet (Chain ID 1946) con split automático 99% comercio / 1% fee y recibos verificables.",
+          "Diseñado para creadores 3D, talleres de impresión y comercios Web3. PayMaker opera en Soneium Minato Testnet (Chain ID 1946) con mUSDC (stablecoin de prueba) y prepara soporte para USDC nativo en Soneium Mainnet (1868), con split automático 99% comercio / 1% fee y recibos verificables.",
+        contractLabel: "PayMakerRouter (Minato 1946)",
+        viewExplorer: "Ver en Blockscout",
         highlights: {
           network: {
-            label: "USDC / mUSDC",
+            label: "mUSDC (1946) · USDC (1868)",
             title: "Soneium Minato Testnet",
-            desc: "Pagos nativos en stablecoin sobre Chain ID 1946 con confirmación rápida y bajo gas.",
+            desc: "En Minato Testnet (1946) utiliza mUSDC (stablecoin de prueba); USDC nativo aplica al despliegue en Soneium Mainnet (1868).",
           },
           split: {
             label: "Split On-Chain",
@@ -549,7 +551,7 @@ const resources = {
         titleHighlight: "Lifecycle",
         subtitle:
           "From the first sketch in your favorite software to the finished part on the print bed, BlockMaker connects every stage of the workflow with full traceability and real value.",
-        phaseVerified: "Phase {{step}} verified",
+        stageLabel: "Workflow Stage {{step}}",
         steps: {
           creation: {
             tag: "Design & CAD",
@@ -689,12 +691,14 @@ const resources = {
         titlePrefix: "Introducing USDC payments on",
         titleHighlight: "Soneium Minato",
         subtitle:
-          "Built for 3D creators, print farms, and Web3 merchants. PayMaker enables on-chain USDC / mUSDC checkout on Soneium Minato Testnet (Chain ID 1946) with a 99% merchant / 1% fee split and verifiable receipts.",
+          "Built for 3D creators, print farms, and Web3 merchants. PayMaker runs on Soneium Minato Testnet (Chain ID 1946) using mUSDC (test stablecoin), with native USDC reserved for Soneium Mainnet (1868), featuring a 99% merchant / 1% fee split and verifiable receipts.",
+        contractLabel: "PayMakerRouter (Minato 1946)",
+        viewExplorer: "View on Blockscout",
         highlights: {
           network: {
-            label: "USDC / mUSDC",
+            label: "mUSDC (1946) · USDC (1868)",
             title: "Soneium Minato Testnet",
-            desc: "Native stablecoin checkout on Chain ID 1946 with fast settlement and near-zero gas.",
+            desc: "Runs on mUSDC (test stablecoin) on Minato Testnet (1946); native USDC applies to Soneium Mainnet (1868).",
           },
           split: {
             label: "Smart Contract Split",

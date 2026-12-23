@@ -179,7 +179,7 @@ export default function Ecosistema() {
                   {/* Detalle decorativo inferior */}
                   <div className="mt-6 flex items-center gap-2 pt-4 border-t border-white/5 text-xs font-medium text-slate-400">
                     <span className="pointer-events-none h-1.5 w-1.5 rounded-full bg-cyan-400/80" />
-                    <span>{t("ecosistema.phaseVerified", { step: item.step })}</span>
+                    <span>{t("ecosistema.stageLabel", { step: item.step })}</span>
                   </div>
                 </div>
               </motion.div>

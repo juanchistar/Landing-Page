@@ -1,10 +1,12 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { CreditCard, Coins, Receipt, ArrowUpRight, LayoutDashboard, Wallet } from "lucide-react";
+import { CreditCard, Coins, Receipt, ArrowUpRight, LayoutDashboard, Wallet, ShieldCheck } from "lucide-react";
 
 const PAYMAKER_URL = "https://pay.blockmaker.xyz";
 const PAYMAKER_DASHBOARD_URL = "https://pay.blockmaker.xyz/dashboard";
+const PAYMAKER_ROUTER_ADDRESS = "0xA15D8ddc2177f138557B5C287e94E0d99fBD992F";
+const PAYMAKER_EXPLORER_URL = `https://soneium-minato.blockscout.com/address/${PAYMAKER_ROUTER_ADDRESS}`;
 
 export default function PayMakerSection() {
   const { t } = useTranslation();
@@ -113,8 +115,30 @@ export default function PayMakerSection() {
             })}
           </div>
 
+          {/* Contrato PayMakerRouter verificado en Soneium Minato Blockscout */}
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/70 px-5 py-3.5 text-xs">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 min-w-0">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-cyan-400" />
+              <span className="font-semibold uppercase tracking-wider text-slate-300">
+                {t("paymaker.contractLabel")}:
+              </span>
+              <code className="font-mono text-cyan-300 break-all select-all">
+                {PAYMAKER_ROUTER_ADDRESS}
+              </code>
+            </div>
+            <a
+              href={PAYMAKER_EXPLORER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1 font-medium text-slate-300 hover:text-cyan-300 transition-colors pointer-events-auto touch-manipulation"
+            >
+              <span>{t("paymaker.viewExplorer")}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
           {/* Botones de acción hacia PayMaker y Dashboard */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href={PAYMAKER_URL}
               target="_blank"
