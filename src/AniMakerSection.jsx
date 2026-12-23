@@ -115,16 +115,20 @@ export default function AniMakerSection() {
             </div>
 
             <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.15] [text-wrap:balance]">
-              Soneium{" "}
+              AniMaker{" "}
               <span className="text-cyan-400">→</span>{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
-                PayMaker
-              </span>{" "}
-              <span className="text-violet-400">→</span>{" "}
               <span className="bg-gradient-to-r from-[#A855F7] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
                 BlockMaker
+              </span>{" "}
+              <span className="text-violet-400">→</span>{" "}
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+                PayMaker
               </span>
             </h2>
+
+            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-slate-400">
+              Powered by Soneium
+            </div>
 
             <p className="mt-5 mx-auto max-w-3xl text-base sm:text-lg leading-relaxed text-slate-300">
               {t("animaker.subtitle")}

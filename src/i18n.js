@@ -284,7 +284,7 @@ const resources = {
         badge: "CONSIGNA DEL ECOSISTEMA",
         status: "SOON",
         subtitle:
-          "Tu Personaje es más que un avatar: es IP que posees, personalizas y puedes tener en tus manos.",
+          "Creá y personalizá tu personaje en AniMaker, registrá y licenciá su IP 3D en BlockMaker, y resolvé cobros de forma nativa con PayMaker.",
         cards: {
           c1: {
             title: "Importar Personaje",
@@ -702,7 +702,7 @@ const resources = {
         badge: "ECOSYSTEM MOTTO",
         status: "SOON",
         subtitle:
-          "Your Character is more than an avatar: it's IP you own, customize, and can hold in your hands.",
+          "Create & customize your character in AniMaker, own & license its 3D IP on BlockMaker, and settle payments natively via PayMaker.",
         cards: {
           c1: {
             title: "Import Character",
