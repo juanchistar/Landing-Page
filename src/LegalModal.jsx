@@ -103,7 +103,17 @@ export default function LegalModal({ isOpen, onClose, type }) {
           </div>
 
           {/* Pie del Modal */}
-          <div className="flex items-center justify-end border-t border-white/10 px-6 py-4 bg-slate-950/40">
+          <div className="flex items-center justify-between gap-3 border-t border-white/10 px-6 py-4 bg-slate-950/40">
+            {(type === "privacy" || type === "terms") ? (
+              <a
+                href={`/${type}`}
+                className="text-xs sm:text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                {t("legal.openFullPage")}
+              </a>
+            ) : (
+              <span />
+            )}
             <button
               onClick={onClose}
               className="rounded-xl border border-white/10 bg-white/5 px-5 py-2 text-sm font-medium text-slate-200 transition-all hover:bg-white/10 hover:text-white"

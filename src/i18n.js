@@ -337,6 +337,7 @@ const resources = {
       },
       legal: {
         modalClose: "Cerrar",
+        openFullPage: "Abrir en página completa →",
         badge: "Marco Legal y Protocolo",
         terms: {
           title: "Términos y Condiciones",
@@ -371,12 +372,12 @@ const resources = {
         },
         privacy: {
           title: "Política de Privacidad",
-          lastUpdated: "Última actualización: Noviembre 2026",
+          lastUpdated: "Última actualización: Diciembre 2026",
           sections: [
             {
               heading: "1. Privacidad por Diseño (Privacy-First)",
               content:
-                "En BlockMaker no recopilamos ni almacenamos nombres, correos electrónicos ni información de identificación personal para navegar o interactuar con el marketplace descentralizado. Tu identidad se vincula exclusivamente a tu dirección pública de billetera Web3.",
+                "En BlockMaker, los usuarios Web3 pueden navegar e interactuar utilizando únicamente su dirección pública de billetera, sin proporcionar datos personales. Quienes eligen iniciar sesión con Google (mediante Supabase Auth) permiten almacenar únicamente su identificador de usuario, nombre visible y avatar para gestionar su perfil privado y sus puntos pendientes. En el Leaderboard público, los usuarios Web2 sin wallet conectada se muestran con un identificador anónimo (bm-xxxx...xxxx), sin exponer nunca su nombre ni correo electrónico.",
             },
             {
               heading: "2. Datos Públicos On-Chain",
@@ -765,6 +766,7 @@ const resources = {
       },
       legal: {
         modalClose: "Close",
+        openFullPage: "Open full page →",
         badge: "Legal Framework & Protocol",
         terms: {
           title: "Terms of Service",
@@ -799,12 +801,12 @@ const resources = {
         },
         privacy: {
           title: "Privacy Policy",
-          lastUpdated: "Last updated: November 2026",
+          lastUpdated: "Last updated: December 2026",
           sections: [
             {
               heading: "1. Privacy-First Philosophy",
               content:
-                "BlockMaker does not collect, harvest, or store names, email addresses, or sensitive personally identifiable information to explore or interact with the decentralized marketplace. Your identity is represented solely by your public Web3 wallet address.",
+                "On BlockMaker, Web3 users can browse and interact using only their public wallet address without providing personal information. Users who choose to sign in with Google (via Supabase Auth) allow us to store only their user ID, display name, and avatar solely to manage their private profile and pending points. On the public Leaderboard, Web2 users without a linked wallet are displayed under an anonymized identifier (bm-xxxx...xxxx), never exposing their name or email address.",
             },
             {
               heading: "2. Public On-Chain Ledger Data",
