@@ -5,7 +5,7 @@ const resources = {
   /* ================================ ESPAÑOL ================================ */
   es: {
     translation: {
-      page_title: "BlockMaker | Inicio IP",
+      page_title: "BlockMaker | 3D Home IP",
       nav: {
         infrastructure: "Infraestructura IP",
         propuesta: "Propuesta",
@@ -434,7 +434,7 @@ const resources = {
   /* ================================ ENGLISH ================================ */
   en: {
     translation: {
-      page_title: "BlockMaker | Home IP",
+      page_title: "BlockMaker | 3D Home IP",
       nav: {
         infrastructure: "IP Infrastructure",
         propuesta: "Why BlockMaker",
