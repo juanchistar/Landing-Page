@@ -162,6 +162,7 @@ const resources = {
               "Integración del puente entre IPFS y el estado on-chain.",
               "Lanzamiento del Frontend: Visor React Three Fiber con ofuscación de malla.",
               "Testing de carga: Emulación de compras y cálculo de gas fees.",
+              "Sistema de acceso híbrido Web2 + Web3 (Google OAuth + MetaMask/RainbowKit en Soneium Minato Testnet 1946), permitiendo a creadores 3D sin wallet registrarse, subir modelos con huella SHA-256 en IPFS (modos preview_only / personal_free), acumular puntos pendientes en el Leaderboard anónimo (bm-xxxx...xxxx) y vincular su wallet cuando quieran sin volver a subir archivos.",
             ],
           },
           p2: {
@@ -589,6 +590,7 @@ const resources = {
               "Bridging IPFS storage with on-chain state.",
               "Frontend launch: React Three Fiber viewer with mesh obfuscation.",
               "Load testing: purchase simulation and gas fee benchmarking.",
+              "Hybrid Web2 + Web3 onboarding (Google OAuth + MetaMask/RainbowKit on Soneium Minato Testnet 1946), enabling non-wallet 3D creators to sign up, upload models with SHA-256 proof to IPFS (preview_only / personal_free modes), earn pending points on the anonymized Leaderboard (bm-xxxx...xxxx), and link a wallet later without re-uploading files.",
             ],
           },
           p2: {
