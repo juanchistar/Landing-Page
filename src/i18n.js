@@ -49,7 +49,7 @@ const resources = {
             badge: "Derechos Personales vs. Comerciales",
             title: "Licencias Comerciales Verificables On-Chain",
             description:
-              "Los creadores pueden distinguir derechos de impresión personal de Tokens de Licencia Comercial verificables para talleres, makers y marcas que producen bienes físicos, permitiendo una prueba de licencia clara y regalías ERC-2981 automatizadas (97.5% creador / 2.5% tesorería).",
+              "Los creadores pueden distinguir derechos de impresión personal de Tokens de Licencia Comercial verificables y Print Passes (códigos de activación por uso o cupos de lote) para talleres, makers y marcas que producen bienes físicos, con prueba de licencia clara y regalías ERC-2981 automatizadas (97.5% creador / 2.5% tesorería) ejecutadas vía PayMaker o pagos compatibles en Soneium (USDC, USDSC, USDT, ETH).",
           },
           streaming: {
             badge: "Roadmap · IP Empresarial",
@@ -71,7 +71,7 @@ const resources = {
         eyebrow: "ALINEACIÓN CON SONEIUM ENTERTAINMENT & IP",
         title: "De la Protección de IP a la Mercancía Bajo Demanda y la Co-Creación de Fans",
         lead:
-          "BlockMaker conecta la propiedad digital en Soneium con la manufactura física real, permitiendo a creadores y fans co-crear personajes en AniMaker y licenciar piezas 3D listas para imprimir. Priorizamos un onboarding sin fricción con checkout directo en USDC vía PayMaker, respaldado por una hoja de ruta de tokens y portales de aplicaciones onchain del ecosistema.",
+          "BlockMaker conecta la propiedad digital en Soneium con la manufactura física real, permitiendo a creadores y fans co-crear personajes en AniMaker y licenciar piezas 3D listas para imprimir. Priorizamos un onboarding sin fricción mediante PayMaker y otros medios de pago compatibles en Soneium (como integraciones y alianzas con Startale), respaldado por una hoja de ruta de tokens y portales de aplicaciones onchain del ecosistema.",
         pillars: {
           merchandise: {
             badge: "Consumer & IP Fit",
@@ -111,7 +111,7 @@ const resources = {
           },
           earnings: {
             title: "Ganancias Directas",
-            text: "Olvidate de las comisiones abusivas. Llevate el 97.5% de cada venta en el marketplace directamente a tu wallet, complementado por PayMaker para cobros no custodiales en USDC (split 99/1).",
+            text: "Olvidate de las comisiones abusivas. Llevate el 97.5% de cada venta en el marketplace (split 97.5% / 2.5% a tesorería) directamente a tu wallet, con PayMaker para cobros no custodiales (split 99/1) y liquidación de royalties on-chain que no depende de un único checkout.",
           },
           speed: {
             title: "Velocidad y Bajo Costo",
@@ -137,7 +137,7 @@ const resources = {
             tag: "Blockchain & IP",
             title: "Infraestructura On-Chain",
             description:
-              "Respaldado por Soneium L2 y almacenamiento distribuido. La capa actual combina DesignRegistry3D (ERC-1155 / ERC-2981) con metadatos extensibles (ipRights) en IPFS, dejando a ERC-8432 e IP Graph como compatibilidad condicional sujeta a estabilización del estándar. Los cobros y licencias se liquidan vía PayMaker sobre Soneium L2 (Minato Testnet · 1946).",
+              "Respaldado por Soneium L2 y almacenamiento distribuido. La capa actual combina DesignRegistry3D (ERC-1155 / ERC-2981) con metadatos extensibles (ipRights) en IPFS, mientras que ERC-8432 e IP Graph extienden y potencian —sin reemplazar— el sistema de licencias y royalties de BlockMaker en Soneium. Los cobros y licencias se liquidan vía PayMaker u otros medios de pago compatibles sobre Soneium L2 (Minato Testnet · 1946).",
           },
           fabrication: {
             tag: "Utilidad en el Mundo Real",
@@ -479,7 +479,7 @@ const resources = {
             badge: "Personal vs. Commercial Rights",
             title: "Verifiable On-Chain Commercial Licenses",
             description:
-              "Creators can distinguish personal printing rights from verifiable Commercial License Tokens for workshops, makers, and brands producing physical goods—enabling clear licensing proof and automated ERC-2981 royalties (97.5% creator / 2.5% treasury split).",
+              "Creators can distinguish personal printing rights from verifiable Commercial License Tokens and Print Passes (activation codes by usage or batch quotas) for workshops, makers, and brands producing physical goods—enabling clear licensing proof and automated ERC-2981 royalties (97.5% creator / 2.5% treasury split) settled via PayMaker or compatible Soneium payments (USDC, USDSC, USDT, ETH).",
           },
           streaming: {
             badge: "Roadmap · Enterprise IP",
@@ -501,7 +501,7 @@ const resources = {
         eyebrow: "ALIGNED WITH SONEIUM ENTERTAINMENT & IP",
         title: "From IP Protection to On-Demand Merchandise & Fan Co-Creation",
         lead:
-          "BlockMaker bridges digital ownership on Soneium with real-world physical manufacturing, enabling creators and fans to co-create characters in AniMaker and license printable 3D assets. We prioritize low-friction onboarding with direct USDC checkout via PayMaker, backed by a clear token roadmap and integration across Soneium's onchain app portals.",
+          "BlockMaker bridges digital ownership on Soneium with real-world physical manufacturing, enabling creators and fans to co-create characters in AniMaker and license printable 3D assets. We prioritize low-friction onboarding powered by PayMaker alongside other compatible payment methods on Soneium (such as Startale integrations and ecosystem partnerships), backed by a clear token roadmap and integration across Soneium's onchain app portals.",
         pillars: {
           merchandise: {
             badge: "Consumer & IP Fit",
@@ -541,7 +541,7 @@ const resources = {
           },
           earnings: {
             title: "Direct Earnings",
-            text: "Forget predatory platform fees. Keep 97.5% of every marketplace sale settled straight to your wallet, complemented by PayMaker for non-custodial USDC checkout (99/1 split).",
+            text: "Forget predatory platform fees. Keep 97.5% of every marketplace sale (97.5% / 2.5% treasury split) settled straight to your wallet, complemented by PayMaker for non-custodial checkout (99/1 split) with on-chain royalty settlement that does not depend on a single checkout.",
           },
           speed: {
             title: "Speed & Low Cost",
@@ -567,7 +567,7 @@ const resources = {
             tag: "Blockchain & IP",
             title: "On-Chain Infrastructure",
             description:
-              "Powered by Soneium L2 and distributed storage. The current layer combines DesignRegistry3D (ERC-1155 / ERC-2981) with extensible IPFS metadata (ipRights), with ERC-8432 and IP Graph planned as conditional compatibility subject to standard stabilization. Payments and licenses settle via PayMaker on Soneium L2 (Minato Testnet · 1946).",
+              "Powered by Soneium L2 and distributed storage. The current layer combines DesignRegistry3D (ERC-1155 / ERC-2981) with extensible IPFS metadata (ipRights), while ERC-8432 and IP Graph extend and enhance—without replacing—BlockMaker's licensing and royalty system on Soneium. Payments and licenses settle via PayMaker or other compatible payment methods on Soneium L2 (Minato Testnet · 1946).",
           },
           fabrication: {
             tag: "Real-World Utility",
