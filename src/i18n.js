@@ -215,16 +215,16 @@ const resources = {
           badge: "Documentación Técnica · v1.1",
           titlePrefix: "Fundamentos y",
           titleHighlight: "Arquitectura",
-          text: "Descubrí los detalles técnicos detrás de BlockMaker. Explorá nuestra arquitectura de contratos inteligentes en Soneium, el modelo de almacenamiento descentralizado en IPFS, las licencias activas (Print Passes) y la liquidación automática de regalías para creadores 3D.",
+          text: "Descubrí los detalles técnicos detrás de BlockMaker. Explorá nuestra arquitectura de contratos inteligentes en Soneium, el modelo de almacenamiento descentralizado en IPFS, las licencias activas (Print Passes) y la liquidación automática de royalties para creadores 3D.",
           specs: {
             execution: "Ejecución en Soneium L2",
             storage: "Almacenamiento Inmutable IPFS",
-            royalty: "97.5% / 2.5% · PayMaker 99% / 1%",
+            royalty: "97.5% creador / 2.5% tesorería · PayMaker 99% / 1%",
           },
           sections: {
             licensingTitle: "Licencias Activas (Print Passes) y Royalties Agnósticos al Pago",
             licensingText:
-              "El modelo comercial se basa en Licencias Activas y Códigos de Activación (Print Passes) vinculados a licencias on-chain (ERC-1155 / ERC-2981) para control de uso, cupos de lotes comerciales y sellos QR verificables. La liquidación automática de royalties (97.5% creador / 2.5% plataforma en marketplace y 99% / 1% vía PayMaker) vive en el smart contract y es agnóstica al medio de pago: PayMaker es el riel nativo preferido, pero el protocolo soporta otros pagos compatibles en Soneium (USDC, USDSC, USDT y ETH).",
+              "El modelo comercial se basa en Licencias Activas y Códigos de Activación (Print Passes) vinculados a licencias on-chain (ERC-1155 / ERC-2981) para control de uso, cupos de lotes comerciales y sellos QR verificables. La liquidación automática de royalties (97.5% creador / 2.5% tesorería en marketplace y 99% / 1% vía PayMaker) vive en el smart contract y es agnóstica al medio de pago: PayMaker es el riel nativo preferido, pero el protocolo soporta otros pagos compatibles en Soneium (USDC, USDSC, USDT y ETH).",
             erc8432Title: "Compatibilidad ERC-8432 (Soneium IP) y Perfiles Verificados",
             erc8432Text:
               "La integración futura con ERC-8432 / IP Graph (sujeta a la estabilización del estándar) está pensada para potenciar —y no reemplazar— la capa de licencias y royalties de BlockMaker, haciendo que los modelos registrados y sus Print Passes sean descubribles y verificables en marketplaces, portales y agentes de IA de Soneium.",
@@ -250,7 +250,7 @@ const resources = {
               },
             ],
             custodyNote:
-              "Aclaración de intermediación tecnológica: en producción, BlockMaker no custodia fondos —los pagos ocurren directamente entre comprador y creador mediante smart contracts— y en la etapa actual de testnet no existen transacciones con dinero real.",
+              "Aclaración de intermediación tecnológica: en producción, BlockMaker no custodia fondos —los pagos ocurren directamente entre comprador y creador mediante smart contracts— y en la etapa actual de testnet no existen transacciones con dinero real. Asimismo, no existe un DRM infalible sobre archivos locales una vez descifrados; las capas de seguridad evolucionan progresivamente junto con el ecosistema de IP de Soneium.",
           },
           readButton: "Descargar Whitepaper Base (PDF)",
           viewButton: "Ver Whitepaper v1.1",
@@ -680,12 +680,12 @@ const resources = {
           specs: {
             execution: "Soneium L2 Execution",
             storage: "IPFS Immutable Storage",
-            royalty: "97.5% / 2.5% · PayMaker 99% / 1%",
+            royalty: "97.5% creator / 2.5% treasury · PayMaker 99% / 1%",
           },
           sections: {
             licensingTitle: "Active Licensing (Print Passes) & Payment-Agnostic Royalties",
             licensingText:
-              "The commercial model is built on Active Licenses and Activation Codes (Print Passes) tied to on-chain licenses (ERC-1155 / ERC-2981) for usage tracking, commercial batch quotas, and verifiable QR badges. Automated royalty settlement (97.5% creator / 2.5% platform on the marketplace and 99% / 1% via PayMaker) lives in the smart contract and is payment-agnostic: PayMaker is the preferred native rail, while the protocol supports other compatible payments on Soneium (USDC, USDSC, USDT, and ETH).",
+              "The commercial model is built on Active Licenses and Activation Codes (Print Passes) tied to on-chain licenses (ERC-1155 / ERC-2981) for usage tracking, commercial batch quotas, and verifiable QR badges. Automated royalty settlement (97.5% creator / 2.5% treasury in marketplace and 99% / 1% via PayMaker) lives in the smart contract and is payment-agnostic: PayMaker is the preferred native rail, while the protocol supports other compatible payments on Soneium (USDC, USDSC, USDT, and ETH).",
             erc8432Title: "ERC-8432 Compatibility (Soneium IP) & Verified Profiles",
             erc8432Text:
               "Future integration with ERC-8432 / IP Graph (subject to standard stabilization) is designed to extend—not replace—BlockMaker’s licensing and royalty layer, making registered models and their Print Passes discoverable and verifiable across Soneium marketplaces, portals, and AI agents.",
@@ -711,7 +711,7 @@ const resources = {
               },
             ],
             custodyNote:
-              "Non-custodial technical intermediation: in production, BlockMaker never custodies funds—payments settle directly between buyer and creator via smart contracts—and in the current testnet stage there are no real-money transactions.",
+              "Non-custodial technical intermediation: in production, BlockMaker never custodies funds—payments settle directly between buyer and creator via smart contracts—and in the current testnet stage there are no real-money transactions. Likewise, no infallible DRM exists for local files once decrypted; security layers evolve progressively alongside Soneium’s IP ecosystem.",
           },
           readButton: "Download Core Whitepaper (PDF)",
           viewButton: "View Whitepaper v1.1",

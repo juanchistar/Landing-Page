@@ -45,6 +45,7 @@ export default function Whitepaper() {
     return () => window.removeEventListener("hashchange", checkHash);
   }, []);
 
+  const corePdfPath = isEn ? "/whitepaper_en.pdf" : "/whitepaper_es.pdf";
   const addendumPdfPath = isEn ? "/whitepaper_addendum_ip_en.pdf" : "/whitepaper_addendum_ip_es.pdf";
 
   return (
@@ -214,9 +215,20 @@ export default function Whitepaper() {
                 {/* Bloque interactivo del Contrato Verificado ERC-1155 en Soneium Minato */}
                 <TestnetContractCard />
 
-                {/* Botón principal de descarga del Whitepaper v1.1 */}
-                <div className="relative z-30 mt-10 flex justify-center pointer-events-auto">
+                {/* TODO: Regenerar public/whitepaper_en.pdf y public/whitepaper_es.pdf desde la versión v1.1 antes de publicar */}
+                {/* Botones de acción del Whitepaper v1.1: Descarga y Lectura directa */}
+                <div className="relative z-30 mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto">
                   <WhitepaperButton documentType="core" />
+
+                  <a
+                    href={corePdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-4 text-base font-semibold text-slate-200 hover:border-white/30 hover:bg-white/10 transition-colors pointer-events-auto touch-manipulation cursor-pointer"
+                  >
+                    <span>{t("whitepaper.core.viewButton")}</span>
+                    <ExternalLink className="h-4 w-4 text-slate-400" />
+                  </a>
                 </div>
               </motion.div>
             ) : (
