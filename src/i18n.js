@@ -208,21 +208,52 @@ const resources = {
       whitepaper: {
         badge: "Documentación Técnica Oficial",
         tabs: {
-          core: "Whitepaper Principal (v1.0)",
+          core: "Whitepaper Principal (v1.1)",
           addendum: "Anexo IP 3D (Sec. 08 · v1.3)",
         },
         core: {
-          badge: "Documentación Técnica · v1.0",
+          badge: "Documentación Técnica · v1.1",
           titlePrefix: "Fundamentos y",
           titleHighlight: "Arquitectura",
-          text: "Descubrí los detalles técnicos detrás de BlockMaker. Explorá nuestra arquitectura de contratos inteligentes en Soneium, el modelo de almacenamiento descentralizado en IPFS y la estructura de regalías que empodera a los creadores 3D.",
+          text: "Descubrí los detalles técnicos detrás de BlockMaker. Explorá nuestra arquitectura de contratos inteligentes en Soneium, el modelo de almacenamiento descentralizado en IPFS, las licencias activas (Print Passes) y la liquidación automática de regalías para creadores 3D.",
           specs: {
             execution: "Ejecución en Soneium L2",
             storage: "Almacenamiento Inmutable IPFS",
-            royalty: "97.5% para el Creador",
+            royalty: "97.5% / 2.5% · PayMaker 99% / 1%",
+          },
+          sections: {
+            licensingTitle: "Licencias Activas (Print Passes) y Royalties Agnósticos al Pago",
+            licensingText:
+              "El modelo comercial se basa en Licencias Activas y Códigos de Activación (Print Passes) vinculados a licencias on-chain (ERC-1155 / ERC-2981) para control de uso, cupos de lotes comerciales y sellos QR verificables. La liquidación automática de royalties (97.5% creador / 2.5% plataforma en marketplace y 99% / 1% vía PayMaker) vive en el smart contract y es agnóstica al medio de pago: PayMaker es el riel nativo preferido, pero el protocolo soporta otros pagos compatibles en Soneium (USDC, USDSC, USDT y ETH).",
+            erc8432Title: "Compatibilidad ERC-8432 (Soneium IP) y Perfiles Verificados",
+            erc8432Text:
+              "La integración futura con ERC-8432 / IP Graph (sujeta a la estabilización del estándar) está pensada para potenciar —y no reemplazar— la capa de licencias y royalties de BlockMaker, haciendo que los modelos registrados y sus Print Passes sean descubribles y verificables en marketplaces, portales y agentes de IA de Soneium.",
+            profilesText:
+              "Perfiles de Creador Verificado y Tiendas: verificación opcional vinculando redes o dominio propio y ENS opcional (ej. creator.eth), con insignia verificada para dar confianza a compradores y prevenir suplantaciones.",
+            roadmapTitle: "Evolución Progresiva por Capas",
+            roadmapPhases: [
+              {
+                label: "Fase 1 (Actual – Testnet Minato 1946):",
+                text: "Trazabilidad con hashes SHA-256 en IPFS y Soneium, onboarding híbrido Web2/Web3 y pruebas sin dinero real.",
+              },
+              {
+                label: "Fase 2 (Mainnet 1868):",
+                text: "Licencias activas (Print Passes), royalties automáticos multitoken, perfiles verificados y compatibilidad condicional con ERC-8432.",
+              },
+              {
+                label: "Fase 3 (Expansión):",
+                text: "Pilotos de Cloud Slicing (entrega de G-code sin exponer mallas crudas).",
+              },
+              {
+                label: "Fase 4 (Consolidación):",
+                text: "BlockMaker Slicer nativo y alianzas con laminadores para descifrado AES-256 en memoria autorizada o directamente en la impresora mediante llaves vinculadas al dispositivo.",
+              },
+            ],
+            custodyNote:
+              "Aclaración de intermediación tecnológica: en producción, BlockMaker no custodia fondos —los pagos ocurren directamente entre comprador y creador mediante smart contracts— y en la etapa actual de testnet no existen transacciones con dinero real.",
           },
           readButton: "Descargar Whitepaper Base (PDF)",
-          viewButton: "Ver Whitepaper v1.0",
+          viewButton: "Ver Whitepaper v1.1",
         },
         addendum: {
           badge: "Anexo Técnico del Whitepaper · Sec. 08",
@@ -638,21 +669,52 @@ const resources = {
       whitepaper: {
         badge: "Official Technical Documentation",
         tabs: {
-          core: "Core Whitepaper (v1.0)",
+          core: "Core Whitepaper (v1.1)",
           addendum: "3D IP Addendum (Sec. 08 · v1.3)",
         },
         core: {
-          badge: "Technical Documentation · v1.0",
+          badge: "Technical Documentation · v1.1",
           titlePrefix: "Fundamentals &",
           titleHighlight: "Architecture",
-          text: "Dive into the technical details behind BlockMaker. Explore our Smart Contract architecture on Soneium, our decentralized IPFS storage model, and the royalty structure that empowers 3D creators.",
+          text: "Dive into the technical details behind BlockMaker. Explore our Smart Contract architecture on Soneium, our decentralized IPFS storage model, active licensing (Print Passes), and automated royalty settlement for 3D creators.",
           specs: {
             execution: "Soneium L2 Execution",
             storage: "IPFS Immutable Storage",
-            royalty: "97.5% Creator Royalty Split",
+            royalty: "97.5% / 2.5% · PayMaker 99% / 1%",
+          },
+          sections: {
+            licensingTitle: "Active Licensing (Print Passes) & Payment-Agnostic Royalties",
+            licensingText:
+              "The commercial model is built on Active Licenses and Activation Codes (Print Passes) tied to on-chain licenses (ERC-1155 / ERC-2981) for usage tracking, commercial batch quotas, and verifiable QR badges. Automated royalty settlement (97.5% creator / 2.5% platform on the marketplace and 99% / 1% via PayMaker) lives in the smart contract and is payment-agnostic: PayMaker is the preferred native rail, while the protocol supports other compatible payments on Soneium (USDC, USDSC, USDT, and ETH).",
+            erc8432Title: "ERC-8432 Compatibility (Soneium IP) & Verified Profiles",
+            erc8432Text:
+              "Future integration with ERC-8432 / IP Graph (subject to standard stabilization) is designed to extend—not replace—BlockMaker’s licensing and royalty layer, making registered models and their Print Passes discoverable and verifiable across Soneium marketplaces, portals, and AI agents.",
+            profilesText:
+              "Verified Creator Profiles & Storefronts: opt-in verification linking social accounts or a custom domain and optional ENS (e.g. creator.eth), with a verified badge to build buyer trust and combat impersonation.",
+            roadmapTitle: "Progressive Layered Evolution",
+            roadmapPhases: [
+              {
+                label: "Phase 1 (Current – Minato Testnet 1946):",
+                text: "Traceability via SHA-256 hashes on IPFS and Soneium, hybrid Web2/Web3 onboarding, and testing with no real-money transactions.",
+              },
+              {
+                label: "Phase 2 (Mainnet 1868):",
+                text: "Active licenses (Print Passes), multi-token automated royalties, verified profiles, and conditional ERC-8432 compatibility.",
+              },
+              {
+                label: "Phase 3 (Expansion):",
+                text: "Cloud Slicing pilots (G-code delivery without exposing raw editable meshes).",
+              },
+              {
+                label: "Phase 4 (Consolidation):",
+                text: "Native BlockMaker Slicer and slicer partnerships for AES-256 decryption in authorized memory or directly on the printer via device-bound keys.",
+              },
+            ],
+            custodyNote:
+              "Non-custodial technical intermediation: in production, BlockMaker never custodies funds—payments settle directly between buyer and creator via smart contracts—and in the current testnet stage there are no real-money transactions.",
           },
           readButton: "Download Core Whitepaper (PDF)",
-          viewButton: "View Whitepaper v1.0",
+          viewButton: "View Whitepaper v1.1",
         },
         addendum: {
           badge: "Whitepaper Technical Addendum · Sec. 08",

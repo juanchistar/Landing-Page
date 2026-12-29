@@ -110,7 +110,7 @@ export default function Whitepaper() {
 
           <AnimatePresence mode="wait">
             {activeTab === "core" ? (
-              /* ==================== VISTA 1: WHITEPAPER PRINCIPAL (v1.0) ==================== */
+              /* ==================== VISTA 1: WHITEPAPER PRINCIPAL (v1.1) ==================== */
               <motion.div
                 key="core-whitepaper"
                 initial={{ opacity: 0, y: 14 }}
@@ -155,10 +155,66 @@ export default function Whitepaper() {
                   </span>
                 </div>
 
+                {/* Bloque de arquitectura Core Whitepaper v1.1 */}
+                <div className="mt-8 mx-auto max-w-3xl rounded-2xl border border-white/10 bg-slate-950/60 p-6 text-left shadow-inner space-y-5">
+                  <div className="flex items-start gap-3">
+                    <Shield className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1">
+                        {t("whitepaper.core.sections.licensingTitle")}
+                      </h4>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {t("whitepaper.core.sections.licensingText")}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-4 flex items-start gap-3">
+                    <Fingerprint className="h-5 w-5 text-violet-400 shrink-0 mt-0.5" />
+                    <div className="space-y-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-300">
+                        {t("whitepaper.core.sections.erc8432Title")}
+                      </h4>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {t("whitepaper.core.sections.erc8432Text")}
+                      </p>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {t("whitepaper.core.sections.profilesText")}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-4 flex items-start gap-3">
+                    <Layers className="h-5 w-5 text-fuchsia-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-fuchsia-300 mb-2">
+                        {t("whitepaper.core.sections.roadmapTitle")}
+                      </h4>
+                      <ul className="space-y-1.5 text-sm text-slate-300 leading-relaxed">
+                        {(t("whitepaper.core.sections.roadmapPhases", { returnObjects: true }) || []).map(
+                          (phase, idx) => (
+                            <li key={idx}>
+                              <span className="font-semibold text-white">{phase.label}</span>{" "}
+                              {phase.text}
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-4 flex items-start gap-3">
+                    <Lock className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                      {t("whitepaper.core.sections.custodyNote")}
+                    </p>
+                  </div>
+                </div>
+
                 {/* Bloque interactivo del Contrato Verificado ERC-1155 en Soneium Minato */}
                 <TestnetContractCard />
 
-                {/* Botón principal de descarga del Whitepaper v1.0 */}
+                {/* Botón principal de descarga del Whitepaper v1.1 */}
                 <div className="relative z-30 mt-10 flex justify-center pointer-events-auto">
                   <WhitepaperButton documentType="core" />
                 </div>
