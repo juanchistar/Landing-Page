@@ -131,7 +131,7 @@ const resources = {
             tag: "Diseño & CAD",
             title: "Creación y Herramientas",
             description:
-              "Integración fluida para creadores. Ya sea que modeles en software CAD, Blender, personalices personajes en AniMaker, o utilices generadores paramétricos y vectorizadores web, BlockMaker es la bóveda definitiva para tus archivos .stl y .3mf.",
+              "Integración fluida para creadores. Ya sea que modeles en software CAD, Blender, crees personajes en AniMaker, o utilices generadores paramétricos y vectorizadores web, BlockMaker es la bóveda definitiva para tus archivos .stl y .3mf.",
           },
           onchain: {
             tag: "Blockchain & IP",
@@ -326,27 +326,27 @@ const resources = {
         badge: "CONSIGNA DEL ECOSISTEMA",
         status: "SOON",
         subtitle:
-          "Creá y personalizá tu personaje en AniMaker, registrá y licenciá su IP 3D en BlockMaker, y resolvé cobros de forma nativa con PayMaker.",
+          "Generá tu personaje en 3D en AniMaker, peleá en combates 1v1, registrá y licenciá su IP en BlockMaker, y resolvé cobros de forma nativa con PayMaker.",
         cards: {
           c1: {
-            title: "Importar Personaje",
-            desc: "Ingresa e importa tu Personaje a la experiencia.",
+            title: "Idea o Imagen a 3D",
+            desc: "Generá tu personaje en 3D a partir de una idea o imagen de referencia.",
           },
           c2: {
-            title: "AniMaker — Juega, diviértete",
-            desc: "Explora el mundo de AniMaker, juega y diviértete con tu Personaje.",
+            title: "Confirmar Luchador",
+            desc: "Revisá tu personaje en 3D e incorporalo directo al sistema de combate.",
           },
           c3: {
-            title: "Personaliza",
-            desc: "Personaliza tu Personaje y define su estilo final dentro de la experiencia.",
+            title: "Batallas 1v1",
+            desc: "Entrá al ring con tu personaje y combatí en batallas estilo arcade.",
           },
           c4: {
             title: "Mint NFT",
-            desc: "Mintea tu Personaje ya personalizado en Soneium con su IP registrada on-chain.",
+            desc: "Minteá tu personaje en Soneium con su propiedad intelectual registrada on-chain.",
           },
           c5: {
             title: "3D Export & 3D Print",
-            desc: "Exporta tu Personaje en 3D (STL / 3MF) con registro de IP on-chain en BlockMaker y llévalo a impresión 3D.",
+            desc: "Exportá tu personaje en STL o 3MF con registro de IP on-chain en BlockMaker y llevalo a impresión 3D.",
           },
         },
       },
@@ -592,7 +592,7 @@ const resources = {
             tag: "Design & CAD",
             title: "Creation & Tooling",
             description:
-              "Seamless integration for creators. Whether you model in CAD software, Blender, customize characters in AniMaker, or use parametric generators and web vectorizers, BlockMaker is the ultimate vault for your .stl and .3mf files.",
+              "Seamless integration for creators. Whether you model in CAD software, Blender, create characters in AniMaker, or use parametric generators and web vectorizers, BlockMaker is the ultimate vault for your .stl and .3mf files.",
           },
           onchain: {
             tag: "Blockchain & IP",
@@ -787,27 +787,27 @@ const resources = {
         badge: "ECOSYSTEM MOTTO",
         status: "SOON",
         subtitle:
-          "Create & customize your character in AniMaker, own & license its 3D IP on BlockMaker, and settle payments natively via PayMaker.",
+          "Generate your 3D character in AniMaker, fight in 1v1 battles, own & license its IP on BlockMaker, and settle payments natively via PayMaker.",
         cards: {
           c1: {
-            title: "Import Character",
-            desc: "Bring and import your Character into the experience.",
+            title: "Idea or Image to 3D",
+            desc: "Generate your 3D character directly from a prompt or reference image.",
           },
           c2: {
-            title: "AniMaker — Play, Have Fun",
-            desc: "Explore the world of AniMaker, play, and have fun with your Character.",
+            title: "Confirm Fighter",
+            desc: "Preview your 3D character and bring it straight into the combat system.",
           },
           c3: {
-            title: "Customize",
-            desc: "Customize your Character and define its final style inside the experience.",
+            title: "1v1 Battles",
+            desc: "Step into the arena with your character and fight in arcade-style battles.",
           },
           c4: {
             title: "Mint NFT",
-            desc: "Mint your already-customized Character on Soneium with its IP registered on-chain.",
+            desc: "Mint your character on Soneium with its intellectual property registered on-chain.",
           },
           c5: {
             title: "3D Export & 3D Print",
-            desc: "Export your Character in 3D (STL / 3MF) with on-chain IP registration on BlockMaker and bring it to 3D printing.",
+            desc: "Export your character in 3D (STL / 3MF) with on-chain IP registration on BlockMaker and bring it to 3D printing.",
           },
         },
       },
