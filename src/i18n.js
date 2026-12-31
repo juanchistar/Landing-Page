@@ -163,6 +163,7 @@ const resources = {
               "Lanzamiento del Frontend: Visor React Three Fiber con ofuscación de malla.",
               "Testing de carga: Emulación de compras y cálculo de gas fees.",
               "Sistema de acceso híbrido Web2 + Web3 (Google OAuth + MetaMask/RainbowKit en Soneium Minato Testnet 1946), permitiendo a creadores 3D sin wallet registrarse, subir modelos con huella SHA-256 en IPFS (modos preview_only / personal_free), acumular puntos pendientes en el Leaderboard anónimo (bm-xxxx...xxxx) y vincular su wallet cuando quieran sin volver a subir archivos.",
+              "AniMaker Alpha (play.blockmaker.xyz) en Soneium Minato Testnet: arena 3D jugable 1v1 con personajes riggeados precargados, importación directa de mallas .GLB / .FBX y exportación .STL para pruebas abiertas de combate.",
             ],
           },
           p2: {
@@ -178,6 +179,7 @@ const resources = {
               "Account Abstraction: Inicios de sesión sociales y transacciones sin gas para usuarios no técnicos.",
               "Integración de rampas Fiat (tarjetas de crédito a stablecoins).",
               "Integración nativa de PayMaker (pay.blockmaker.xyz) como método de pago no custodial en USDC con liquidación automática 99% / 1% dentro de la dApp de BlockMaker.",
+              "Lanzamiento de AniMaker Beta en Soneium Mainnet: generación IA de personajes 3D desde texto o imagen (Idea/Imagen → 3D), poderes personalizados, minteo directo de luchadores con IP registrada on-chain, licenciamiento en BlockMaker y cobros nativos con PayMaker.",
             ],
           },
           p3: {
@@ -192,6 +194,7 @@ const resources = {
               "Pilotos comerciales con estudios e IPs (figuras y merchandising bajo demanda sin inventario).",
               "Licenciamiento comercial de fan-art con regalías automáticas on-chain (ERC-2981).",
               "Red de talleres locales de impresión 3D para fabricación y entrega distribuida.",
+              "Actualización de AniMaker a Unreal Engine (UE5): salto a motor AAA de próxima generación con fidelidad visual cinematográfica, físicas avanzadas y combates multijugador escalables.",
             ],
           },
           p4: {
@@ -624,6 +627,7 @@ const resources = {
               "Frontend launch: React Three Fiber viewer with mesh obfuscation.",
               "Load testing: purchase simulation and gas fee benchmarking.",
               "Hybrid Web2 + Web3 onboarding (Google OAuth + MetaMask/RainbowKit on Soneium Minato Testnet 1946), enabling non-wallet 3D creators to sign up, upload models with SHA-256 proof to IPFS (preview_only / personal_free modes), earn pending points on the anonymized Leaderboard (bm-xxxx...xxxx), and link a wallet later without re-uploading files.",
+              "AniMaker Alpha (play.blockmaker.xyz) on Soneium Minato Testnet: playable 1v1 3D fighting arena with pre-rigged fighters, direct .GLB / .FBX import, and .STL export for open combat testing.",
             ],
           },
           p2: {
@@ -639,6 +643,7 @@ const resources = {
               "Account Abstraction: social logins and gasless transactions for non-crypto-native users.",
               "Fiat On-Ramps integration (credit cards to stablecoins).",
               "Native integration of PayMaker (pay.blockmaker.xyz) as a non-custodial USDC payment method with automated 99% / 1% settlement inside the BlockMaker dApp.",
+              "AniMaker Beta launch on Soneium Mainnet: AI 3D character generation from text or image (Idea/Image → 3D), custom special powers, direct on-chain fighter IP minting, BlockMaker licensing, and native PayMaker checkout.",
             ],
           },
           p3: {
@@ -653,6 +658,7 @@ const resources = {
               "Commercial pilots with studios and IP holders (on-demand figures and merch with zero inventory).",
               "Commercial fan-art licensing with automated on-chain royalties (ERC-2981).",
               "Local 3D printing workshop network for distributed manufacturing and fulfillment.",
+              "AniMaker upgrade to Unreal Engine (UE5): migration to a next-generation AAA engine with cinematic visual fidelity, advanced physics, and scalable multiplayer combat.",
             ],
           },
           p4: {
